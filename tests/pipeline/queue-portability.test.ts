@@ -1,11 +1,33 @@
 import { afterEach, beforeEach, expect, test } from 'bun:test';
 import { rejects } from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { copyFile, cp, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import {
+  copyFile,
+  cp,
+  mkdir,
+  mkdtemp,
+  readdir,
+  readFile,
+  rm,
+  symlink,
+  writeFile,
+} from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, posix, sep, win32 } from 'node:path';
-import { ingest, json, repositoryPath, sha256, verifyManual } from '../../tools/manual/core';
-import { enqueueManual, listQueue, releaseQueueTask, verifyQueue } from '../../tools/manual/queue';
+import {
+  ingest,
+  isManualPath,
+  json,
+  repositoryPath,
+  sha256,
+  verifyManual,
+} from '../../tools/manual/core';
+import {
+  enqueueManual,
+  nextQueueTask,
+  releaseQueueTask,
+  verifyQueue,
+} from '../../tools/manual/queue';
 
 let root: string;
 beforeEach(async () => {
@@ -84,9 +106,11 @@ test('Windows and POSIX paths yield the same saved path and queue ID', async () 
   expect((await verifyQueue(root))[0].status).toBe('blocked');
 });
 
-test('rejects noncanonical persisted paths even with matching job IDs', async () => {
+test('rejects noncanonical manual paths when reading an existing job by ID', async () => {
   const leaf = await source();
   const job = await enqueueManual(root, leaf);
+  const file = join(root, 'translation-queue', `${job.id}.json`);
+  expect(isManualPath(job.manual)).toBe(true);
   for (const path of [
     manual.replaceAll('/', '\\'),
     manual.replace('gnu/tools', 'gnu\\tools'),
@@ -96,11 +120,9 @@ test('rejects noncanonical persisted paths even with matching job IDs', async ()
     `/${manual}`,
     `${manual}/`,
   ]) {
-    const id = sha256(`${path}\n${job.draft.sourceSha256}\n${job.draft.irSha256}`).slice(0, 16);
-    const file = join(root, 'translation-queue', `${id}.json`);
-    await writeFile(file, json({ ...job, manual: path, id }));
-    await rejects(listQueue(root), /canonical manuals/);
-    await rm(file);
+    expect(isManualPath(path)).toBe(false);
+    await writeFile(file, json({ ...job, manual: path }));
+    await rejects(nextQueueTask(root, 'test-worker', 1, job.id), /canonical manuals/);
   }
 });
 
@@ -119,5 +141,5 @@ test('native path checks reject escapes, symlinks and POSIX backslash aliases', 
     expect(() => repositoryPath(root, alias)).toThrow(/backslash/);
     await rejects(enqueueManual(root, alias), /Manifest identity/);
   }
-  expect(await listQueue(root)).toEqual([]);
+  expect(await readdir(join(root, 'translation-queue'))).toEqual([]);
 });
