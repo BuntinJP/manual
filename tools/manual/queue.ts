@@ -1,15 +1,17 @@
 import { randomUUID } from 'node:crypto';
 import { type FileHandle, lstat, mkdir, open, readdir, readFile, rm } from 'node:fs/promises';
-import { join, relative } from 'node:path';
+import { join } from 'node:path';
 import { z } from 'zod';
 import {
   atomicWrite,
+  isManualPath,
   json,
   loadIR,
   loadSource,
   parseManual,
   prepareTranslation,
   renderAll,
+  repositoryPath,
   sha256,
   validateTranslation,
   verifyManual,
@@ -27,7 +29,7 @@ const claimSchema = z.object({
 const jobSchema = z.object({
   schemaVersion: z.literal(1),
   id: idSchema,
-  manual: z.string(),
+  manual: z.string().refine(isManualPath, 'Expected a canonical manuals/ path.'),
   status: z.enum(['pending', 'in_progress', 'blocked', 'done']),
   createdAt: z.iso.datetime(),
   segmentCount: z.number().int().nonnegative(),
@@ -116,7 +118,7 @@ function validatePartial(ir: ManualIR, irHash: string, value: unknown) {
 async function loadJobIR(root: string, job: QueueJob) {
   const loaded = await loadIR(root, job.manual);
   if (
-    relative(root, loaded.leaf) !== job.manual ||
+    repositoryPath(root, loaded.leaf) !== job.manual ||
     job.draft.sourceSha256 !== loaded.ir.sourceSha256 ||
     job.draft.irSha256 !== loaded.irSha256 ||
     job.segmentCount !== loaded.ir.segments.length
@@ -164,7 +166,7 @@ export async function enqueueManual(root: string, input: string) {
     const { leaf } = await loadSource(root, input);
     if (!(await readOptional(join(leaf, 'ir.json')))) await parseManual(root, leaf);
     const loaded = await loadIR(root, leaf);
-    const manual = relative(root, leaf);
+    const manual = repositoryPath(root, leaf);
     const draft: Translation = {
       schemaVersion: 1,
       sourceSha256: loaded.ir.sourceSha256,
@@ -381,7 +383,7 @@ export async function verifyQueue(root: string) {
     if (job.status === 'blocked') {
       const source = await loadSource(root, job.manual);
       if (
-        relative(root, source.leaf) !== job.manual ||
+        repositoryPath(root, source.leaf) !== job.manual ||
         source.manifest.source.sha256 !== job.draft.sourceSha256
       )
         throw new Error(`Queue job ${job.id} has a mismatched preserved source.`);
