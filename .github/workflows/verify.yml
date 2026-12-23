@@ -13,12 +13,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # A pull_request checks out the merge commit. Include its base parent.
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.14'
+      - name: Check registered jobs against the PR base
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: bun tools/manual/queue-base.ts "$BASE_SHA"
       - run: sudo apt-get update && sudo apt-get install -y mandoc
       - run: bun install --frozen-lockfile
       - run: bun run verify
