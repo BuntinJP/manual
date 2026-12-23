@@ -11,8 +11,9 @@ import {
   writeFile,
 } from 'node:fs/promises';
 import { dirname, join, relative, resolve, sep } from 'node:path';
-import { decodeFragment, manualHasFragmentLinks, resolveFragmentLinks } from './fragment-links';
 import { parseManualHtml, roffToHtml, safeHref } from './parse';
+// Kept below ./parse so this line stays away from the node:path import.
+import { decodeFragment, manualHasFragmentLinks, resolveFragmentLinks } from './fragment-links';
 import {
   type Block,
   glossarySchema,
@@ -546,10 +547,7 @@ export async function verifyManual(root: string, input: string) {
     loaded.irSha256,
     await readJson(join(source.leaf, 'translation', 'ja.json')),
   );
-  const sourceHtml = manualHasFragmentLinks(loaded.ir)
-    ? await readFragmentSource(source.leaf, source.manifest)
-    : undefined;
-  renderMarkdown(loaded.manifest, loaded.ir, translation, sourceHtml); // Validate every block reference and safe rendering too.
+  renderMarkdown(loaded.manifest, loaded.ir, translation); // Validate every block reference and safe rendering too.
   return {
     manual: relative(root, source.leaf),
     stage: 'translated',

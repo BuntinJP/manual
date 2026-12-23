@@ -13,7 +13,7 @@ import {
   type FragmentReason,
 } from '../../tools/manual/fragment-links';
 import { parseManualHtml } from '../../tools/manual/parse';
-import type { Manifest, ManualIR, Translation } from '../../tools/manual/schema';
+import type { Block, Manifest, ManualIR, Translation } from '../../tools/manual/schema';
 
 const root = join(import.meta.dir, '../..');
 const manifest: Manifest = {
@@ -423,4 +423,59 @@ describe('fragment link rendering', () => {
     },
     { timeout: 120_000 },
   );
+
+  test('keeps the same Swaks destinations for the saved IR and a fresh parse', async () => {
+    const leaf = join(root, 'manuals/swaks/swaks/20240103.0/upstream/1/swaks/806746c4abf3');
+    const loaded = await loadIR(root, leaf);
+    const html = await readFile(join(leaf, 'source.html'), 'utf8');
+    const reparsed = parseManualHtml(
+      html,
+      loaded.ir.sourceSha256,
+      loaded.manifest.source.origin,
+      loaded.ir.extraction.selector,
+    );
+    expect(reparsed.segments).toHaveLength(546);
+    expect(stable(reparsed.segments)).toBe(stable(loaded.ir.segments));
+    const destination = (ir: ManualIR) => {
+      const plan = resolveFragmentLinks(ir, loaded.manifest.source.origin, html);
+      const located = new Map<string, string>();
+      const visit = (blocks: Block[], listKey: string) => {
+        blocks.forEach((block, index) => {
+          const slot = `${listKey}:${index}`;
+          if (block.type === 'heading') located.set(slot, `heading:${block.anchor}`);
+          else if (block.type === 'list') {
+            block.items.forEach((item, itemIndex) => {
+              visit(item, `${slot}:i${itemIndex}`);
+            });
+          } else if (block.type === 'definition') {
+            block.entries.forEach((entry, entryIndex) => {
+              located.set(`${slot}:t${entryIndex}`, `term:${entry.term}`);
+              visit(entry.body, `${slot}:b${entryIndex}`);
+            });
+          } else if (block.type === 'table') {
+            block.rows.forEach((row, rowIndex) => {
+              row.forEach((cell, columnIndex) => {
+                visit(cell, `${slot}:c${rowIndex}:${columnIndex}`);
+              });
+            });
+          } else if (block.type === 'quote') visit(block.blocks, `${slot}:q`);
+        });
+      };
+      visit(ir.blocks, 'r');
+      return [...plan.reasons.keys()].sort().map((fragment) => {
+        const canonical = plan.href.has(fragment) ? plan.href.get(fragment) : fragment;
+        const byId = [...plan.ids].find(([, id]) => id === canonical)?.[0];
+        const byHeading = [...located].find(([, label]) => label === `heading:${canonical}`)?.[0];
+        const slot = byId ?? byHeading;
+        return `${fragment}=${canonical}:${slot ? located.get(slot) : 'missing'}`;
+      });
+    };
+    const saved = destination(loaded.ir);
+    expect(destination(reparsed)).toEqual(saved);
+    expect(saved).toEqual([
+      'CONFIGURATION-ENVIRONMENT-VARIABLES=CONFIGURATION-ENVIRONMENT-VARIABLES:term:s0071',
+      'CONFIGURATION-FILES=CONFIGURATION-FILES:term:s0060',
+      'DEPRECATIONS=user-content-deprecations:heading:user-content-deprecations',
+    ]);
+  });
 });
