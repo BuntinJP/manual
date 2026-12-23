@@ -7,7 +7,7 @@ sidebar:
 
 > 翻訳元:https://github.com/meganz/MEGAcmd/blob/master/contrib/docs/FUSE.md
 
-# MEGA-FUSE - MEGAcmd で「FUSE」としてファイルを提供する
+<p id="mega-fuse---megacmd-でfuseとしてファイルを提供する">MEGA-FUSE - MEGAcmd で「FUSE」としてファイルを提供する</p>
 
 これは、MEGAcmd で [FUSE](https://ja.wikipedia.org/wiki/Filesystem_in_Userspace) を設定および管理するための簡単なチュートリアルです。
 

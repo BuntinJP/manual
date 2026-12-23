@@ -7,12 +7,12 @@ sidebar:
 
 > 翻訳元:https://github.com/meganz/MEGAcmd/blob/master/contrib/docs/WEBDAV.md
 
-# MEGA-WEBDAV - MEGAcmd でファイルを WEBDAV サーバーとして提供する
+<p id="mega-webdav---megacmd-でファイルを-webdav-サーバーとして提供する">MEGA-WEBDAV - MEGAcmd でファイルを WEBDAV サーバーとして提供する</p>
 
 これは [webdav](https://wikipedia.org/wiki/WebDAV) サーバーを設定するための簡単なチュートリアルです。
 
 WEBDAV サーバーを設定することで、MEGA のファイルにまるで自分のコンピュータ上にあるかのようにアクセスできます。  
-主要なプラットフォームはすべて WEBDAV サーバーへのアクセスをサポートしています。[`Platform`](#platforms) の使用法を参照してください。
+主要なプラットフォームはすべて WEBDAV サーバーへのアクセスをサポートしています。[`Platform`](#プラットフォーム) の使用法を参照してください。
 
 注意: ここに記載されているコマンドは対話モードでの使用を想定しています。MEGAcmdShell 内で実行してください。
 
@@ -25,7 +25,7 @@ webdav /path/mega/folder
 ```
 
 これにより "myfolder" を提供する WEBDAV サーバーが設定されます。アクセス用の URL が表示されます。  
-その URL を使って、[お使いの OS に応じた設定](#platforms) を行ってください。  
+その URL を使って、[お使いの OS に応じた設定](#プラットフォーム) を行ってください。\
 設定が完了すると、ローカルファイルのようにブラウズ、編集、コピー、削除が可能になります。  
 注意点: それらはローカルのファイルではなく、MEGAcmd が透過的にダウンロード/アップロードや暗号化/復号化を行います。  
 そのため、ローカルファイルに比べてスループットが低下します。気長にお待ちください。
@@ -67,9 +67,9 @@ WEBDAV SERVED LOCATIONS:
 
 これらの場所は MEGAcmd が動作している間利用可能です。設定は永続化され、MEGAcmd を再起動しても復元されます。
 
-# 追加機能/設定
+## 追加機能/設定
 
-## ポート & 公開サーバー
+### ポート & 公開サーバー
 
 最初に場所を提供すると、WEBDAV サーバーはデフォルトでポート `4443` に設定されます。  
 `--port=PORT` を webdav コマンドに渡すことでポートを変更できます。  
@@ -77,7 +77,7 @@ WEBDAV SERVED LOCATIONS:
 `--public` を webdav コマンドに渡すとリモートアクセスを許可します。  
 その場合はサーバーの IP アドレスを使ってアクセスしてください。
 
-## HTTPS
+### HTTPS
 
 MEGA のファイルは暗号化されていますが、HTTP の webdav サーバーはファイルを暗号化せずに提供します。  
 webdav サーバーの認証性やデータ転送の整合性・プライバシーを確保したい場合は、  
@@ -94,7 +94,7 @@ webdav /path/mega/folder --tls --certificate=/path/to/certificate.pem --key=/pat
 使用される設定は最初に提供した場所のものになります。  
 設定を変更したい場合は、すべての場所の提供を停止してから再設定してください。
 
-## 提供停止
+### 提供停止
 
 MEGA の場所の提供を停止するには:
 
