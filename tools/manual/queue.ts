@@ -1,13 +1,13 @@
 import { randomUUID } from 'node:crypto';
 import { type FileHandle, lstat, mkdir, open, readdir, readFile, rm } from 'node:fs/promises';
 import { join, relative } from 'node:path';
-import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
 import {
   atomicWrite,
   json,
   loadIR,
   loadSource,
+  identityPath as manualIdentityPath,
   parseManual,
   prepareTranslation,
   renderAll,
@@ -394,7 +394,8 @@ export async function releaseQueueTask(
 async function checkSupersededJob(root: string, job: QueueJob) {
   const { leaf, manifest, ir, irSha256 } = await loadIR(root, job.manual);
   const hash = job.draft.irSha256;
-  if (relative(root, leaf) !== job.manual || ir.sourceSha256 !== job.draft.sourceSha256)
+  const manual = `manuals/${manualIdentityPath(manifest.identity)}/${manifest.source.sha256.slice(0, 12)}`;
+  if (manual !== job.manual || ir.sourceSha256 !== job.draft.sourceSha256)
     throw new Error(`Queue job ${job.id} has a mismatched preserved source.`);
   if (irSha256 === hash) throw new Error('Cannot supersede the current IR.');
   if (!ir.blocks.length || !ir.segments.some((segment) => segment.text))
@@ -409,6 +410,7 @@ async function checkSupersededJob(root: string, job: QueueJob) {
   const previous = irSchema.parse(archived.data);
   if (sha256(archived.text) !== hash || previous.segments.length !== job.segmentCount)
     throw new Error(`Queue job ${job.id} has a mismatched archived IR.`);
+  const { isDeepStrictEqual } = await import('node:util');
   if (isDeepStrictEqual(previous, ir)) throw new Error('Cannot supersede the current IR.');
   validateTranslation(previous, hash, job.draft);
 
