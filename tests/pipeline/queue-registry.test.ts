@@ -108,7 +108,7 @@ test('only registry.json is reserved and duplicate IDs or incorrect bindings fai
   await writeFile(registry, json({ [job.id]: job.segmentCount + 1 }));
   await rejects(verifyQueue(root), new RegExp(job.id));
   await writeFile(registry, json({ [job.id]: job.segmentCount }));
-  await writeFile(file, json({ ...job, manual: 'manuals/wrong' }));
+  await writeFile(file, json({ ...job, manual: job.manual.replace('/demo/', '/other/') }));
   await rejects(verifyQueue(root), /mismatched identity/);
   await writeFile(file, '');
   await rejects(enqueueManual(root, job.manual), new RegExp(job.id));
