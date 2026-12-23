@@ -7,7 +7,7 @@ sidebar:
 
 > 翻訳元:https://github.com/meganz/MEGAcmd/blob/master/contrib/docs/DEBUG.md
 
-# MEGAcmd のデバッグ
+<p id="megacmd-のデバッグ">MEGAcmd のデバッグ</p>
 
 ログメッセージには 2 種類あります：
 

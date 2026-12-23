@@ -7,7 +7,7 @@ sidebar:
 
 > 翻訳元:https://github.com/meganz/MEGAcmd/blob/master/contrib/docs/BACKUPS.md
 
-# MEGA-BACKUPS - MEGAcmd を使ったフォルダのバックアップ
+<p id="mega-backups---megacmd-を使ったフォルダのバックアップ">MEGA-BACKUPS - MEGAcmd を使ったフォルダのバックアップ</p>
 
 これはバックアップの設定方法に関する簡単なチュートリアルです。
 
@@ -82,9 +82,9 @@ TAG   LOCALPATH                 REMOTEPARENTPATH                  STATUS
 watch mega-backup -lh
 ```
 
-# 操作：
+## 操作：
 
-## 中止
+### 中止
 
 進行中のバックアップはタグまたはローカルパスで中止できます。例：
 
@@ -94,7 +94,7 @@ backup -a 4
 
 これによりすべての転送がキャンセルされ、バックアップは中止状態になります。
 
-## 削除
+### 削除
 
 同様に、バックアップ設定を削除してそのフォルダのバックアップを停止できます：
 
@@ -104,7 +104,7 @@ backup -d /path/mega/folder
 
 既存のバックアップファイルは削除されず、MEGA 上に残ります。
 
-## 設定変更
+### 設定変更
 
 バックアップの周期や保持するバックアップ数は以下のように変更できます：
 
