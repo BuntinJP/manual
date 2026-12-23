@@ -159,7 +159,8 @@ bun run content:queue verify
 
 | 理由 | 確認すること |
 | --- | --- |
-| `missing`、`invalid-or-missing-manifest` | 必要なファイルの欠落や manifest の破損。保存元を確認し、生成物は元の資料から再生成します。 |
+| `missing`、`invalid-or-missing-manifest` | キューや必要なファイルの欠落、manifest の破損。保存元を確認し、生成物は元の資料から再生成します。 |
+| `empty-queue` | ジョブが0件です。取り込み資料や候補メモだけでは引き継げません。 |
 | `untracked`、`ignored` | 未追跡または Git の無視対象。共有してよい資料か、無視設定が適切か確認します。 |
 | `unstaged`、`staged` | 未ステージの変更、またはステージ済みで未コミットの変更です。 |
 | `in_progress`、`lock`、`temporary` | 予約、`.lock`、書き込み途中の `.tmp` が残っています。実行中の処理と保存状態を先に確認します。 |

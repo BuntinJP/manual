@@ -68,6 +68,10 @@ async function project(material = false) {
   git(root, 'init', '-q', '--template=');
   await writeFile(join(root, '.gitignore'), 'translation-queue/.lock\n*.tmp\n.DS_Store\n');
   commit(root);
+  return register(root, material);
+}
+
+async function register(root: string, material = false) {
   const leaf = await ingest(root, {
     identity: {
       provider: 'gnu',
@@ -114,6 +118,7 @@ async function save(root: string, limit: number) {
 
 test('verify runs without Git but handoff fails closed', async () => {
   const root = await directory();
+  await register(root);
   const run = (command: string) =>
     Bun.spawnSync([process.execPath, cliPath, command], {
       cwd: root,
@@ -124,19 +129,40 @@ test('verify runs without Git but handoff fails closed', async () => {
   expect(run('verify').exitCode).toBe(0);
   const result = run('handoff');
   expect(result.exitCode).toBe(1);
-  expect(JSON.parse(result.stdout.toString())).toMatchObject({ ok: false, head: null });
+  expect(JSON.parse(result.stdout.toString())).toMatchObject({ ok: false, head: null, total: 1 });
 });
 
 gitTest('handoff requires the Git root and a commit', async () => {
   const root = await directory();
-  expect(await verifyQueue(root)).toEqual([]);
-  expect(handoff(root, false).head).toBeNull();
+  await register(root);
+  expect(await verifyQueue(root)).toHaveLength(1);
+  expect(handoff(root, false).issues).toContainEqual({ path: '.', reason: 'not-git-root' });
   git(root, 'init', '-q', '--template=');
   expect(handoff(root, false).issues).toContainEqual({ path: '.', reason: 'no-head' });
   const head = commit(root);
-  expect(handoff(root, true)).toMatchObject({ head, total: 0, issues: [] });
-  await mkdir(join(root, 'nested'));
-  expect(handoff(join(root, 'nested'), false).head).toBeNull();
+  expect(handoff(root, true)).toMatchObject({ head, total: 1, issues: [] });
+  const nested = join(root, 'nested');
+  await mkdir(nested);
+  await register(nested);
+  expect(handoff(nested, false).issues).toContainEqual({ path: '.', reason: 'not-git-root' });
+});
+
+gitTest('handoff rejects a missing queue and a committed intake without jobs', async () => {
+  const root = await directory();
+  git(root, 'init', '-q', '--template=');
+  commit(root);
+  expect(handoff(root, false).issues).toContainEqual({
+    path: 'translation-queue/',
+    reason: 'missing',
+  });
+
+  await mkdir(join(root, 'translation-queue/intakes'), { recursive: true });
+  await writeFile(join(root, 'translation-queue/intakes/candidate.md'), 'Unconfirmed candidate');
+  commit(root);
+  expect(handoff(root, false).issues).toContainEqual({
+    path: 'translation-queue/',
+    reason: 'empty-queue',
+  });
 });
 
 gitTest(

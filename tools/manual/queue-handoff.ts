@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { manualProviders } from '../../src/lib/providers';
@@ -128,14 +129,17 @@ export async function queueHandoff(root: string) {
   const atRoot = git(root, 'rev-parse', '--show-prefix')?.trim() === '';
   const readHead = () => git(root, 'rev-parse', '--verify', 'HEAD^{commit}')?.trim() || null;
   const head = atRoot ? readHead() : null;
+  const queue = 'translation-queue/';
   // Validation errors can contain source text. Recover only the scope for missing-file diagnostics.
   let jobs: Pick<QueueJob, 'id' | 'manual' | 'status'>[] | null;
   try {
     jobs = await verifyQueue(root);
   } catch {
-    issues.push({ path: 'translation-queue/', reason: 'invalid-queue' });
+    issues.push({ path: queue, reason: 'invalid-queue' });
     jobs = await listQueue(root).catch(() => null);
   }
+  if (!existsSync(join(root, queue))) issues.push({ path: queue, reason: 'missing' });
+  else if (jobs?.length === 0) issues.push({ path: queue, reason: 'empty-queue' });
   const counts = { pending: 0, in_progress: 0, blocked: 0, done: 0 };
   const required = new Set<string>();
   const manuals = new Set<string>();
