@@ -45,14 +45,14 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 
 <p><strong>目次</strong></p>
 
-<dl><dt><a href="#introduction">1. Introduction</a></dt><dd><dl><dt><a href="#purpose">1.1. Purpose</a></dt><dd></dd><dt><a href="#conventions">1.2. Conventions</a></dt><dd></dd></dl></dd><dt><a href="#thefilesystem">2. The Filesystem</a></dt><dd></dd><dt><a href="#theRootFilesystem">3. The Root Filesystem</a></dt><dd><dl><dt><a href="#purpose2">3.1. Purpose</a></dt><dd></dd><dt><a href="#requirements">3.2. Requirements</a></dt><dd></dd><dt><a href="#specificOptions">3.3. Specific Options</a></dt><dd></dd><dt><a href="#binEssentialUserCommandBinaries">3.4. /bin : Essential user command binaries (for use by all users)</a></dt><dd><dl><dt><a href="#purpose3">3.4.1. Purpose</a></dt><dd></dd><dt><a href="#requirements2">3.4.2. Requirements</a></dt><dd></dd><dt><a href="#specificOptions2">3.4.3. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#bootStaticFilesOfTheBootLoader">3.5. /boot : Static files of the boot loader</a></dt><dd><dl><dt><a href="#purpose4">3.5.1. Purpose</a></dt><dd></dd><dt><a href="#specificOptions3">3.5.2. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#devDeviceFiles">3.6. /dev : Device files</a></dt><dd><dl><dt><a href="#purpose5">3.6.1. Purpose</a></dt><dd></dd><dt><a href="#specificOptions4">3.6.2. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#etcHostspecificSystemConfiguration">3.7. /etc : Host-specific system configuration</a></dt><dd><dl><dt><a href="#purpose6">3.7.1. Purpose</a></dt><dd></dd><dt><a href="#requirements3">3.7.2. Requirements</a></dt><dd></dd><dt><a href="#specificOptions5">3.7.3. Specific Options</a></dt><dd></dd><dt><a href="#etcoptConfigurationFilesForOpt">3.7.4. /etc/opt : Configuration files for /opt</a></dt><dd></dd><dt><a href="#etcx11ConfigurationForTheXWindowS">3.7.5. /etc/X11 : Configuration for the X Window System (optional)</a></dt><dd></dd><dt><a href="#etcsgmlConfigurationFilesForSgmlAn">3.7.6. /etc/sgml : Configuration files for SGML (optional)</a></dt><dd></dd><dt><a href="#idm236088418512">3.7.7. /etc/xml : Configuration files for XML (optional)</a></dt><dd></dd></dl></dd><dt><a href="#homeUserHomeDirectories">3.8. /home : User home directories (optional)</a></dt><dd><dl><dt><a href="#purpose10">3.8.1. Purpose</a></dt><dd></dd><dt><a href="#requirements4a">3.8.2. Requirements</a></dt><dd></dd><dt><a href="#homeReferences">3.8.3. Home Directory Specifications and Conventions</a></dt><dd></dd></dl></dd><dt><a href="#libEssentialSharedLibrariesAndKern">3.9. /lib : Essential shared libraries and kernel modules</a></dt><dd><dl><dt><a href="#purpose11">3.9.1. Purpose</a></dt><dd></dd><dt><a href="#requirements5">3.9.2. Requirements</a></dt><dd></dd><dt><a href="#specificOptions7">3.9.3. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#libltqualgtAlternateFormatEssential">3.10. /lib&lt;qual&gt; : Alternate format essential shared libraries (optional)</a></dt><dd><dl><dt><a href="#purpose12">3.10.1. Purpose</a></dt><dd></dd><dt><a href="#requirements6">3.10.2. Requirements</a></dt><dd></dd></dl></dd><dt><a href="#mediaMountPoint">3.11. /media : Mount point for removable media</a></dt><dd><dl><dt><a href="#purposeMediaMountPoint">3.11.1. Purpose</a></dt><dd></dd><dt><a href="#specificOptionsMediaMount">3.11.2. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#mntMountPointForATemporarilyMount">3.12. /mnt : Mount point for a temporarily mounted filesystem</a></dt><dd><dl><dt><a href="#purpose13">3.12.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#optAddonApplicationSoftwarePackages">3.13. /opt : Add-on application software packages</a></dt><dd><dl><dt><a href="#purpose14">3.13.1. Purpose</a></dt><dd></dd><dt><a href="#requirements7">3.13.2. Requirements</a></dt><dd></dd></dl></dd><dt><a href="#rootHomeDirectoryForTheRootUser">3.14. /root : Home directory for the root user (optional)</a></dt><dd><dl><dt><a href="#purpose15">3.14.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#runRuntimeVariableData">3.15. /run : Run-time variable data</a></dt><dd><dl><dt><a href="#runPurpose">3.15.1. Purpose</a></dt><dd></dd><dt><a href="#runRequirements">3.15.2. Requirements</a></dt><dd></dd></dl></dd><dt><a href="#sbinSystemBinaries">3.16. /sbin : System binaries</a></dt><dd><dl><dt><a href="#purpose16">3.16.1. Purpose</a></dt><dd></dd><dt><a href="#requirements8">3.16.2. Requirements</a></dt><dd></dd><dt><a href="#specificOptions8">3.16.3. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#srvDataForServicesProvidedBySystem">3.17. /srv : Data for services provided by this system</a></dt><dd><dl><dt><a href="#purpose16a">3.17.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#tmpTemporaryFiles">3.18. /tmp : Temporary files</a></dt><dd><dl><dt><a href="#purpose17">3.18.1. Purpose</a></dt><dd></dd></dl></dd></dl></dd><dt><a href="#theUsrHierarchy">4. The /usr Hierarchy</a></dt><dd><dl><dt><a href="#purpose18">4.1. Purpose</a></dt><dd></dd><dt><a href="#requirements9">4.2. Requirements</a></dt><dd></dd><dt><a href="#specificOptions9">4.3. Specific Options</a></dt><dd></dd><dt><a href="#usrbinMostUserCommands">4.4. /usr/bin : Most user commands</a></dt><dd><dl><dt><a href="#purpose20">4.4.1. Purpose</a></dt><dd></dd><dt><a href="#requirements9a">4.4.2. Requirements</a></dt><dd></dd><dt><a href="#specificOptions11">4.4.3. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#usrincludeDirectoryForStandardInclu">4.5. /usr/include : Directory for standard include files.</a></dt><dd><dl><dt><a href="#purpose21">4.5.1. Purpose</a></dt><dd></dd><dt><a href="#specificOptions12">4.5.2. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#usrlibLibrariesForProgrammingAndPa">4.6. /usr/lib : Libraries for programming and packages</a></dt><dd><dl><dt><a href="#purpose22">4.6.1. Purpose</a></dt><dd></dd><dt><a href="#specificOptions13">4.6.2. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#usrlibexec">4.7. /usr/libexec : Binaries run by other programs (optional)</a></dt><dd><dl><dt><a href="#usrlibexecPurpose">4.7.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#usrlibltqualgtAlternateFormatLibrari">4.8. /usr/lib&lt;qual&gt; : Alternate format libraries (optional)</a></dt><dd><dl><dt><a href="#purpose23">4.8.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#usrlocalLocalHierarchy">4.9. /usr/local : Local hierarchy</a></dt><dd><dl><dt><a href="#purpose24">4.9.1. Purpose</a></dt><dd></dd><dt><a href="#requirements10">4.9.2. Requirements</a></dt><dd></dd><dt><a href="#specificOptions14">4.9.3. Specific Options</a></dt><dd></dd><dt><a href="#usrlocalshare1">4.9.4. /usr/local/share : Local architecture-independent hierarchy</a></dt><dd></dd></dl></dd><dt><a href="#usrsbinNonessentialStandardSystemBi">4.10. /usr/sbin : Non-essential standard system binaries</a></dt><dd><dl><dt><a href="#purpose25">4.10.1. Purpose</a></dt><dd></dd><dt><a href="#requirements10a">4.10.2. Requirements</a></dt><dd></dd></dl></dd><dt><a href="#usrshareArchitectureindependentData">4.11. /usr/share : Architecture-independent data</a></dt><dd><dl><dt><a href="#purpose26">4.11.1. Purpose</a></dt><dd></dd><dt><a href="#requirements11">4.11.2. Requirements</a></dt><dd></dd><dt><a href="#specificOptions15">4.11.3. Specific Options</a></dt><dd></dd><dt><a href="#usrsharecolorColorManagement">4.11.4. /usr/share/color : Color management information (optional)</a></dt><dd></dd><dt><a href="#usrsharedictWordLists">4.11.5. /usr/share/dict : Word lists (optional)</a></dt><dd></dd><dt><a href="#usrsharemanManualPages">4.11.6. /usr/share/man : Manual pages</a></dt><dd></dd><dt><a href="#usrsharemiscMiscellaneousArchitecture">4.11.7. /usr/share/misc : Miscellaneous architecture-independent data</a></dt><dd></dd><dt><a href="#usrshareppd">4.11.8. /usr/share/ppd : Printer definitions (optional)</a></dt><dd></dd><dt><a href="#usrsharesgmlSgmlAndXmlData">4.11.9. /usr/share/sgml : SGML data (optional)</a></dt><dd></dd><dt><a href="#idm236087237360">4.11.10. /usr/share/xml : XML data (optional)</a></dt><dd></dd></dl></dd><dt><a href="#usrsrcSourceCode">4.12. /usr/src : Source code (optional)</a></dt><dd><dl><dt><a href="#purpose30">4.12.1. Purpose</a></dt><dd></dd></dl></dd></dl></dd><dt><a href="#theVarHierarchy">5. The /var Hierarchy</a></dt><dd><dl><dt><a href="#purpose31">5.1. Purpose</a></dt><dd></dd><dt><a href="#requirements12">5.2. Requirements</a></dt><dd></dd><dt><a href="#specificOptions20">5.3. Specific Options</a></dt><dd></dd><dt><a href="#varaccountProcessAccountingLogs">5.4. /var/account : Process accounting logs (optional)</a></dt><dd><dl><dt><a href="#purpose32">5.4.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#varcacheApplicationCacheData">5.5. /var/cache : Application cache data</a></dt><dd><dl><dt><a href="#purpose33">5.5.1. Purpose</a></dt><dd></dd><dt><a href="#specificOptions21">5.5.2. Specific Options</a></dt><dd></dd><dt><a href="#varcachefontsLocallygeneratedFonts">5.5.3. /var/cache/fonts : Locally-generated fonts (optional)</a></dt><dd></dd><dt><a href="#varcachemanLocallyformattedManualPag">5.5.4. /var/cache/man : Locally-formatted manual pages (optional)</a></dt><dd></dd></dl></dd><dt><a href="#varcrashSystemCrashDumps">5.6. /var/crash : System crash dumps (optional)</a></dt><dd><dl><dt><a href="#purpose36">5.6.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#vargamesVariableGameData">5.7. /var/games : Variable game data (optional)</a></dt><dd><dl><dt><a href="#purpose37">5.7.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#varlibVariableStateInformation">5.8. /var/lib : Variable state information</a></dt><dd><dl><dt><a href="#purpose38">5.8.1. Purpose</a></dt><dd></dd><dt><a href="#requirements13">5.8.2. Requirements</a></dt><dd></dd><dt><a href="#specificOptions23">5.8.3. Specific Options</a></dt><dd></dd><dt><a href="#varliblteditorgtEditorBackupFilesAn">5.8.4. /var/lib/&lt;editor&gt; : Editor backup files and state (optional)</a></dt><dd></dd><dt><a href="#varlibcolor">5.8.5. /var/lib/color : Color management information (optional)</a></dt><dd></dd><dt><a href="#varlibhwclockStateDirectoryForHwclo">5.8.6. /var/lib/hwclock : State directory for hwclock (optional)</a></dt><dd></dd><dt><a href="#varlibmiscMiscellaneousVariableData">5.8.7. /var/lib/misc : Miscellaneous variable data</a></dt><dd></dd></dl></dd><dt><a href="#varlockLockFiles">5.9. /var/lock : Lock files</a></dt><dd><dl><dt><a href="#purpose42">5.9.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#varlogLogFilesAndDirectories">5.10. /var/log : Log files and directories</a></dt><dd><dl><dt><a href="#purpose43">5.10.1. Purpose</a></dt><dd></dd><dt><a href="#specificOptions24">5.10.2. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#varmailUserMailboxFiles">5.11. /var/mail : User mailbox files (optional)</a></dt><dd><dl><dt><a href="#purpose44">5.11.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#varoptVariableDataForOpt">5.12. /var/opt : Variable data for /opt</a></dt><dd><dl><dt><a href="#purpose45">5.12.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#varrunRuntimeVariableData">5.13. /var/run : Run-time variable data</a></dt><dd><dl><dt><a href="#purpose46">5.13.1. Purpose</a></dt><dd></dd><dt><a href="#requirements14">5.13.2. Requirements</a></dt><dd></dd></dl></dd><dt><a href="#varspoolApplicationSpoolData">5.14. /var/spool : Application spool data</a></dt><dd><dl><dt><a href="#purpose47">5.14.1. Purpose</a></dt><dd></dd><dt><a href="#specificOptions25">5.14.2. Specific Options</a></dt><dd></dd><dt><a href="#varspoollpdLineprinterDaemonPrintQu">5.14.3. /var/spool/lpd : Line-printer daemon print queues (optional)</a></dt><dd></dd><dt><a href="#varspoolrwhoRwhodFiles">5.14.4. /var/spool/rwho : Rwhod files (optional)</a></dt><dd></dd></dl></dd><dt><a href="#vartmpTemporaryFilesPreservedBetwee">5.15. /var/tmp : Temporary files preserved between system reboots</a></dt><dd><dl><dt><a href="#purpose50">5.15.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#varypNetworkInformationService">5.16. /var/yp : Network Information Service (NIS) database files (optional)</a></dt><dd><dl><dt><a href="#purpose51">5.16.1. Purpose</a></dt><dd></dd></dl></dd></dl></dd><dt><a href="#operatingSystemSpecificAnnex">6. Operating System Specific Annex</a></dt><dd><dl><dt><a href="#linux">6.1. Linux</a></dt><dd><dl><dt><a href="#rootDirectory">6.1.1. / : Root directory</a></dt><dd></dd><dt><a href="#binEssentialUserCommandBinaries2">6.1.2. /bin : Essential user command binaries (for use by all users)</a></dt><dd></dd><dt><a href="#devDevicesAndSpecialFiles">6.1.3. /dev : Devices and special files</a></dt><dd></dd><dt><a href="#etcHostspecificSystemConfiguration2">6.1.4. /etc : Host-specific system configuration</a></dt><dd></dd><dt><a href="#procKernelAndProcessInformationVir">6.1.5. /proc : Kernel and process information virtual filesystem</a></dt><dd></dd><dt><a href="#sbinEssentialSystemBinaries">6.1.6. /sbin : Essential system binaries</a></dt><dd></dd><dt><a href="#sysKernelAndSystemInformation">6.1.7. /sys : Kernel and system information virtual filesystem</a></dt><dd></dd><dt><a href="#usrincludeHeaderFilesIncludedByCP">6.1.8. /usr/include : Header files included by C programs</a></dt><dd></dd><dt><a href="#usrsrcSourceCode2">6.1.9. /usr/src : Source code</a></dt><dd></dd><dt><a href="#varspoolcronCronAndAtJobs">6.1.10. /var/spool/cron : cron and at jobs</a></dt><dd></dd></dl></dd></dl></dd><dt><a href="#appendix">7. Appendix</a></dt><dd><dl><dt><a href="#theFhsMailingList">7.1. The FHS mailing list</a></dt><dd></dd><dt><a href="#backgroundOfTheFhs">7.2. Background of the FHS</a></dt><dd></dd><dt><a href="#generalGuidelines">7.3. General Guidelines</a></dt><dd></dd><dt><a href="#scope">7.4. Scope</a></dt><dd></dd><dt><a href="#acknowledgments">7.5. Acknowledgments</a></dt><dd></dd><dt><a href="#contributors">7.6. Contributors</a></dt><dd></dd></dl></dd></dl>
+<dl><dt><a href="#Chapter-1--Introduction">1. Introduction</a></dt><dd><dl><dt><a href="#1-1--Purpose">1.1. Purpose</a></dt><dd></dd><dt><a href="#1-2--Conventions">1.2. Conventions</a></dt><dd></dd></dl></dd><dt><a href="#Chapter-2--The-Filesystem">2. The Filesystem</a></dt><dd></dd><dt><a href="#Chapter-3--The-Root-Filesystem">3. The Root Filesystem</a></dt><dd><dl><dt><a href="#3-1--Purpose">3.1. Purpose</a></dt><dd></dd><dt><a href="#3-2--Requirements">3.2. Requirements</a></dt><dd></dd><dt><a href="#3-3--Specific-Options">3.3. Specific Options</a></dt><dd></dd><dt><a href="#3-4---bin---Essential-user-command-binaries--for-use-by-all-users">3.4. /bin : Essential user command binaries (for use by all users)</a></dt><dd><dl><dt><a href="#3-4-1--Purpose">3.4.1. Purpose</a></dt><dd></dd><dt><a href="#3-4-2--Requirements">3.4.2. Requirements</a></dt><dd></dd><dt><a href="#3-4-3--Specific-Options">3.4.3. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#3-5---boot---Static-files-of-the-boot-loader">3.5. /boot : Static files of the boot loader</a></dt><dd><dl><dt><a href="#3-5-1--Purpose">3.5.1. Purpose</a></dt><dd></dd><dt><a href="#3-5-2--Specific-Options">3.5.2. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#3-6---dev---Device-files">3.6. /dev : Device files</a></dt><dd><dl><dt><a href="#3-6-1--Purpose">3.6.1. Purpose</a></dt><dd></dd><dt><a href="#3-6-2--Specific-Options">3.6.2. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#3-7---etc---Host-specific-system-configuration">3.7. /etc : Host-specific system configuration</a></dt><dd><dl><dt><a href="#3-7-1--Purpose">3.7.1. Purpose</a></dt><dd></dd><dt><a href="#3-7-2--Requirements">3.7.2. Requirements</a></dt><dd></dd><dt><a href="#3-7-3--Specific-Options">3.7.3. Specific Options</a></dt><dd></dd><dt><a href="#3-7-4---etc-opt---Configuration-files-for--opt">3.7.4. /etc/opt : Configuration files for /opt</a></dt><dd></dd><dt><a href="#3-7-5---etc-X11---Configuration-for-the-X-Window-System--optional">3.7.5. /etc/X11 : Configuration for the X Window System (optional)</a></dt><dd></dd><dt><a href="#3-7-6---etc-sgml---Configuration-files-for-SGML--optional">3.7.6. /etc/sgml : Configuration files for SGML (optional)</a></dt><dd></dd><dt><a href="#3-7-7---etc-xml---Configuration-files-for-XML--optional">3.7.7. /etc/xml : Configuration files for XML (optional)</a></dt><dd></dd></dl></dd><dt><a href="#3-8---home---User-home-directories--optional">3.8. /home : User home directories (optional)</a></dt><dd><dl><dt><a href="#3-8-1--Purpose">3.8.1. Purpose</a></dt><dd></dd><dt><a href="#3-8-2--Requirements">3.8.2. Requirements</a></dt><dd></dd><dt><a href="#3-8-3--Home-Directory-Specifications-and-Conventions">3.8.3. Home Directory Specifications and Conventions</a></dt><dd></dd></dl></dd><dt><a href="#3-9---lib---Essential-shared-libraries-and-kernel-modules">3.9. /lib : Essential shared libraries and kernel modules</a></dt><dd><dl><dt><a href="#3-9-1--Purpose">3.9.1. Purpose</a></dt><dd></dd><dt><a href="#3-9-2--Requirements">3.9.2. Requirements</a></dt><dd></dd><dt><a href="#3-9-3--Specific-Options">3.9.3. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#3-10---lib-qual----Alternate-format-essential-shared-libraries--optional">3.10. /lib&lt;qual&gt; : Alternate format essential shared libraries (optional)</a></dt><dd><dl><dt><a href="#3-10-1--Purpose">3.10.1. Purpose</a></dt><dd></dd><dt><a href="#3-10-2--Requirements">3.10.2. Requirements</a></dt><dd></dd></dl></dd><dt><a href="#3-11---media---Mount-point-for-removable-media">3.11. /media : Mount point for removable media</a></dt><dd><dl><dt><a href="#3-11-1--Purpose">3.11.1. Purpose</a></dt><dd></dd><dt><a href="#3-11-2--Specific-Options">3.11.2. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#3-12---mnt---Mount-point-for-a-temporarily-mounted-filesystem">3.12. /mnt : Mount point for a temporarily mounted filesystem</a></dt><dd><dl><dt><a href="#3-12-1--Purpose">3.12.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#3-13---opt---Add-on-application-software-packages">3.13. /opt : Add-on application software packages</a></dt><dd><dl><dt><a href="#3-13-1--Purpose">3.13.1. Purpose</a></dt><dd></dd><dt><a href="#3-13-2--Requirements">3.13.2. Requirements</a></dt><dd></dd></dl></dd><dt><a href="#3-14---root---Home-directory-for-the-root-user--optional">3.14. /root : Home directory for the root user (optional)</a></dt><dd><dl><dt><a href="#3-14-1--Purpose">3.14.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#3-15---run---Run-time-variable-data">3.15. /run : Run-time variable data</a></dt><dd><dl><dt><a href="#3-15-1--Purpose">3.15.1. Purpose</a></dt><dd></dd><dt><a href="#3-15-2--Requirements">3.15.2. Requirements</a></dt><dd></dd></dl></dd><dt><a href="#3-16---sbin---System-binaries">3.16. /sbin : System binaries</a></dt><dd><dl><dt><a href="#3-16-1--Purpose">3.16.1. Purpose</a></dt><dd></dd><dt><a href="#3-16-2--Requirements">3.16.2. Requirements</a></dt><dd></dd><dt><a href="#3-16-3--Specific-Options">3.16.3. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#3-17---srv---Data-for-services-provided-by-this-system">3.17. /srv : Data for services provided by this system</a></dt><dd><dl><dt><a href="#3-17-1--Purpose">3.17.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#3-18---tmp---Temporary-files">3.18. /tmp : Temporary files</a></dt><dd><dl><dt><a href="#3-18-1--Purpose">3.18.1. Purpose</a></dt><dd></dd></dl></dd></dl></dd><dt><a href="#Chapter-4--The--usr-Hierarchy">4. The /usr Hierarchy</a></dt><dd><dl><dt><a href="#4-1--Purpose">4.1. Purpose</a></dt><dd></dd><dt><a href="#4-2--Requirements">4.2. Requirements</a></dt><dd></dd><dt><a href="#4-3--Specific-Options">4.3. Specific Options</a></dt><dd></dd><dt><a href="#4-4---usr-bin---Most-user-commands">4.4. /usr/bin : Most user commands</a></dt><dd><dl><dt><a href="#4-4-1--Purpose">4.4.1. Purpose</a></dt><dd></dd><dt><a href="#4-4-2--Requirements">4.4.2. Requirements</a></dt><dd></dd><dt><a href="#4-4-3--Specific-Options">4.4.3. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#4-5---usr-include---Directory-for-standard-include-files">4.5. /usr/include : Directory for standard include files.</a></dt><dd><dl><dt><a href="#4-5-1--Purpose">4.5.1. Purpose</a></dt><dd></dd><dt><a href="#4-5-2--Specific-Options">4.5.2. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#4-6---usr-lib---Libraries-for-programming-and-packages">4.6. /usr/lib : Libraries for programming and packages</a></dt><dd><dl><dt><a href="#4-6-1--Purpose">4.6.1. Purpose</a></dt><dd></dd><dt><a href="#4-6-2--Specific-Options">4.6.2. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#4-7---usr-libexec---Binaries-run-by-other-programs--optional">4.7. /usr/libexec : Binaries run by other programs (optional)</a></dt><dd><dl><dt><a href="#4-7-1--Purpose">4.7.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#4-8---usr-lib-qual----Alternate-format-libraries--optional">4.8. /usr/lib&lt;qual&gt; : Alternate format libraries (optional)</a></dt><dd><dl><dt><a href="#4-8-1--Purpose">4.8.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#4-9---usr-local---Local-hierarchy">4.9. /usr/local : Local hierarchy</a></dt><dd><dl><dt><a href="#4-9-1--Purpose">4.9.1. Purpose</a></dt><dd></dd><dt><a href="#4-9-2--Requirements">4.9.2. Requirements</a></dt><dd></dd><dt><a href="#4-9-3--Specific-Options">4.9.3. Specific Options</a></dt><dd></dd><dt><a href="#4-9-4---usr-local-share---Local-architecture-independent-hierarchy">4.9.4. /usr/local/share : Local architecture-independent hierarchy</a></dt><dd></dd></dl></dd><dt><a href="#4-10---usr-sbin---Non-essential-standard-system-binaries">4.10. /usr/sbin : Non-essential standard system binaries</a></dt><dd><dl><dt><a href="#4-10-1--Purpose">4.10.1. Purpose</a></dt><dd></dd><dt><a href="#4-10-2--Requirements">4.10.2. Requirements</a></dt><dd></dd></dl></dd><dt><a href="#4-11---usr-share---Architecture-independent-data">4.11. /usr/share : Architecture-independent data</a></dt><dd><dl><dt><a href="#4-11-1--Purpose">4.11.1. Purpose</a></dt><dd></dd><dt><a href="#4-11-2--Requirements">4.11.2. Requirements</a></dt><dd></dd><dt><a href="#4-11-3--Specific-Options">4.11.3. Specific Options</a></dt><dd></dd><dt><a href="#4-11-4---usr-share-color---Color-management-information--optional">4.11.4. /usr/share/color : Color management information (optional)</a></dt><dd></dd><dt><a href="#4-11-5---usr-share-dict---Word-lists--optional">4.11.5. /usr/share/dict : Word lists (optional)</a></dt><dd></dd><dt><a href="#4-11-6---usr-share-man---Manual-pages">4.11.6. /usr/share/man : Manual pages</a></dt><dd></dd><dt><a href="#4-11-7---usr-share-misc---Miscellaneous-architecture-independent-data">4.11.7. /usr/share/misc : Miscellaneous architecture-independent data</a></dt><dd></dd><dt><a href="#4-11-8---usr-share-ppd---Printer-definitions--optional">4.11.8. /usr/share/ppd : Printer definitions (optional)</a></dt><dd></dd><dt><a href="#4-11-9---usr-share-sgml---SGML-data--optional">4.11.9. /usr/share/sgml : SGML data (optional)</a></dt><dd></dd><dt><a href="#4-11-10---usr-share-xml---XML-data--optional">4.11.10. /usr/share/xml : XML data (optional)</a></dt><dd></dd></dl></dd><dt><a href="#4-12---usr-src---Source-code--optional">4.12. /usr/src : Source code (optional)</a></dt><dd><dl><dt><a href="#4-12-1--Purpose">4.12.1. Purpose</a></dt><dd></dd></dl></dd></dl></dd><dt><a href="#Chapter-5--The--var-Hierarchy">5. The /var Hierarchy</a></dt><dd><dl><dt><a href="#5-1--Purpose">5.1. Purpose</a></dt><dd></dd><dt><a href="#5-2--Requirements">5.2. Requirements</a></dt><dd></dd><dt><a href="#5-3--Specific-Options">5.3. Specific Options</a></dt><dd></dd><dt><a href="#5-4---var-account---Process-accounting-logs--optional">5.4. /var/account : Process accounting logs (optional)</a></dt><dd><dl><dt><a href="#5-4-1--Purpose">5.4.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#5-5---var-cache---Application-cache-data">5.5. /var/cache : Application cache data</a></dt><dd><dl><dt><a href="#5-5-1--Purpose">5.5.1. Purpose</a></dt><dd></dd><dt><a href="#5-5-2--Specific-Options">5.5.2. Specific Options</a></dt><dd></dd><dt><a href="#5-5-3---var-cache-fonts---Locally-generated-fonts--optional">5.5.3. /var/cache/fonts : Locally-generated fonts (optional)</a></dt><dd></dd><dt><a href="#5-5-4---var-cache-man---Locally-formatted-manual-pages--optional">5.5.4. /var/cache/man : Locally-formatted manual pages (optional)</a></dt><dd></dd></dl></dd><dt><a href="#5-6---var-crash---System-crash-dumps--optional">5.6. /var/crash : System crash dumps (optional)</a></dt><dd><dl><dt><a href="#5-6-1--Purpose">5.6.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#5-7---var-games---Variable-game-data--optional">5.7. /var/games : Variable game data (optional)</a></dt><dd><dl><dt><a href="#5-7-1--Purpose">5.7.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#5-8---var-lib---Variable-state-information">5.8. /var/lib : Variable state information</a></dt><dd><dl><dt><a href="#5-8-1--Purpose">5.8.1. Purpose</a></dt><dd></dd><dt><a href="#5-8-2--Requirements">5.8.2. Requirements</a></dt><dd></dd><dt><a href="#5-8-3--Specific-Options">5.8.3. Specific Options</a></dt><dd></dd><dt><a href="#5-8-4---var-lib--editor----Editor-backup-files-and-state--optional">5.8.4. /var/lib/&lt;editor&gt; : Editor backup files and state (optional)</a></dt><dd></dd><dt><a href="#5-8-5---var-lib-color---Color-management-information--optional">5.8.5. /var/lib/color : Color management information (optional)</a></dt><dd></dd><dt><a href="#5-8-6---var-lib-hwclock---State-directory-for-hwclock--optional">5.8.6. /var/lib/hwclock : State directory for hwclock (optional)</a></dt><dd></dd><dt><a href="#5-8-7---var-lib-misc---Miscellaneous-variable-data">5.8.7. /var/lib/misc : Miscellaneous variable data</a></dt><dd></dd></dl></dd><dt><a href="#5-9---var-lock---Lock-files">5.9. /var/lock : Lock files</a></dt><dd><dl><dt><a href="#5-9-1--Purpose">5.9.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#5-10---var-log---Log-files-and-directories">5.10. /var/log : Log files and directories</a></dt><dd><dl><dt><a href="#5-10-1--Purpose">5.10.1. Purpose</a></dt><dd></dd><dt><a href="#5-10-2--Specific-Options">5.10.2. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#5-11---var-mail---User-mailbox-files--optional">5.11. /var/mail : User mailbox files (optional)</a></dt><dd><dl><dt><a href="#5-11-1--Purpose">5.11.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#5-12---var-opt---Variable-data-for--opt">5.12. /var/opt : Variable data for /opt</a></dt><dd><dl><dt><a href="#5-12-1--Purpose">5.12.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#5-13---var-run---Run-time-variable-data">5.13. /var/run : Run-time variable data</a></dt><dd><dl><dt><a href="#5-13-1--Purpose">5.13.1. Purpose</a></dt><dd></dd><dt><a href="#5-13-2--Requirements">5.13.2. Requirements</a></dt><dd></dd></dl></dd><dt><a href="#5-14---var-spool---Application-spool-data">5.14. /var/spool : Application spool data</a></dt><dd><dl><dt><a href="#5-14-1--Purpose">5.14.1. Purpose</a></dt><dd></dd><dt><a href="#5-14-2--Specific-Options">5.14.2. Specific Options</a></dt><dd></dd><dt><a href="#5-14-3---var-spool-lpd---Line-printer-daemon-print-queues--optional">5.14.3. /var/spool/lpd : Line-printer daemon print queues (optional)</a></dt><dd></dd><dt><a href="#5-14-4---var-spool-rwho---Rwhod-files--optional">5.14.4. /var/spool/rwho : Rwhod files (optional)</a></dt><dd></dd></dl></dd><dt><a href="#5-15---var-tmp---Temporary-files-preserved-between-system-reboots">5.15. /var/tmp : Temporary files preserved between system reboots</a></dt><dd><dl><dt><a href="#5-15-1--Purpose">5.15.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#5-16---var-yp---Network-Information-Service--NIS--database-files--optional">5.16. /var/yp : Network Information Service (NIS) database files (optional)</a></dt><dd><dl><dt><a href="#5-16-1--Purpose">5.16.1. Purpose</a></dt><dd></dd></dl></dd></dl></dd><dt><a href="#Chapter-6--Operating-System-Specific-Annex">6. Operating System Specific Annex</a></dt><dd><dl><dt><a href="#6-1--Linux">6.1. Linux</a></dt><dd><dl><dt><a href="#6-1-1------Root-directory">6.1.1. / : Root directory</a></dt><dd></dd><dt><a href="#6-1-2---bin---Essential-user-command-binaries--for-use-by-all-users">6.1.2. /bin : Essential user command binaries (for use by all users)</a></dt><dd></dd><dt><a href="#6-1-3---dev---Devices-and-special-files">6.1.3. /dev : Devices and special files</a></dt><dd></dd><dt><a href="#6-1-4---etc---Host-specific-system-configuration">6.1.4. /etc : Host-specific system configuration</a></dt><dd></dd><dt><a href="#6-1-5---proc---Kernel-and-process-information-virtual-filesystem">6.1.5. /proc : Kernel and process information virtual filesystem</a></dt><dd></dd><dt><a href="#6-1-6---sbin---Essential-system-binaries">6.1.6. /sbin : Essential system binaries</a></dt><dd></dd><dt><a href="#6-1-7---sys---Kernel-and-system-information-virtual-filesystem">6.1.7. /sys : Kernel and system information virtual filesystem</a></dt><dd></dd><dt><a href="#6-1-8---usr-include---Header-files-included-by-C-programs">6.1.8. /usr/include : Header files included by C programs</a></dt><dd></dd><dt><a href="#6-1-9---usr-src---Source-code">6.1.9. /usr/src : Source code</a></dt><dd></dd><dt><a href="#6-1-10---var-spool-cron---cron-and-at-jobs">6.1.10. /var/spool/cron : cron and at jobs</a></dt><dd></dd></dl></dd></dl></dd><dt><a href="#Chapter-7--Appendix">7. Appendix</a></dt><dd><dl><dt><a href="#7-1--The-FHS-mailing-list">7.1. The FHS mailing list</a></dt><dd></dd><dt><a href="#7-2--Background-of-the-FHS">7.2. Background of the FHS</a></dt><dd></dd><dt><a href="#7-3--General-Guidelines">7.3. General Guidelines</a></dt><dd></dd><dt><a href="#7-4--Scope">7.4. Scope</a></dt><dd></dd><dt><a href="#7-5--Acknowledgments">7.5. Acknowledgments</a></dt><dd></dd><dt><a href="#7-6--Contributors">7.6. Contributors</a></dt><dd></dd></dl></dd></dl>
 
 ## 第1章 はじめに {#Chapter-1--Introduction}
 
 
 <p><strong>目次</strong></p>
 
-<dl><dt><a href="#purpose">1.1. Purpose</a></dt><dd></dd><dt><a href="#conventions">1.2. Conventions</a></dt><dd></dd></dl>
+<dl><dt><a href="#1-1--Purpose">1.1. Purpose</a></dt><dd></dd><dt><a href="#1-2--Conventions">1.2. Conventions</a></dt><dd></dd></dl>
 
 ### 1\.1\. 目的 {#1-1--Purpose}
 
@@ -115,7 +115,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 
 <p><strong>目次</strong></p>
 
-<dl><dt><a href="#purpose2">3.1. Purpose</a></dt><dd></dd><dt><a href="#requirements">3.2. Requirements</a></dt><dd></dd><dt><a href="#specificOptions">3.3. Specific Options</a></dt><dd></dd><dt><a href="#binEssentialUserCommandBinaries">3.4. /bin : Essential user command binaries (for use by all users)</a></dt><dd><dl><dt><a href="#purpose3">3.4.1. Purpose</a></dt><dd></dd><dt><a href="#requirements2">3.4.2. Requirements</a></dt><dd></dd><dt><a href="#specificOptions2">3.4.3. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#bootStaticFilesOfTheBootLoader">3.5. /boot : Static files of the boot loader</a></dt><dd><dl><dt><a href="#purpose4">3.5.1. Purpose</a></dt><dd></dd><dt><a href="#specificOptions3">3.5.2. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#devDeviceFiles">3.6. /dev : Device files</a></dt><dd><dl><dt><a href="#purpose5">3.6.1. Purpose</a></dt><dd></dd><dt><a href="#specificOptions4">3.6.2. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#etcHostspecificSystemConfiguration">3.7. /etc : Host-specific system configuration</a></dt><dd><dl><dt><a href="#purpose6">3.7.1. Purpose</a></dt><dd></dd><dt><a href="#requirements3">3.7.2. Requirements</a></dt><dd></dd><dt><a href="#specificOptions5">3.7.3. Specific Options</a></dt><dd></dd><dt><a href="#etcoptConfigurationFilesForOpt">3.7.4. /etc/opt : Configuration files for /opt</a></dt><dd></dd><dt><a href="#etcx11ConfigurationForTheXWindowS">3.7.5. /etc/X11 : Configuration for the X Window System (optional)</a></dt><dd></dd><dt><a href="#etcsgmlConfigurationFilesForSgmlAn">3.7.6. /etc/sgml : Configuration files for SGML (optional)</a></dt><dd></dd><dt><a href="#idm236088418512">3.7.7. /etc/xml : Configuration files for XML (optional)</a></dt><dd></dd></dl></dd><dt><a href="#homeUserHomeDirectories">3.8. /home : User home directories (optional)</a></dt><dd><dl><dt><a href="#purpose10">3.8.1. Purpose</a></dt><dd></dd><dt><a href="#requirements4a">3.8.2. Requirements</a></dt><dd></dd><dt><a href="#homeReferences">3.8.3. Home Directory Specifications and Conventions</a></dt><dd></dd></dl></dd><dt><a href="#libEssentialSharedLibrariesAndKern">3.9. /lib : Essential shared libraries and kernel modules</a></dt><dd><dl><dt><a href="#purpose11">3.9.1. Purpose</a></dt><dd></dd><dt><a href="#requirements5">3.9.2. Requirements</a></dt><dd></dd><dt><a href="#specificOptions7">3.9.3. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#libltqualgtAlternateFormatEssential">3.10. /lib&lt;qual&gt; : Alternate format essential shared libraries (optional)</a></dt><dd><dl><dt><a href="#purpose12">3.10.1. Purpose</a></dt><dd></dd><dt><a href="#requirements6">3.10.2. Requirements</a></dt><dd></dd></dl></dd><dt><a href="#mediaMountPoint">3.11. /media : Mount point for removable media</a></dt><dd><dl><dt><a href="#purposeMediaMountPoint">3.11.1. Purpose</a></dt><dd></dd><dt><a href="#specificOptionsMediaMount">3.11.2. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#mntMountPointForATemporarilyMount">3.12. /mnt : Mount point for a temporarily mounted filesystem</a></dt><dd><dl><dt><a href="#purpose13">3.12.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#optAddonApplicationSoftwarePackages">3.13. /opt : Add-on application software packages</a></dt><dd><dl><dt><a href="#purpose14">3.13.1. Purpose</a></dt><dd></dd><dt><a href="#requirements7">3.13.2. Requirements</a></dt><dd></dd></dl></dd><dt><a href="#rootHomeDirectoryForTheRootUser">3.14. /root : Home directory for the root user (optional)</a></dt><dd><dl><dt><a href="#purpose15">3.14.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#runRuntimeVariableData">3.15. /run : Run-time variable data</a></dt><dd><dl><dt><a href="#runPurpose">3.15.1. Purpose</a></dt><dd></dd><dt><a href="#runRequirements">3.15.2. Requirements</a></dt><dd></dd></dl></dd><dt><a href="#sbinSystemBinaries">3.16. /sbin : System binaries</a></dt><dd><dl><dt><a href="#purpose16">3.16.1. Purpose</a></dt><dd></dd><dt><a href="#requirements8">3.16.2. Requirements</a></dt><dd></dd><dt><a href="#specificOptions8">3.16.3. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#srvDataForServicesProvidedBySystem">3.17. /srv : Data for services provided by this system</a></dt><dd><dl><dt><a href="#purpose16a">3.17.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#tmpTemporaryFiles">3.18. /tmp : Temporary files</a></dt><dd><dl><dt><a href="#purpose17">3.18.1. Purpose</a></dt><dd></dd></dl></dd></dl>
+<dl><dt><a href="#3-1--Purpose">3.1. Purpose</a></dt><dd></dd><dt><a href="#3-2--Requirements">3.2. Requirements</a></dt><dd></dd><dt><a href="#3-3--Specific-Options">3.3. Specific Options</a></dt><dd></dd><dt><a href="#3-4---bin---Essential-user-command-binaries--for-use-by-all-users">3.4. /bin : Essential user command binaries (for use by all users)</a></dt><dd><dl><dt><a href="#3-4-1--Purpose">3.4.1. Purpose</a></dt><dd></dd><dt><a href="#3-4-2--Requirements">3.4.2. Requirements</a></dt><dd></dd><dt><a href="#3-4-3--Specific-Options">3.4.3. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#3-5---boot---Static-files-of-the-boot-loader">3.5. /boot : Static files of the boot loader</a></dt><dd><dl><dt><a href="#3-5-1--Purpose">3.5.1. Purpose</a></dt><dd></dd><dt><a href="#3-5-2--Specific-Options">3.5.2. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#3-6---dev---Device-files">3.6. /dev : Device files</a></dt><dd><dl><dt><a href="#3-6-1--Purpose">3.6.1. Purpose</a></dt><dd></dd><dt><a href="#3-6-2--Specific-Options">3.6.2. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#3-7---etc---Host-specific-system-configuration">3.7. /etc : Host-specific system configuration</a></dt><dd><dl><dt><a href="#3-7-1--Purpose">3.7.1. Purpose</a></dt><dd></dd><dt><a href="#3-7-2--Requirements">3.7.2. Requirements</a></dt><dd></dd><dt><a href="#3-7-3--Specific-Options">3.7.3. Specific Options</a></dt><dd></dd><dt><a href="#3-7-4---etc-opt---Configuration-files-for--opt">3.7.4. /etc/opt : Configuration files for /opt</a></dt><dd></dd><dt><a href="#3-7-5---etc-X11---Configuration-for-the-X-Window-System--optional">3.7.5. /etc/X11 : Configuration for the X Window System (optional)</a></dt><dd></dd><dt><a href="#3-7-6---etc-sgml---Configuration-files-for-SGML--optional">3.7.6. /etc/sgml : Configuration files for SGML (optional)</a></dt><dd></dd><dt><a href="#3-7-7---etc-xml---Configuration-files-for-XML--optional">3.7.7. /etc/xml : Configuration files for XML (optional)</a></dt><dd></dd></dl></dd><dt><a href="#3-8---home---User-home-directories--optional">3.8. /home : User home directories (optional)</a></dt><dd><dl><dt><a href="#3-8-1--Purpose">3.8.1. Purpose</a></dt><dd></dd><dt><a href="#3-8-2--Requirements">3.8.2. Requirements</a></dt><dd></dd><dt><a href="#3-8-3--Home-Directory-Specifications-and-Conventions">3.8.3. Home Directory Specifications and Conventions</a></dt><dd></dd></dl></dd><dt><a href="#3-9---lib---Essential-shared-libraries-and-kernel-modules">3.9. /lib : Essential shared libraries and kernel modules</a></dt><dd><dl><dt><a href="#3-9-1--Purpose">3.9.1. Purpose</a></dt><dd></dd><dt><a href="#3-9-2--Requirements">3.9.2. Requirements</a></dt><dd></dd><dt><a href="#3-9-3--Specific-Options">3.9.3. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#3-10---lib-qual----Alternate-format-essential-shared-libraries--optional">3.10. /lib&lt;qual&gt; : Alternate format essential shared libraries (optional)</a></dt><dd><dl><dt><a href="#3-10-1--Purpose">3.10.1. Purpose</a></dt><dd></dd><dt><a href="#3-10-2--Requirements">3.10.2. Requirements</a></dt><dd></dd></dl></dd><dt><a href="#3-11---media---Mount-point-for-removable-media">3.11. /media : Mount point for removable media</a></dt><dd><dl><dt><a href="#3-11-1--Purpose">3.11.1. Purpose</a></dt><dd></dd><dt><a href="#3-11-2--Specific-Options">3.11.2. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#3-12---mnt---Mount-point-for-a-temporarily-mounted-filesystem">3.12. /mnt : Mount point for a temporarily mounted filesystem</a></dt><dd><dl><dt><a href="#3-12-1--Purpose">3.12.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#3-13---opt---Add-on-application-software-packages">3.13. /opt : Add-on application software packages</a></dt><dd><dl><dt><a href="#3-13-1--Purpose">3.13.1. Purpose</a></dt><dd></dd><dt><a href="#3-13-2--Requirements">3.13.2. Requirements</a></dt><dd></dd></dl></dd><dt><a href="#3-14---root---Home-directory-for-the-root-user--optional">3.14. /root : Home directory for the root user (optional)</a></dt><dd><dl><dt><a href="#3-14-1--Purpose">3.14.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#3-15---run---Run-time-variable-data">3.15. /run : Run-time variable data</a></dt><dd><dl><dt><a href="#3-15-1--Purpose">3.15.1. Purpose</a></dt><dd></dd><dt><a href="#3-15-2--Requirements">3.15.2. Requirements</a></dt><dd></dd></dl></dd><dt><a href="#3-16---sbin---System-binaries">3.16. /sbin : System binaries</a></dt><dd><dl><dt><a href="#3-16-1--Purpose">3.16.1. Purpose</a></dt><dd></dd><dt><a href="#3-16-2--Requirements">3.16.2. Requirements</a></dt><dd></dd><dt><a href="#3-16-3--Specific-Options">3.16.3. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#3-17---srv---Data-for-services-provided-by-this-system">3.17. /srv : Data for services provided by this system</a></dt><dd><dl><dt><a href="#3-17-1--Purpose">3.17.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#3-18---tmp---Temporary-files">3.18. /tmp : Temporary files</a></dt><dd><dl><dt><a href="#3-18-1--Purpose">3.18.1. Purpose</a></dt><dd></dd></dl></dd></dl>
 
 ### 3\.1\. 目的 {#3-1--Purpose}
 
@@ -168,7 +168,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 #### 3\.4\.1\. 目的 {#3-4-1--Purpose}
 
 
-<p><code>/bin</code> には、システム管理者とユーザーの両方が使えるコマンドのうち、他のファイルシステムがマウントされていないとき（たとえばシングルユーザーモード）に必要なものを格納します。スクリプトが間接的に使うコマンドを格納してもかまいません。<a href="#ftn.idm236088643344">[1]</a></p>
+<p id="idm236088643344"><code>/bin</code> には、システム管理者とユーザーの両方が使えるコマンドのうち、他のファイルシステムがマウントされていないとき（たとえばシングルユーザーモード）に必要なものを格納します。スクリプトが間接的に使うコマンドを格納してもかまいません。<a href="#ftn.idm236088643344">[1]</a></p>
 
 #### 3\.4\.2\. 要件 {#3-4-2--Requirements}
 
@@ -244,7 +244,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 #### 3\.7\.1\. 目的 {#3-7-1--Purpose}
 
 
-<p><code>/etc</code> 階層には設定ファイルを格納します。「設定ファイル」とは、プログラムの動作を制御するために使うローカルファイルです。静的でなければならず、実行可能なバイナリであってはなりません。<a href="#ftn.idm236088529392">[2]</a></p>
+<p id="idm236088529392"><code>/etc</code> 階層には設定ファイルを格納します。「設定ファイル」とは、プログラムの動作を制御するために使うローカルファイルです。静的でなければならず、実行可能なバイナリであってはなりません。<a href="#ftn.idm236088529392">[2]</a></p>
 
 <p>ファイルは <code>/etc</code> の直下ではなく、<code>/etc</code> のサブディレクトリに格納することを推奨します。</p>
 
@@ -264,11 +264,11 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 
 <div class="manual-table"><table><tbody><tr><th><p>ディレクトリ</p></th><th><p>説明</p></th></tr><tr><td><p>X11</p></td><td><p>X Window System の設定（任意）</p></td></tr><tr><td><p>sgml</p></td><td><p>SGML の設定（任意）</p></td></tr><tr><td><p>xml</p></td><td><p>XML の設定（任意）</p></td></tr></tbody></table></div>
 
-<p>対応するサブシステムがインストールされている場合、<code>/etc</code> には次のファイル、またはそれらへのシンボリックリンクが存在しなければなりません。<a href="#ftn.idm236088507872">[3]</a></p>
+<p id="idm236088507872">対応するサブシステムがインストールされている場合、<code>/etc</code> には次のファイル、またはそれらへのシンボリックリンクが存在しなければなりません。<a href="#ftn.idm236088507872">[3]</a></p>
 
 <div class="manual-table"><table><tbody><tr><th><p>ファイル</p></th><th><p>説明</p></th></tr><tr><td><p><code>csh.login</code></p></td><td><p>C シェルのログイン時に使うシステム全体の初期化ファイル（任意）</p></td></tr><tr><td><p><code>exports</code></p></td><td><p>NFS ファイルシステムのアクセス制御リスト（任意）</p></td></tr><tr><td><p><code>fstab</code></p></td><td><p>ファイルシステムに関する静的な情報（任意）</p></td></tr><tr><td><p><code>ftpusers</code></p></td><td><p>FTP デーモンのユーザーアクセス制御リスト（任意）</p></td></tr><tr><td><p><code>gateways</code></p></td><td><p>routed 用のゲートウェイ一覧ファイル（任意）</p></td></tr><tr><td><p><code>gettydefs</code></p></td><td><p>getty が使う速度と端末の設定（任意）</p></td></tr><tr><td><p><code>group</code></p></td><td><p>ユーザーグループファイル（任意）</p></td></tr><tr><td><p><code>host.conf</code></p></td><td><p>リゾルバー設定ファイル（任意）</p></td></tr><tr><td><p><code>hosts</code></p></td><td><p>ホスト名に関する静的な情報（任意）</p></td></tr><tr><td><p><code>hosts.allow</code></p></td><td><p>TCP wrappers のホストアクセスファイル（任意）</p></td></tr><tr><td><p><code>hosts.deny</code></p></td><td><p>TCP wrappers のホストアクセスファイル（任意）</p></td></tr><tr><td><p><code>hosts.equiv</code></p></td><td><p>rlogin、rsh、rcp 用の信頼するホストの一覧（任意）</p></td></tr><tr><td><p><code>hosts.lpd</code></p></td><td><p>lpd 用の信頼するホストの一覧（任意）</p></td></tr><tr><td><p><code>inetd.conf</code></p></td><td><p>inetd の設定ファイル（任意）</p></td></tr><tr><td><p><code>inittab</code></p></td><td><p>init の設定ファイル（任意）</p></td></tr><tr><td><p><code>issue</code></p></td><td><p>ログイン前のメッセージと識別情報のファイル（任意）</p></td></tr><tr><td><p><code>ld.so.conf</code></p></td><td><p>共有ライブラリを検索する追加ディレクトリの一覧（任意）</p></td></tr><tr><td><p><code>motd</code></p></td><td><p>ログイン後に表示する当日のメッセージのファイル（任意）</p></td></tr><tr><td><p><code>mtab</code></p></td><td><p>ファイルシステムに関する動的な情報（任意）</p></td></tr><tr><td><p><code>mtools.conf</code></p></td><td><p>mtools の設定ファイル（任意）</p></td></tr><tr><td><p><code>networks</code></p></td><td><p>ネットワーク名に関する静的な情報（任意）</p></td></tr><tr><td><p><code>passwd</code></p></td><td><p>パスワードファイル（任意）</p></td></tr><tr><td><p><code>printcap</code></p></td><td><p>lpd のプリンター機能データベース（任意）</p></td></tr><tr><td><p><code>profile</code></p></td><td><p>sh シェルのログイン時に使うシステム全体の初期化ファイル（任意）</p></td></tr><tr><td><p><code>protocols</code></p></td><td><p>IP プロトコルの一覧（任意）</p></td></tr><tr><td><p><code>resolv.conf</code></p></td><td><p>リゾルバー設定ファイル（任意）</p></td></tr><tr><td><p><code>rpc</code></p></td><td><p>RPC プロトコルの一覧（任意）</p></td></tr><tr><td><p><code>securetty</code></p></td><td><p>root ログインの TTY アクセス制御（任意）</p></td></tr><tr><td><p><code>services</code></p></td><td><p>ネットワークサービスのポート名（任意）</p></td></tr><tr><td><p><code>shells</code></p></td><td><p>有効なログインシェルのパス名（任意）</p></td></tr><tr><td><p><code>syslog.conf</code></p></td><td><p>syslogd の設定ファイル（任意）</p></td></tr></tbody></table></div>
 
-<p><code>mtab</code> は <code>/etc</code> の静的な性質に適合しませんが、歴史的な理由で例外とします。<a href="#ftn.idm236088451984">[4]</a></p>
+<p id="idm236088451984"><code>mtab</code> は <code>/etc</code> の静的な性質に適合しませんが、歴史的な理由で例外とします。<a href="#ftn.idm236088451984">[4]</a></p>
 
 #### 3\.7\.4\. /etc/opt : /opt の設定ファイル {#3-7-4---etc-opt---Configuration-files-for--opt}
 
@@ -305,7 +305,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 
 <div class="manual-table"><table><tbody><tr><th><p>ファイル</p></th><th><p>説明</p></th></tr><tr><td><p><code>xorg.conf</code></p></td><td><p>X.org バージョン7以降の設定ファイル（任意）</p></td></tr><tr><td><p><code>Xmodmap</code></p></td><td><p>X11 全体のキーボード変更ファイル（任意）</p></td></tr></tbody></table></div>
 
-<p><code>/etc/X11</code> のサブディレクトリには、<code>xdm</code> 用のものや、それを必要とする他のプログラム（たとえば一部のウィンドウマネージャー）用のものを含めてもかまいません。<a href="#ftn.idm236088427216">[5]</a></p>
+<p id="idm236088427216"><code>/etc/X11</code> のサブディレクトリには、<code>xdm</code> 用のものや、それを必要とする他のプログラム（たとえば一部のウィンドウマネージャー）用のものを含めてもかまいません。<a href="#ftn.idm236088427216">[5]</a></p>
 
 #### 3\.7\.6\. /etc/sgml : SGML の設定ファイル（任意） {#3-7-6---etc-sgml---Configuration-files-for-SGML--optional}
 
@@ -329,17 +329,17 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 #### 3\.8\.1\. 目的 {#3-8-1--Purpose}
 
 
-<p><code>/home</code> はかなり標準的な概念ですが、明らかにサイト固有のファイルシステムです。<a href="#ftn.idm236088412656">[6]</a> 構成はホストごとに異なります。したがって、プログラムはホームディレクトリの場所を特定の位置と仮定すべきではなく、問い合わせて取得すべきです。<a href="#ftn.idm236088405632">[7]</a></p>
+<p id="idm236088412656"><code>/home</code> はかなり標準的な概念ですが、明らかにサイト固有のファイルシステムです。<a href="#ftn.idm236088412656">[6]</a> 構成はホストごとに異なります。したがって、プログラムはホームディレクトリの場所を特定の位置と仮定すべきではなく、問い合わせて取得すべきです。<a href="#ftn.idm236088405632">[7]</a></p>
 
 #### 3\.8\.2\. 要件 {#3-8-2--Requirements}
 
 
-<p>アプリケーションのユーザー固有の設定ファイルは、ユーザーのホームディレクトリ内の、名前が「.」で始まるファイル（ドットファイル）に保存します。アプリケーションが複数のドットファイルを作成する必要がある場合、それらは名前が「.」で始まるサブディレクトリ（ドットディレクトリ）に置くべきです。その場合、設定ファイル名は「.」で始めるべきではありません。<a href="#ftn.idm236088400112">[8]</a></p>
+<p id="idm236088400112">アプリケーションのユーザー固有の設定ファイルは、ユーザーのホームディレクトリ内の、名前が「.」で始まるファイル（ドットファイル）に保存します。アプリケーションが複数のドットファイルを作成する必要がある場合、それらは名前が「.」で始まるサブディレクトリ（ドットディレクトリ）に置くべきです。その場合、設定ファイル名は「.」で始めるべきではありません。<a href="#ftn.idm236088400112">[8]</a></p>
 
 #### 3\.8\.3\. ホームディレクトリの仕様と慣例 {#3-8-3--Home-Directory-Specifications-and-Conventions}
 
 
-<p>ホームディレクトリの配置を標準化する試みは過去に数多くあり、XDG Base Directories 仕様 <a href="#ftn.idm236088397728">[9]</a> や、ユーザーディレクトリの内容に関する GLib の慣例 <a href="#ftn.idm236088395888">[10]</a> などがあります。今後もこの方向の取り組みがあり得ます。これらの仕様や慣例を使うソフトウェアに対応するため、ディストリビューションは、それらに従うディレクトリ階層を作成してもかまいません。その階層をホームディレクトリ配下に置いてもかまいません。</p>
+<p id="idm236088397728">ホームディレクトリの配置を標準化する試みは過去に数多くあり、XDG Base Directories 仕様 <a href="#ftn.idm236088397728">[9]</a> や、ユーザーディレクトリの内容に関する GLib の慣例 <a href="#ftn.idm236088395888">[10]</a> などがあります。今後もこの方向の取り組みがあり得ます。これらの仕様や慣例を使うソフトウェアに対応するため、ディストリビューションは、それらに従うディレクトリ階層を作成してもかまいません。その階層をホームディレクトリ配下に置いてもかまいません。</p>
 
 ### 3\.9\. /lib : 不可欠な共有ライブラリとカーネルモジュール {#3-9---lib---Essential-shared-libraries-and-kernel-modules}
 
@@ -347,7 +347,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 #### 3\.9\.1\. 目的 {#3-9-1--Purpose}
 
 
-<p><code>/lib</code> ディレクトリには、システムの起動と、ルートファイルシステム上のコマンド、すなわち <code>/bin</code> および <code>/sbin</code> 内のバイナリの実行に必要な共有ライブラリのイメージを格納します。<a href="#ftn.idm236088389760">[11]</a></p>
+<p id="idm236088389760"><code>/lib</code> ディレクトリには、システムの起動と、ルートファイルシステム上のコマンド、すなわち <code>/bin</code> および <code>/sbin</code> 内のバイナリの実行に必要な共有ライブラリのイメージを格納します。<a href="#ftn.idm236088389760">[11]</a></p>
 
 #### 3\.9\.2\. 要件 {#3-9-2--Requirements}
 
@@ -356,7 +356,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 
 <div class="manual-table"><table><tbody><tr><th><p>ファイル</p></th><th><p>説明</p></th></tr><tr><td><p><code>libc.so.*</code></p></td><td><p>動的リンクされる C ライブラリ（任意）</p></td></tr><tr><td><p><code>ld*</code></p></td><td><p>実行時リンカー/ローダー（任意）</p></td></tr></tbody></table></div>
 
-<p>C プリプロセッサーがインストールされている場合、歴史的な理由から、<em>/lib/cpp</em> はそれへの参照でなければなりません。<a href="#ftn.idm236088374992">[12]</a></p>
+<p id="idm236088374992">C プリプロセッサーがインストールされている場合、歴史的な理由から、<em>/lib/cpp</em> はそれへの参照でなければなりません。<a href="#ftn.idm236088374992">[12]</a></p>
 
 #### 3\.9\.3\. 個別の選択事項 {#3-9-3--Specific-Options}
 
@@ -371,12 +371,12 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 #### 3\.10\.1\. 目的 {#3-10-1--Purpose}
 
 
-<p>別々のライブラリを必要とする複数のバイナリ形式に対応するシステムでは、<code>/lib</code> ディレクトリの別形式が1つ以上存在してもかまいません。<a href="#ftn.idm236088363216">[13]</a></p>
+<p id="idm236088363216">別々のライブラリを必要とする複数のバイナリ形式に対応するシステムでは、<code>/lib</code> ディレクトリの別形式が1つ以上存在してもかまいません。<a href="#ftn.idm236088363216">[13]</a></p>
 
 #### 3\.10\.2\. 要件 {#3-10-2--Requirements}
 
 
-<p>これらのディレクトリが1つ以上存在する場合、その内容の要件は通常の <code>/lib</code> と同じですが、<code>/lib&lt;qual&gt;/cpp</code> は必要ありません。<a href="#ftn.idm236088357376">[14]</a></p>
+<p id="idm236088357376">これらのディレクトリが1つ以上存在する場合、その内容の要件は通常の <code>/lib</code> と同じですが、<code>/lib&lt;qual&gt;/cpp</code> は必要ありません。<a href="#ftn.idm236088357376">[14]</a></p>
 
 ### 3\.11\. /media : リムーバブルメディアのマウントポイント {#3-11---media---Mount-point-for-removable-media}
 
@@ -398,7 +398,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 
 <div class="manual-table"><table><tbody><tr><th><p>ディレクトリ</p></th><th><p>説明</p></th></tr><tr><td><p><code>floppy</code></p></td><td><p>フロッピードライブ（任意）</p></td></tr><tr><td><p><code>cdrom</code></p></td><td><p>CD-ROM ドライブ（任意）</p></td></tr><tr><td><p><code>cdrecorder</code></p></td><td><p>CD 書き込みドライブ（任意）</p></td></tr><tr><td><p><code>zip</code></p></td><td><p>Zip ドライブ（任意）</p></td></tr></tbody></table></div>
 
-<p>特定の種類のメディアをマウントするデバイスが複数あるシステムでは、上記の名前に0から始まる数字を付けてマウント用ディレクトリを作成できます。ただし、数字を付けない名前も存在しなければなりません。<a href="#ftn.idm236088334544">[15]</a></p>
+<p id="idm236088334544">特定の種類のメディアをマウントするデバイスが複数あるシステムでは、上記の名前に0から始まる数字を付けてマウント用ディレクトリを作成できます。ただし、数字を付けない名前も存在しなければなりません。<a href="#ftn.idm236088334544">[15]</a></p>
 
 ### 3\.12\. /mnt : 一時的にマウントするファイルシステムのマウントポイント {#3-12---mnt---Mount-point-for-a-temporarily-mounted-filesystem}
 
@@ -456,7 +456,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 #### 3\.14\.1\. 目的 {#3-14-1--Purpose}
 
 
-<p>root アカウントのホームディレクトリは、開発者またはローカルの好みで決めてもかまいませんが、ここを既定の場所として推奨します。<a href="#ftn.idm236088285600">[16]</a></p>
+<p id="idm236088285600">root アカウントのホームディレクトリは、開発者またはローカルの好みで決めてもかまいませんが、ここを既定の場所として推奨します。<a href="#ftn.idm236088285600">[16]</a></p>
 
 ### 3\.15\. /run : 実行時の可変データ {#3-15---run---Run-time-variable-data}
 
@@ -468,7 +468,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 
 <p>このディレクトリの役割は、以前は <code>/var/run</code> が担っていました。一般に、後方互換性のため、プログラムは <code>/var/run</code> を使い続けて <code>/run</code> に定めた要件を満たしてもかまいません。<code>/run</code> に移行したプログラムは、<code>/var/run</code> の節で述べる例外を除き、<code>/var/run</code> の使用をやめるべきです。</p>
 
-<p>プログラムは <code>/run</code> のサブディレクトリを持ってもかまいません。実行時ファイルを複数使うプログラムには、そうすることを奨励します。ユーザーも <code>/run</code> のサブディレクトリを持ってもかまいませんが、<code>/run</code> 自体や他のサブディレクトリが不正に使用されないよう、アクセス権を適切に制限する必要があります。<a href="#ftn.idm236088274176">[17]</a></p>
+<p id="idm236088274176">プログラムは <code>/run</code> のサブディレクトリを持ってもかまいません。実行時ファイルを複数使うプログラムには、そうすることを奨励します。ユーザーも <code>/run</code> のサブディレクトリを持ってもかまいませんが、<code>/run</code> 自体や他のサブディレクトリが不正に使用されないよう、アクセス権を適切に制限する必要があります。<a href="#ftn.idm236088274176">[17]</a></p>
 
 #### 3\.15\.2\. 要件 {#3-15-2--Requirements}
 
@@ -487,7 +487,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 #### 3\.16\.1\. 目的 {#3-16-1--Purpose}
 
 
-<p>システム管理用ユーティリティーと、その他の root 専用コマンドは、<code>/sbin</code>、<code>/usr/sbin</code>、<code>/usr/local/sbin</code> に格納します。<code>/sbin</code> には、<code>/bin</code> のバイナリに加え、システムの起動、復元、回復、修復に不可欠なバイナリを格納します。<a href="#ftn.idm236088259440">[18]</a> 問題なく <code>/usr</code> がマウントされたことを確認した後に実行するプログラムは、一般に <code>/usr/sbin</code> に置きます。ローカルにインストールしたシステム管理プログラムは <code>/usr/local/sbin</code> に置くべきです。<a href="#ftn.idm236088255488">[19]</a></p>
+<p id="idm236088259440">システム管理用ユーティリティーと、その他の root 専用コマンドは、<code>/sbin</code>、<code>/usr/sbin</code>、<code>/usr/local/sbin</code> に格納します。<code>/sbin</code> には、<code>/bin</code> のバイナリに加え、システムの起動、復元、回復、修復に不可欠なバイナリを格納します。<a href="#ftn.idm236088259440">[18]</a> 問題なく <code>/usr</code> がマウントされたことを確認した後に実行するプログラムは、一般に <code>/usr/sbin</code> に置きます。ローカルにインストールしたシステム管理プログラムは <code>/usr/local/sbin</code> に置くべきです。<a href="#ftn.idm236088255488">[19]</a></p>
 
 #### 3\.16\.2\. 要件 {#3-16-2--Requirements}
 
@@ -520,7 +520,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 
 <p><code>/srv</code> のサブディレクトリの命名方法には、現在合意がないため、規定しません。<code>/srv</code> 配下のデータ構造の1つの方法は、<code>ftp</code>、<code>rsync</code>、<code>www</code>、<code>cvs</code> などプロトコル別に分けることです。大規模システムでは、<code>/srv/physics/www</code>、<code>/srv/compsci/cvs</code> など、管理上の区分に従って <code>/srv</code> を構成すると便利な場合があります。この構成はホストごとに異なります。したがって、プログラムは <code>/srv</code> に特定のサブディレクトリ構造が存在することや、データが必ず <code>/srv</code> に格納されることに依存すべきではありません。ただし、FHS に適合するシステムには <code>/srv</code> が常に存在すべきであり、この種のデータの既定の場所として使うべきです。</p>
 
-<p>ディストリビューションは、管理者の許可なしに、これらのディレクトリにローカルで配置されたファイルを削除しないよう注意しなければなりません。<a href="#ftn.idm236088192752">[20]</a></p>
+<p id="idm236088192752">ディストリビューションは、管理者の許可なしに、これらのディレクトリにローカルで配置されたファイルを削除しないよう注意しなければなりません。<a href="#ftn.idm236088192752">[20]</a></p>
 
 ### 3\.18\. /tmp : 一時ファイル {#3-18---tmp---Temporary-files}
 
@@ -541,60 +541,60 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 
 <p>FHS は、歴史的な前例と一般的な慣行に基づいてこの推奨を追加しましたが、システム管理はこの標準の範囲外であるため、必須要件にはしませんでした。</p>
 
-<p><a href="#idm236088643344">[1]</a> <code>/bin</code> に置くほど不可欠ではないコマンドバイナリは、代わりに <code>/usr/bin</code> に置かなければなりません。root 以外のユーザーだけが必要とするもの（X Window System、<code>chsh</code> など）は、一般にルートパーティションに置くほど不可欠ではありません。</p>
+<p id="ftn.idm236088643344"><a href="#idm236088643344">[1]</a> <code>/bin</code> に置くほど不可欠ではないコマンドバイナリは、代わりに <code>/usr/bin</code> に置かなければなりません。root 以外のユーザーだけが必要とするもの（X Window System、<code>chsh</code> など）は、一般にルートパーティションに置くほど不可欠ではありません。</p>
 
-<p><a href="#idm236088529392">[2]</a> 明確にしておくと、<code>/etc</code> には、システムの起動・停止やデーモンプロセスの起動のために <code>init</code> が通常呼び出すコマンドスクリプトなど、実行可能なスクリプトを格納してもかまいません。ここでいう「実行可能なバイナリ」とは、ネイティブ ELF 実行ファイルなど、人間が読める形式ではない、直接的な機械語または疑似コードを指します。</p>
+<p id="ftn.idm236088529392"><a href="#idm236088529392">[2]</a> 明確にしておくと、<code>/etc</code> には、システムの起動・停止やデーモンプロセスの起動のために <code>init</code> が通常呼び出すコマンドスクリプトなど、実行可能なスクリプトを格納してもかまいません。ここでいう「実行可能なバイナリ」とは、ネイティブ ELF 実行ファイルなど、人間が読める形式ではない、直接的な機械語または疑似コードを指します。</p>
 
-<p><a href="#idm236088507872">[3]</a> shadow パスワードスイートを使うシステムには、<code>/etc</code> 内に追加の設定ファイル（<code>/etc/shadow</code> など）があり、<code>/usr/sbin</code> 内にプログラム（<strong>useradd</strong>、<strong>usermod</strong> など）があります。</p>
+<p id="ftn.idm236088507872"><a href="#idm236088507872">[3]</a> shadow パスワードスイートを使うシステムには、<code>/etc</code> 内に追加の設定ファイル（<code>/etc/shadow</code> など）があり、<code>/usr/sbin</code> 内にプログラム（<strong>useradd</strong>、<strong>usermod</strong> など）があります。</p>
 
-<p><a href="#idm236088451984">[4]</a> 一部の Linux システムでは、これは <code>/proc/mounts</code> へのシンボリックリンクである場合があり、その場合、この例外は不要です。</p>
+<p id="ftn.idm236088451984"><a href="#idm236088451984">[4]</a> 一部の Linux システムでは、これは <code>/proc/mounts</code> へのシンボリックリンクである場合があり、その場合、この例外は不要です。</p>
 
-<p><a href="#idm236088427216">[5]</a> <code>/etc/X11/xdm</code> には <code>xdm</code> の設定ファイルを格納します。その大半は以前 <code>/usr/lib/X11/xdm</code> にあったファイルです。<code>xdm</code> のローカルな可変データの一部は <code>/var/lib/xdm</code> に格納します。</p>
+<p id="ftn.idm236088427216"><a href="#idm236088427216">[5]</a> <code>/etc/X11/xdm</code> には <code>xdm</code> の設定ファイルを格納します。その大半は以前 <code>/usr/lib/X11/xdm</code> にあったファイルです。<code>xdm</code> のローカルな可変データの一部は <code>/var/lib/xdm</code> に格納します。</p>
 
-<p><a href="#idm236088412656">[6]</a> ユーザーアカウントの配置には、人によってさまざまな好みがあります。この節はホームディレクトリの推奨配置だけを説明しますが、FHS に適合するすべてのディストリビューションが、これを既定の場所として使うことを推奨します。管理目的で作成するログインしないアカウントのホームディレクトリは、しばしば別の場所に置かれます。</p>
+<p id="ftn.idm236088412656"><a href="#idm236088412656">[6]</a> ユーザーアカウントの配置には、人によってさまざまな好みがあります。この節はホームディレクトリの推奨配置だけを説明しますが、FHS に適合するすべてのディストリビューションが、これを既定の場所として使うことを推奨します。管理目的で作成するログインしないアカウントのホームディレクトリは、しばしば別の場所に置かれます。</p>
 
 <p>小規模システムでは、各ユーザーのホームディレクトリは通常 <code>/home</code> 直下のサブディレクトリです。たとえば <code>/home/smith</code>、<code>/home/torvalds</code>、<code>/home/operator</code> などです。大規模システム、特に <code>/home</code> を NFS で多数のホスト間で共有する場合は、ホームディレクトリを細分化すると便利です。<code>/home/staff</code>、<code>/home/guests</code>、<code>/home/students</code> などのサブディレクトリで細分化できます。</p>
 
-<p><a href="#idm236088405632">[7]</a> ユーザーのホームディレクトリを調べるには、<code>/etc/passwd</code> に依存せず、<code>getpwent</code>、<code>getpwent_r</code>、<code>fgetpwent</code> などのライブラリ関数を使ってください。ユーザー情報が NIS などでリモートに保存されている場合があるためです。</p>
+<p id="ftn.idm236088405632"><a href="#idm236088412656">[7]</a> ユーザーのホームディレクトリを調べるには、<code>/etc/passwd</code> に依存せず、<code>getpwent</code>、<code>getpwent_r</code>、<code>fgetpwent</code> などのライブラリ関数を使ってください。ユーザー情報が NIS などでリモートに保存されている場合があるためです。</p>
 
-<p><a href="#idm236088400112">[8]</a> 自動保存ファイルとロックファイルを除き、プログラムはユーザーの同意なしに、名前がドットで始まらないファイルやディレクトリをホームディレクトリ内に作成しないようにすることを推奨します。</p>
+<p id="ftn.idm236088400112"><a href="#idm236088400112">[8]</a> 自動保存ファイルとロックファイルを除き、プログラムはユーザーの同意なしに、名前がドットで始まらないファイルやディレクトリをホームディレクトリ内に作成しないようにすることを推奨します。</p>
 
-<p><a href="#idm236088397728">[9]</a><a href="http://standards.freedesktop.org/basedir-spec/basedir-spec-latest.html">http://standards.freedesktop.org/basedir-spec/basedir-spec-latest.html</a> および <a href="http://www.freedesktop.org/wiki/Software/xdg-user-dirs">http://www.freedesktop.org/wiki/Software/xdg-user-dirs</a> にあります。</p>
+<p id="ftn.idm236088397728"><a href="#idm236088397728">[9]</a><a href="http://standards.freedesktop.org/basedir-spec/basedir-spec-latest.html">http://standards.freedesktop.org/basedir-spec/basedir-spec-latest.html</a> および <a href="http://www.freedesktop.org/wiki/Software/xdg-user-dirs">http://www.freedesktop.org/wiki/Software/xdg-user-dirs</a> にあります。</p>
 
-<p><a href="#idm236088395888">[10]</a>GLib の慣例の説明は、<a href="http://developer.gnome.org/glib/unstable/glib-Miscellaneous-Utility-Functions.html#GUserDirectory">http://developer.gnome.org/glib/unstable/glib-Miscellaneous-Utility-Functions.html#GUserDirectory</a> にある GUserDirectory の文書を参照してください。</p>
+<p id="ftn.idm236088395888"><a href="#idm236088397728">[10]</a>GLib の慣例の説明は、<a href="http://developer.gnome.org/glib/unstable/glib-Miscellaneous-Utility-Functions.html#GUserDirectory">http://developer.gnome.org/glib/unstable/glib-Miscellaneous-Utility-Functions.html#GUserDirectory</a> にある GUserDirectory の文書を参照してください。</p>
 
-<p><a href="#idm236088389760">[11]</a> <code>/usr</code> のバイナリ（X Window のバイナリなど）だけが必要とする共有ライブラリは、<code>/lib</code> に置いてはなりません。ここに置けるのは、<code>/bin</code> および <code>/sbin</code> のバイナリを実行するのに必要な共有ライブラリだけです。特に、ライブラリ <code>libm.so.*</code> は、<code>/bin</code> と <code>/sbin</code> のどのプログラムも必要としない場合、<code>/usr/lib</code> に置いてもかまいません。</p>
+<p id="ftn.idm236088389760"><a href="#idm236088389760">[11]</a> <code>/usr</code> のバイナリ（X Window のバイナリなど）だけが必要とする共有ライブラリは、<code>/lib</code> に置いてはなりません。ここに置けるのは、<code>/bin</code> および <code>/sbin</code> のバイナリを実行するのに必要な共有ライブラリだけです。特に、ライブラリ <code>libm.so.*</code> は、<code>/bin</code> と <code>/sbin</code> のどのプログラムも必要としない場合、<code>/usr/lib</code> に置いてもかまいません。</p>
 
-<p><a href="#idm236088374992">[12]</a> このバイナリの通常の場所は <code>/usr/bin/cpp</code> です。</p>
+<p id="ftn.idm236088374992"><a href="#idm236088374992">[12]</a> このバイナリの通常の場所は <code>/usr/bin/cpp</code> です。</p>
 
-<p><a href="#idm236088363216">[13]</a> これは、複数のバイナリ形式に対応しつつ、同じ名前のライブラリが必要なシステムで、64ビットまたは32ビットのサポートによく使われます。その場合、<code>/lib32</code> と <code>/lib64</code> がライブラリディレクトリとなり、<code>/lib</code> はその一方へのシンボリックリンクとなり得ます。</p>
+<p id="ftn.idm236088363216"><a href="#idm236088363216">[13]</a> これは、複数のバイナリ形式に対応しつつ、同じ名前のライブラリが必要なシステムで、64ビットまたは32ビットのサポートによく使われます。その場合、<code>/lib32</code> と <code>/lib64</code> がライブラリディレクトリとなり、<code>/lib</code> はその一方へのシンボリックリンクとなり得ます。</p>
 
-<p><a href="#idm236088357376">[14]</a> <code>/lib&lt;qual&gt;/cpp</code> を置くことは、引き続き許されます。これは、<code>/lib</code> と <code>/lib&lt;qual&gt;</code> が同じもの（一方が他方へのシンボリックリンク）である場合を許容します。</p>
+<p id="ftn.idm236088357376"><a href="#idm236088357376">[14]</a> <code>/lib&lt;qual&gt;/cpp</code> を置くことは、引き続き許されます。これは、<code>/lib</code> と <code>/lib&lt;qual&gt;</code> が同じもの（一方が他方へのシンボリックリンク）である場合を許容します。</p>
 
-<p><a href="#idm236088334544">[15]</a> CD-ROM ドライブが2つある適合ディストリビューションでは、<code>/media/cdrom0</code> と <code>/media/cdrom1</code> を設け、<code>/media/cdrom</code> をその一方へのシンボリックリンクにしてもかまいません。</p>
+<p id="ftn.idm236088334544"><a href="#idm236088334544">[15]</a> CD-ROM ドライブが2つある適合ディストリビューションでは、<code>/media/cdrom0</code> と <code>/media/cdrom1</code> を設け、<code>/media/cdrom</code> をその一方へのシンボリックリンクにしてもかまいません。</p>
 
-<p><a href="#idm236088285600">[16]</a>root アカウントのホームディレクトリがルートパーティションにない場合、見つからなければ <code>/</code> が既定となることを確実にする必要があります。</p>
+<p id="ftn.idm236088285600"><a href="#idm236088285600">[16]</a>root アカウントのホームディレクトリがルートパーティションにない場合、見つからなければ <code>/</code> が既定となることを確実にする必要があります。</p>
 
 <p>非特権ユーザーで実行できる作業には root アカウントを使わず、システム管理だけに使うことを推奨します。そのため、root のホームディレクトリにはメールなどのアプリケーション用サブディレクトリを作らず、root、postmaster、webmaster などの管理用役割宛てのメールは、適切なユーザーに転送することを推奨します。</p>
 
-<p><a href="#idm236088274176">[17]</a> <code>/run</code> は非特権ユーザーが書き込めるようにすべきではありません。任意のユーザーがこのディレクトリに書き込める状態は重大なセキュリティー問題です。ユーザー固有のサブディレクトリは、それぞれの所有者だけが書き込めるようにすべきです。</p>
+<p id="ftn.idm236088274176"><a href="#idm236088274176">[17]</a> <code>/run</code> は非特権ユーザーが書き込めるようにすべきではありません。任意のユーザーがこのディレクトリに書き込める状態は重大なセキュリティー問題です。ユーザー固有のサブディレクトリは、それぞれの所有者だけが書き込めるようにすべきです。</p>
 
-<p><a href="#idm236088259440">[18]</a> 当初、<code>/sbin</code> のバイナリは <code>/etc</code> に置かれていました。</p>
+<p id="ftn.idm236088259440"><a href="#idm236088259440">[18]</a> 当初、<code>/sbin</code> のバイナリは <code>/etc</code> に置かれていました。</p>
 
-<p><a href="#idm236088255488">[19]</a><em>&quot;sbin&quot;</em> ディレクトリに何を置くかは簡単に決められます。一般ユーザー（システム管理者ではないユーザー）が直接実行することが少しでもあるなら、<em>&quot;bin&quot;</em> ディレクトリのいずれかに置かなければなりません。一般ユーザーが <code>sbin</code> ディレクトリをパスに追加する必要はないはずです。</p>
+<p id="ftn.idm236088255488"><a href="#idm236088259440">[19]</a><em>&quot;sbin&quot;</em> ディレクトリに何を置くかは簡単に決められます。一般ユーザー（システム管理者ではないユーザー）が直接実行することが少しでもあるなら、<em>&quot;bin&quot;</em> ディレクトリのいずれかに置かなければなりません。一般ユーザーが <code>sbin</code> ディレクトリをパスに追加する必要はないはずです。</p>
 
 <p>たとえば、<strong>chfn</strong> のようにユーザーがたまにしか使わないファイルも、<code>/usr/bin</code> に置かなければなりません。<strong>ping</strong> は root にとってネットワークの回復と診断に絶対に必要ですが、ユーザーもよく使うため、<code>/bin</code> に置かなければなりません。</p>
 
 <p>一部の setuid および setgid プログラムを例外とする場合を除き、ユーザーが <code>/sbin</code> のすべてのものに読み取り・実行権限を持つことを推奨します。<code>/bin</code> と <code>/sbin</code> の区分は、セキュリティーやユーザーに OS を見せないことが目的ではなく、誰もが使うバイナリと主に管理作業用のバイナリを適切に分けるためです。ユーザーの <code>/sbin</code> へのアクセスを禁じても、それ自体にセキュリティー上の利点はありません。</p>
 
-<p><a href="#idm236088192752">[20]</a> これらの領域には、配布者が最初にインストールしたファイルと管理者が追加したファイルの両方が含まれることが多いため、これは特に重要です。</p>
+<p id="ftn.idm236088192752"><a href="#idm236088192752">[20]</a> これらの領域には、配布者が最初にインストールしたファイルと管理者が追加したファイルの両方が含まれることが多いため、これは特に重要です。</p>
 
 ## 第4章 /usr 階層 {#Chapter-4--The--usr-Hierarchy}
 
 
 <p><strong>目次</strong></p>
 
-<dl><dt><a href="#purpose18">4.1. Purpose</a></dt><dd></dd><dt><a href="#requirements9">4.2. Requirements</a></dt><dd></dd><dt><a href="#specificOptions9">4.3. Specific Options</a></dt><dd></dd><dt><a href="#usrbinMostUserCommands">4.4. /usr/bin : Most user commands</a></dt><dd><dl><dt><a href="#purpose20">4.4.1. Purpose</a></dt><dd></dd><dt><a href="#requirements9a">4.4.2. Requirements</a></dt><dd></dd><dt><a href="#specificOptions11">4.4.3. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#usrincludeDirectoryForStandardInclu">4.5. /usr/include : Directory for standard include files.</a></dt><dd><dl><dt><a href="#purpose21">4.5.1. Purpose</a></dt><dd></dd><dt><a href="#specificOptions12">4.5.2. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#usrlibLibrariesForProgrammingAndPa">4.6. /usr/lib : Libraries for programming and packages</a></dt><dd><dl><dt><a href="#purpose22">4.6.1. Purpose</a></dt><dd></dd><dt><a href="#specificOptions13">4.6.2. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#usrlibexec">4.7. /usr/libexec : Binaries run by other programs (optional)</a></dt><dd><dl><dt><a href="#usrlibexecPurpose">4.7.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#usrlibltqualgtAlternateFormatLibrari">4.8. /usr/lib&lt;qual&gt; : Alternate format libraries (optional)</a></dt><dd><dl><dt><a href="#purpose23">4.8.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#usrlocalLocalHierarchy">4.9. /usr/local : Local hierarchy</a></dt><dd><dl><dt><a href="#purpose24">4.9.1. Purpose</a></dt><dd></dd><dt><a href="#requirements10">4.9.2. Requirements</a></dt><dd></dd><dt><a href="#specificOptions14">4.9.3. Specific Options</a></dt><dd></dd><dt><a href="#usrlocalshare1">4.9.4. /usr/local/share : Local architecture-independent hierarchy</a></dt><dd></dd></dl></dd><dt><a href="#usrsbinNonessentialStandardSystemBi">4.10. /usr/sbin : Non-essential standard system binaries</a></dt><dd><dl><dt><a href="#purpose25">4.10.1. Purpose</a></dt><dd></dd><dt><a href="#requirements10a">4.10.2. Requirements</a></dt><dd></dd></dl></dd><dt><a href="#usrshareArchitectureindependentData">4.11. /usr/share : Architecture-independent data</a></dt><dd><dl><dt><a href="#purpose26">4.11.1. Purpose</a></dt><dd></dd><dt><a href="#requirements11">4.11.2. Requirements</a></dt><dd></dd><dt><a href="#specificOptions15">4.11.3. Specific Options</a></dt><dd></dd><dt><a href="#usrsharecolorColorManagement">4.11.4. /usr/share/color : Color management information (optional)</a></dt><dd></dd><dt><a href="#usrsharedictWordLists">4.11.5. /usr/share/dict : Word lists (optional)</a></dt><dd></dd><dt><a href="#usrsharemanManualPages">4.11.6. /usr/share/man : Manual pages</a></dt><dd></dd><dt><a href="#usrsharemiscMiscellaneousArchitecture">4.11.7. /usr/share/misc : Miscellaneous architecture-independent data</a></dt><dd></dd><dt><a href="#usrshareppd">4.11.8. /usr/share/ppd : Printer definitions (optional)</a></dt><dd></dd><dt><a href="#usrsharesgmlSgmlAndXmlData">4.11.9. /usr/share/sgml : SGML data (optional)</a></dt><dd></dd><dt><a href="#idm236087237360">4.11.10. /usr/share/xml : XML data (optional)</a></dt><dd></dd></dl></dd><dt><a href="#usrsrcSourceCode">4.12. /usr/src : Source code (optional)</a></dt><dd><dl><dt><a href="#purpose30">4.12.1. Purpose</a></dt><dd></dd></dl></dd></dl>
+<dl><dt><a href="#4-1--Purpose">4.1. Purpose</a></dt><dd></dd><dt><a href="#4-2--Requirements">4.2. Requirements</a></dt><dd></dd><dt><a href="#4-3--Specific-Options">4.3. Specific Options</a></dt><dd></dd><dt><a href="#4-4---usr-bin---Most-user-commands">4.4. /usr/bin : Most user commands</a></dt><dd><dl><dt><a href="#4-4-1--Purpose">4.4.1. Purpose</a></dt><dd></dd><dt><a href="#4-4-2--Requirements">4.4.2. Requirements</a></dt><dd></dd><dt><a href="#4-4-3--Specific-Options">4.4.3. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#4-5---usr-include---Directory-for-standard-include-files">4.5. /usr/include : Directory for standard include files.</a></dt><dd><dl><dt><a href="#4-5-1--Purpose">4.5.1. Purpose</a></dt><dd></dd><dt><a href="#4-5-2--Specific-Options">4.5.2. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#4-6---usr-lib---Libraries-for-programming-and-packages">4.6. /usr/lib : Libraries for programming and packages</a></dt><dd><dl><dt><a href="#4-6-1--Purpose">4.6.1. Purpose</a></dt><dd></dd><dt><a href="#4-6-2--Specific-Options">4.6.2. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#4-7---usr-libexec---Binaries-run-by-other-programs--optional">4.7. /usr/libexec : Binaries run by other programs (optional)</a></dt><dd><dl><dt><a href="#4-7-1--Purpose">4.7.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#4-8---usr-lib-qual----Alternate-format-libraries--optional">4.8. /usr/lib&lt;qual&gt; : Alternate format libraries (optional)</a></dt><dd><dl><dt><a href="#4-8-1--Purpose">4.8.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#4-9---usr-local---Local-hierarchy">4.9. /usr/local : Local hierarchy</a></dt><dd><dl><dt><a href="#4-9-1--Purpose">4.9.1. Purpose</a></dt><dd></dd><dt><a href="#4-9-2--Requirements">4.9.2. Requirements</a></dt><dd></dd><dt><a href="#4-9-3--Specific-Options">4.9.3. Specific Options</a></dt><dd></dd><dt><a href="#4-9-4---usr-local-share---Local-architecture-independent-hierarchy">4.9.4. /usr/local/share : Local architecture-independent hierarchy</a></dt><dd></dd></dl></dd><dt><a href="#4-10---usr-sbin---Non-essential-standard-system-binaries">4.10. /usr/sbin : Non-essential standard system binaries</a></dt><dd><dl><dt><a href="#4-10-1--Purpose">4.10.1. Purpose</a></dt><dd></dd><dt><a href="#4-10-2--Requirements">4.10.2. Requirements</a></dt><dd></dd></dl></dd><dt><a href="#4-11---usr-share---Architecture-independent-data">4.11. /usr/share : Architecture-independent data</a></dt><dd><dl><dt><a href="#4-11-1--Purpose">4.11.1. Purpose</a></dt><dd></dd><dt><a href="#4-11-2--Requirements">4.11.2. Requirements</a></dt><dd></dd><dt><a href="#4-11-3--Specific-Options">4.11.3. Specific Options</a></dt><dd></dd><dt><a href="#4-11-4---usr-share-color---Color-management-information--optional">4.11.4. /usr/share/color : Color management information (optional)</a></dt><dd></dd><dt><a href="#4-11-5---usr-share-dict---Word-lists--optional">4.11.5. /usr/share/dict : Word lists (optional)</a></dt><dd></dd><dt><a href="#4-11-6---usr-share-man---Manual-pages">4.11.6. /usr/share/man : Manual pages</a></dt><dd></dd><dt><a href="#4-11-7---usr-share-misc---Miscellaneous-architecture-independent-data">4.11.7. /usr/share/misc : Miscellaneous architecture-independent data</a></dt><dd></dd><dt><a href="#4-11-8---usr-share-ppd---Printer-definitions--optional">4.11.8. /usr/share/ppd : Printer definitions (optional)</a></dt><dd></dd><dt><a href="#4-11-9---usr-share-sgml---SGML-data--optional">4.11.9. /usr/share/sgml : SGML data (optional)</a></dt><dd></dd><dt><a href="#4-11-10---usr-share-xml---XML-data--optional">4.11.10. /usr/share/xml : XML data (optional)</a></dt><dd></dd></dl></dd><dt><a href="#4-12---usr-src---Source-code--optional">4.12. /usr/src : Source code (optional)</a></dt><dd><dl><dt><a href="#4-12-1--Purpose">4.12.1. Purpose</a></dt><dd></dd></dl></dd></dl>
 
 ### 4\.1\. 目的 {#4-1--Purpose}
 
@@ -671,14 +671,14 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 #### 4\.6\.1\. 目的 {#4-6-1--Purpose}
 
 
-<p><code>/usr/lib</code> にはオブジェクトファイルとライブラリを格納します。<a href="#ftn.idm236087593904">[21]</a> 一部のシステムでは、ユーザーやシェルスクリプトが直接実行することを意図しない内部バイナリも含めてかまいません。<a href="#ftn.idm236087592496">[22]</a></p>
+<p id="idm236087593904"><code>/usr/lib</code> にはオブジェクトファイルとライブラリを格納します。<a href="#ftn.idm236087593904">[21]</a> 一部のシステムでは、ユーザーやシェルスクリプトが直接実行することを意図しない内部バイナリも含めてかまいません。<a href="#ftn.idm236087592496">[22]</a></p>
 
-<p>アプリケーションは <code>/usr/lib</code> の下に1つのサブディレクトリを使ってもかまいません。使う場合、そのアプリケーションだけが使うアーキテクチャー依存のデータは、すべてそのサブディレクトリ内に置かなければなりません。<a href="#ftn.idm236087588928">[23]</a></p>
+<p id="idm236087588928">アプリケーションは <code>/usr/lib</code> の下に1つのサブディレクトリを使ってもかまいません。使う場合、そのアプリケーションだけが使うアーキテクチャー依存のデータは、すべてそのサブディレクトリ内に置かなければなりません。<a href="#ftn.idm236087588928">[23]</a></p>
 
 #### 4\.6\.2\. 個別の選択事項 {#4-6-2--Specific-Options}
 
 
-<p>歴史的な理由から、システムのメール転送エージェントが <em>sendmail</em><code>-compatible</code> コマンドを提供している場合、<strong>/usr/lib/sendmail</strong> は、そのコマンドに解決されるシンボリックリンクでなければなりません。<a href="#ftn.idm236087585280">[24]</a> <a href="#ftn.idm236087578304">[25]</a></p>
+<p id="idm236087585280">歴史的な理由から、システムのメール転送エージェントが <em>sendmail</em><code>-compatible</code> コマンドを提供している場合、<strong>/usr/lib/sendmail</strong> は、そのコマンドに解決されるシンボリックリンクでなければなりません。<a href="#ftn.idm236087585280">[24]</a> <a href="#ftn.idm236087578304">[25]</a></p>
 
 ### 4\.7\. /usr/libexec : 他のプログラムが実行するバイナリ（任意） {#4-7---usr-libexec---Binaries-run-by-other-programs--optional}
 
@@ -693,7 +693,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 #### 根拠 {#Rationale-12}
 
 
-<p>以前の一部の版では、多くの環境で標準的な慣行であったにもかかわらず、<code>/usr/libexec</code> を認めていませんでした。<a href="#ftn.idm236087566784">[26]</a> この制約に対応するため、代わりに <code>/usr/lib</code> を使う慣行が広まりました。現在はどちらも認められますが、各アプリケーションは、構成方法としていずれか一方を選ばなければなりません。</p>
+<p id="idm236087566784">以前の一部の版では、多くの環境で標準的な慣行であったにもかかわらず、<code>/usr/libexec</code> を認めていませんでした。<a href="#ftn.idm236087566784">[26]</a> この制約に対応するため、代わりに <code>/usr/lib</code> を使う慣行が広まりました。現在はどちらも認められますが、各アプリケーションは、構成方法としていずれか一方を選ばなければなりません。</p>
 
 ### 4\.8\. /usr/lib&lt;qual&gt; : 別形式のライブラリ（任意） {#4-8---usr-lib-qual----Alternate-format-libraries--optional}
 
@@ -701,7 +701,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 #### 4\.8\.1\. 目的 {#4-8-1--Purpose}
 
 
-<p><code>/usr/lib&lt;qual&gt;</code> は、別のバイナリ形式に対して <code>/usr/lib</code> と同じ役割を果たします。ただし、<code>/usr/lib&lt;qual&gt;/sendmail</code> および <code>/usr/lib&lt;qual&gt;/X11</code> のシンボリックリンクは不要です。<a href="#ftn.idm236087558816">[27]</a></p>
+<p id="idm236087558816"><code>/usr/lib&lt;qual&gt;</code> は、別のバイナリ形式に対して <code>/usr/lib</code> と同じ役割を果たします。ただし、<code>/usr/lib&lt;qual&gt;/sendmail</code> および <code>/usr/lib&lt;qual&gt;/X11</code> のシンボリックリンクは不要です。<a href="#ftn.idm236087558816">[27]</a></p>
 
 ### 4\.9\. /usr/local : ローカル階層 {#4-9---usr-local---Local-hierarchy}
 
@@ -711,7 +711,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 
 <p><code>/usr/local</code> 階層は、システム管理者がソフトウェアをローカルにインストールする際に使うためのものです。システムソフトウェアの更新時に上書きされないよう保護される必要があります。ホスト群で共有できるが <code>/usr</code> にはないプログラムやデータに使ってもかまいません。</p>
 
-<p>ローカルにインストールするソフトウェアは、<code>/usr</code> 内のソフトウェアを置き換えたり更新したりする場合を除き、<code>/usr</code> ではなく <code>/usr/local</code> 内に置かなければなりません。<a href="#ftn.idm236087550400">[28]</a></p>
+<p id="idm236087550400">ローカルにインストールするソフトウェアは、<code>/usr</code> 内のソフトウェアを置き換えたり更新したりする場合を除き、<code>/usr</code> ではなく <code>/usr/local</code> 内に置かなければなりません。<a href="#ftn.idm236087550400">[28]</a></p>
 
 #### 4\.9\.2\. 要件 {#4-9-2--Requirements}
 
@@ -754,7 +754,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 #### 4\.10\.1\. 目的 {#4-10-1--Purpose}
 
 
-<p>このディレクトリには、システム管理者だけが使う、不可欠ではないバイナリを格納します。システムの修復、回復、<code>/usr</code> のマウント、その他の不可欠な機能に必要なシステム管理プログラムは、代わりに <code>/sbin</code> に置かなければなりません。<a href="#ftn.idm236087505920">[29]</a></p>
+<p id="idm236087505920">このディレクトリには、システム管理者だけが使う、不可欠ではないバイナリを格納します。システムの修復、回復、<code>/usr</code> のマウント、その他の不可欠な機能に必要なシステム管理プログラムは、代わりに <code>/sbin</code> に置かなければなりません。<a href="#ftn.idm236087505920">[29]</a></p>
 
 #### 4\.10\.2\. 要件 {#4-10-2--Requirements}
 
@@ -767,7 +767,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 #### 4\.11\.1\. 目的 {#4-11-1--Purpose}
 
 
-<p><code>/usr/share</code> 階層は、読み取り専用でアーキテクチャーに依存しないすべてのデータファイルのためのものです。<a href="#ftn.idm236087499712">[30]</a></p>
+<p id="idm236087499712"><code>/usr/share</code> 階層は、読み取り専用でアーキテクチャーに依存しないすべてのデータファイルのためのものです。<a href="#ftn.idm236087499712">[30]</a></p>
 
 <p>この階層は、ある OS のすべてのアーキテクチャーで共有できることを意図しています。たとえば、i386、Alpha、PPC のあるサイトでは、中央からマウントされる単一の <code>/usr/share</code> ディレクトリを維持できます。ただし、一般に <code>/usr/share</code> は、異なる OS 間や、同じ OS の異なるリリース間での共有を意図していません。</p>
 
@@ -842,7 +842,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 
 <p>この節では、<code>/usr/share/man</code> を含むシステム全体のマニュアルページの構成を詳しく説明します。<code>/var/cache/man</code> の節も参照してください。</p>
 
-<p>システムの主要な <code>&lt;mandir&gt;</code> は <code>/usr/share/man</code> です。<code>/usr/share/man</code> には、<code>/</code> および <code>/usr</code> ファイルシステム内のコマンドとデータのマニュアル情報を格納します。<a href="#ftn.idm236087409888">[31]</a></p>
+<p id="idm236087409888">システムの主要な <code>&lt;mandir&gt;</code> は <code>/usr/share/man</code> です。<code>/usr/share/man</code> には、<code>/</code> および <code>/usr</code> ファイルシステム内のコマンドとデータのマニュアル情報を格納します。<a href="#ftn.idm236087409888">[31]</a></p>
 
 <p>マニュアルページは <code>&lt;mandir&gt;/&lt;locale&gt;/man&lt;section&gt;/&lt;arch&gt;</code> に格納します。<code>&lt;mandir&gt;</code>、<code>&lt;locale&gt;</code>、<code>&lt;section&gt;</code>、<code>&lt;arch&gt;</code> の説明は後述します。</p>
 
@@ -853,7 +853,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 ##### 4\.11\.6\.2\. 個別の選択事項 {#4-11-6-2--Specific-Options}
 
 
-<p>次のディレクトリ、またはそれらへのシンボリックリンクは、空でない限り <code>/usr/share/&lt;mandir&gt;/&lt;locale&gt;</code> に存在しなければなりません。<a href="#ftn.idm236087387344">[32]</a></p>
+<p id="idm236087387344">次のディレクトリ、またはそれらへのシンボリックリンクは、空でない限り <code>/usr/share/&lt;mandir&gt;/&lt;locale&gt;</code> に存在しなければなりません。<a href="#ftn.idm236087387344">[32]</a></p>
 
 <div class="manual-table"><table><tbody><tr><th><p>ディレクトリ</p></th><th><p>説明</p></th></tr><tr><td><p><code>man1</code></p></td><td><p>ユーザープログラム（任意）</p></td></tr><tr><td><p><code>man2</code></p></td><td><p>システムコール（任意）</p></td></tr><tr><td><p><code>man3</code></p></td><td><p>ライブラリ呼び出し（任意）</p></td></tr><tr><td><p><code>man4</code></p></td><td><p>特殊ファイル（任意）</p></td></tr><tr><td><p><code>man5</code></p></td><td><p>ファイル形式（任意）</p></td></tr><tr><td><p><code>man6</code></p></td><td><p>ゲーム（任意）</p></td></tr><tr><td><p><code>man7</code></p></td><td><p>その他（任意）</p></td></tr><tr><td><p><code>man8</code></p></td><td><p>システム管理（任意）</p></td></tr></tbody></table></div>
 
@@ -867,7 +867,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 
 <p><code>&lt;language&gt;</code> フィールドは、ISO 639（言語名を表すコード）から取らなければなりません。2文字で、小文字だけを使って指定しなければなりません。</p>
 
-<p><code>&lt;territory&gt;</code> フィールドは、可能なら ISO 3166（国の表記に関する仕様）の2文字コードでなければなりません。メールアドレスの国コードに使われる2文字コードは、多くの人になじみがあるでしょう。2文字で、大文字だけを使って指定しなければなりません。<a href="#ftn.idm236087362160">[33]</a></p>
+<p id="idm236087362160"><code>&lt;territory&gt;</code> フィールドは、可能なら ISO 3166（国の表記に関する仕様）の2文字コードでなければなりません。メールアドレスの国コードに使われる2文字コードは、多くの人になじみがあるでしょう。2文字で、大文字だけを使って指定しなければなりません。<a href="#ftn.idm236087362160">[33]</a></p>
 
 <p><code>&lt;character-set&gt;</code> フィールドは、文字集合を記述する標準を表さなければなりません。<code>­&lt;character-set&gt;</code> が数値だけの場合、その文字集合を記述する国際標準の番号を表します。可能なら数値表記、特に ISO 標準の番号を使い、追加の句読点記号を含めず、文字を含めるなら小文字にすることを推奨します。</p>
 
@@ -883,7 +883,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 
 <p>同様に、デバイスドライバーや低水準のシステム管理コマンドなど、アーキテクチャーに依存するマニュアルページにも対応しなければなりません。これらは適切な <code>man&lt;section&gt;</code> 内の <code>&lt;arch&gt;</code> ディレクトリの下に置かなければなりません。たとえば i386 の ctrlaltdel(8) コマンドのマニュアルページは、<code>/usr/share/man/&lt;locale&gt;/man8/i386/ctrlaltdel.8</code> に置くことができます。</p>
 
-<p><code>/usr/local</code> 配下のコマンドとデータのマニュアルページは、<code>/usr/local/man</code> または <code>/usr/local/share/man</code> に格納します。マニュアルの内容を利用するコマンドがその構造を想定するため、システム内のすべてのマニュアルページ階層は <code>/usr/share/man</code> と同じ構造でなければなりません。<a href="#ftn.idm236087300336">[34]</a></p>
+<p id="idm236087300336"><code>/usr/local</code> 配下のコマンドとデータのマニュアルページは、<code>/usr/local/man</code> または <code>/usr/local/share/man</code> に格納します。マニュアルの内容を利用するコマンドがその構造を想定するため、システム内のすべてのマニュアルページ階層は <code>/usr/share/man</code> と同じ構造でなければなりません。<a href="#ftn.idm236087300336">[34]</a></p>
 
 <p>整形済みマニュアルページを含む cat ページのセクション（<code>cat&lt;section&gt;</code>）も <code>&lt;mandir&gt;/&lt;locale&gt;</code> のサブディレクトリ内にありますが、必須ではなく、nroff ソースのマニュアルページの代わりに配布してもいけません。</p>
 
@@ -905,7 +905,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 
 <div class="manual-table"><table><tbody><tr><th><p>ファイル</p></th><th><p>説明</p></th></tr><tr><td><p><code>ascii</code></p></td><td><p>ASCII 文字集合の表（任意）</p></td></tr><tr><td><p><code>termcap</code></p></td><td><p>端末機能データベース（任意）</p></td></tr><tr><td><p><code>termcap.db</code></p></td><td><p>端末機能データベース（任意）</p></td></tr></tbody></table></div>
 
-<p>他のアプリケーション固有のファイルをここに置いてもかまいませんが、配布者の判断で <code>/usr/lib</code> に置いてもかまいません。<a href="#ftn.idm236087277008">[35]</a> <a href="#ftn.idm236087260144">[36]</a></p>
+<p id="idm236087277008">他のアプリケーション固有のファイルをここに置いてもかまいませんが、配布者の判断で <code>/usr/lib</code> に置いてもかまいません。<a href="#ftn.idm236087277008">[35]</a> <a href="#ftn.idm236087260144">[36]</a></p>
 
 #### 4\.11\.8\. /usr/share/ppd : プリンター定義（任意） {#4-11-8---usr-share-ppd---Printer-definitions--optional}
 
@@ -953,48 +953,48 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 #### 4\.12\.1\. 目的 {#4-12-1--Purpose}
 
 
-<p>ソースコードは、参照目的に限り、このサブディレクトリに置いてもかまいません。<a href="#ftn.idm236087222480">[37]</a></p>
+<p id="idm236087222480">ソースコードは、参照目的に限り、このサブディレクトリに置いてもかまいません。<a href="#ftn.idm236087222480">[37]</a></p>
 
-<p><a href="#idm236087593904">[21]</a> その他の、アーキテクチャー非依存でアプリケーション固有の静的ファイルとサブディレクトリは、<code>/usr/share</code> に置かなければなりません。</p>
+<p id="ftn.idm236087593904"><a href="#idm236087593904">[21]</a> その他の、アーキテクチャー非依存でアプリケーション固有の静的ファイルとサブディレクトリは、<code>/usr/share</code> に置かなければなりません。</p>
 
-<p><a href="#idm236087592496">[22]</a>実行バイナリを <code>/usr/lib</code> と <code>/usr/libexec</code> のどちらに置くかの説明は、後述の <code>/usr/libexec</code> の節を参照してください。</p>
+<p id="ftn.idm236087592496"><a href="#idm236087593904">[22]</a>実行バイナリを <code>/usr/lib</code> と <code>/usr/libexec</code> のどちらに置くかの説明は、後述の <code>/usr/libexec</code> の節を参照してください。</p>
 
-<p><a href="#idm236087588928">[23]</a> たとえば、Perl 5 のモジュールとライブラリ用の <code>perl5</code> サブディレクトリです。</p>
+<p id="ftn.idm236087588928"><a href="#idm236087588928">[23]</a> たとえば、Perl 5 のモジュールとライブラリ用の <code>perl5</code> サブディレクトリです。</p>
 
-<p><a href="#idm236087585280">[24]</a> <strong>makewhatis</strong> や <strong>sendmail</strong> などの実行コマンドも、伝統的には <code>/usr/lib</code> に置かれていました。<strong>makewhatis</strong> は内部バイナリであり、バイナリ用ディレクトリに置かなければなりません。ユーザーが利用するのは <strong>catman</strong> だけです。新しい <strong>sendmail</strong> バイナリは、現在は既定で <code>/usr/sbin</code> に置かれます。また、<em>sendmail</em><code>-compatible</code> なメール転送エージェントを使うシステムは、実行ファイル自体または適切な実行ファイルへのシンボリックリンクとして、<strong>/usr/sbin/sendmail</strong> を <strong>sendmail</strong> コマンドとして提供しなければなりません。</p>
+<p id="ftn.idm236087585280"><a href="#idm236087585280">[24]</a> <strong>makewhatis</strong> や <strong>sendmail</strong> などの実行コマンドも、伝統的には <code>/usr/lib</code> に置かれていました。<strong>makewhatis</strong> は内部バイナリであり、バイナリ用ディレクトリに置かなければなりません。ユーザーが利用するのは <strong>catman</strong> だけです。新しい <strong>sendmail</strong> バイナリは、現在は既定で <code>/usr/sbin</code> に置かれます。また、<em>sendmail</em><code>-compatible</code> なメール転送エージェントを使うシステムは、実行ファイル自体または適切な実行ファイルへのシンボリックリンクとして、<strong>/usr/sbin/sendmail</strong> を <strong>sendmail</strong> コマンドとして提供しなければなりません。</p>
 
-<p><a href="#idm236087578304">[25]</a> X Window System のホスト固有のデータは <code>/usr/lib/X11</code> に格納してはなりません。<code>xorg.conf</code> などのホスト固有の設定ファイルは <code>/etc/X11</code> に格納しなければなりません。<code>system.twmrc</code> などの設定データも、より広範囲の設定ファイル（おそらく <code>/usr/lib/X11</code> 内）へのシンボリックリンクにすぎない場合であっても、これに含まれます。</p>
+<p id="ftn.idm236087578304"><a href="#idm236087585280">[25]</a> X Window System のホスト固有のデータは <code>/usr/lib/X11</code> に格納してはなりません。<code>xorg.conf</code> などのホスト固有の設定ファイルは <code>/etc/X11</code> に格納しなければなりません。<code>system.twmrc</code> などの設定データも、より広範囲の設定ファイル（おそらく <code>/usr/lib/X11</code> 内）へのシンボリックリンクにすぎない場合であっても、これに含まれます。</p>
 
-<p><a href="#idm236087566784">[26]</a>たとえば Free Software Foundation の「GNU Coding Standards」を参照してください。</p>
+<p id="ftn.idm236087566784"><a href="#idm236087566784">[26]</a>たとえば Free Software Foundation の「GNU Coding Standards」を参照してください。</p>
 
-<p><a href="#idm236087558816">[27]</a> <code>/usr/lib</code> と <code>/usr/lib&lt;qual&gt;</code> が同じ場合（一方が他方へのシンボリックリンク）、これらのファイルとアプリケーションごとのサブディレクトリが存在します。</p>
+<p id="ftn.idm236087558816"><a href="#idm236087558816">[27]</a> <code>/usr/lib</code> と <code>/usr/lib&lt;qual&gt;</code> が同じ場合（一方が他方へのシンボリックリンク）、これらのファイルとアプリケーションごとのサブディレクトリが存在します。</p>
 
-<p><a href="#idm236087550400">[28]</a> <code>/</code> や <code>/usr</code> に置いたソフトウェアは、システム更新で上書きされる場合があります（ただし、そうした場合でも <code>/etc</code> のデータを上書きしないようディストリビューションに推奨します）。このため、正当な理由なしにローカルのソフトウェアを <code>/usr/local</code> の外に置いてはなりません。</p>
+<p id="ftn.idm236087550400"><a href="#idm236087550400">[28]</a> <code>/</code> や <code>/usr</code> に置いたソフトウェアは、システム更新で上書きされる場合があります（ただし、そうした場合でも <code>/etc</code> のデータを上書きしないようディストリビューションに推奨します）。このため、正当な理由なしにローカルのソフトウェアを <code>/usr/local</code> の外に置いてはなりません。</p>
 
-<p><a href="#idm236087505920">[29]</a> ローカルにインストールしたシステム管理プログラムは <code>/usr/local/sbin</code> に置くべきです。</p>
+<p id="ftn.idm236087505920"><a href="#idm236087505920">[29]</a> ローカルにインストールしたシステム管理プログラムは <code>/usr/local/sbin</code> に置くべきです。</p>
 
-<p><a href="#idm236087499712">[30]</a> このデータの多くは、もともと <code>/usr</code>（<code>man</code>、<code>doc</code>）または <code>/usr/lib</code>（<code>dict</code>、<code>terminfo</code>、<code>zoneinfo</code>）にありました。</p>
+<p id="ftn.idm236087499712"><a href="#idm236087499712">[30]</a> このデータの多くは、もともと <code>/usr</code>（<code>man</code>、<code>doc</code>）または <code>/usr/lib</code>（<code>dict</code>、<code>terminfo</code>、<code>zoneinfo</code>）にありました。</p>
 
-<p><a href="#idm236087409888">[31]</a>当然ながら、<code>/</code> にマニュアルページはありません。起動時にも緊急時にも必要ないからです。本当です。</p>
+<p id="ftn.idm236087409888"><a href="#idm236087409888">[31]</a>当然ながら、<code>/</code> にマニュアルページはありません。起動時にも緊急時にも必要ないからです。本当です。</p>
 
-<p><a href="#idm236087387344">[32]</a>たとえば、<code>/usr/share/man</code> のセクション4（デバイス）にマニュアルページがなければ、<code>/usr/share/man/man4</code> は省略してもかまいません。</p>
+<p id="ftn.idm236087387344"><a href="#idm236087387344">[32]</a>たとえば、<code>/usr/share/man</code> のセクション4（デバイス）にマニュアルページがなければ、<code>/usr/share/man/man4</code> は省略してもかまいません。</p>
 
-<p><a href="#idm236087362160">[33]</a> この規則の大きな例外は英国で、ISO 3166 では GB ですが、大半のメールアドレスでは UK です。</p>
+<p id="ftn.idm236087362160"><a href="#idm236087362160">[33]</a> この規則の大きな例外は英国で、ISO 3166 では GB ですが、大半のメールアドレスでは UK です。</p>
 
-<p><a href="#idm236087300336">[34]</a> <code>/usr/local/man</code> は非推奨であり、この仕様の将来の版では削除される場合があります。</p>
+<p id="ftn.idm236087300336"><a href="#idm236087300336">[34]</a> <code>/usr/local/man</code> は非推奨であり、この仕様の将来の版では削除される場合があります。</p>
 
-<p><a href="#idm236087277008">[35]</a> そのようなファイルの例: <code>airport</code>、<code>birthtoken</code>、<code>eqnchar</code>、<code>getopt</code>、<code>gprof.callg</code>、<code>gprof.flat</code>、<code>inter.phone</code>、<code>ipfw.samp.filters</code>、<code>ipfw.samp.scripts</code>、<code>keycap.pcvt</code>、<code>mail.help</code>、<code>mail.tildehelp</code>、<code>man.template</code>、<code>map3270</code>、<code>mdoc.template</code>、<code>more.help</code>、<code>na.phone</code>、<code>nslookup.help</code>、<code>operator</code>、<code>scsi_modes</code>、<code>sendmail.hf</code>、<code>style</code>、<code>units.lib</code>、<code>vgrindefs</code>、<code>vgrindefs.db</code>、<code>zipcodes</code>。</p>
+<p id="ftn.idm236087277008"><a href="#idm236087277008">[35]</a> そのようなファイルの例: <code>airport</code>、<code>birthtoken</code>、<code>eqnchar</code>、<code>getopt</code>、<code>gprof.callg</code>、<code>gprof.flat</code>、<code>inter.phone</code>、<code>ipfw.samp.filters</code>、<code>ipfw.samp.scripts</code>、<code>keycap.pcvt</code>、<code>mail.help</code>、<code>mail.tildehelp</code>、<code>man.template</code>、<code>map3270</code>、<code>mdoc.template</code>、<code>more.help</code>、<code>na.phone</code>、<code>nslookup.help</code>、<code>operator</code>、<code>scsi_modes</code>、<code>sendmail.hf</code>、<code>style</code>、<code>units.lib</code>、<code>vgrindefs</code>、<code>vgrindefs.db</code>、<code>zipcodes</code>。</p>
 
-<p><a href="#idm236087260144">[36]</a> 歴史的には <code>magic</code> ファイルは <code>/usr/share/misc</code> に置かれていましたが、現在の file コマンドの派生版は複数のファイルを使い、<code>/usr/share/file</code> に置きます。互換性のため、ディストリビューションは <code>/usr/share/misc/magic</code> に <code>/usr/share/file/magic</code> を指すシンボリックリンクを作成してもかまいません。</p>
+<p id="ftn.idm236087260144"><a href="#idm236087277008">[36]</a> 歴史的には <code>magic</code> ファイルは <code>/usr/share/misc</code> に置かれていましたが、現在の file コマンドの派生版は複数のファイルを使い、<code>/usr/share/file</code> に置きます。互換性のため、ディストリビューションは <code>/usr/share/misc/magic</code> に <code>/usr/share/file/magic</code> を指すシンボリックリンクを作成してもかまいません。</p>
 
-<p><a href="#idm236087222480">[37]</a> 一般に、この階層内でソースをビルドすべきではありません。</p>
+<p id="ftn.idm236087222480"><a href="#idm236087222480">[37]</a> 一般に、この階層内でソースをビルドすべきではありません。</p>
 
 ## 第5章 /var 階層 {#Chapter-5--The--var-Hierarchy}
 
 
 <p><strong>目次</strong></p>
 
-<dl><dt><a href="#purpose31">5.1. Purpose</a></dt><dd></dd><dt><a href="#requirements12">5.2. Requirements</a></dt><dd></dd><dt><a href="#specificOptions20">5.3. Specific Options</a></dt><dd></dd><dt><a href="#varaccountProcessAccountingLogs">5.4. /var/account : Process accounting logs (optional)</a></dt><dd><dl><dt><a href="#purpose32">5.4.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#varcacheApplicationCacheData">5.5. /var/cache : Application cache data</a></dt><dd><dl><dt><a href="#purpose33">5.5.1. Purpose</a></dt><dd></dd><dt><a href="#specificOptions21">5.5.2. Specific Options</a></dt><dd></dd><dt><a href="#varcachefontsLocallygeneratedFonts">5.5.3. /var/cache/fonts : Locally-generated fonts (optional)</a></dt><dd></dd><dt><a href="#varcachemanLocallyformattedManualPag">5.5.4. /var/cache/man : Locally-formatted manual pages (optional)</a></dt><dd></dd></dl></dd><dt><a href="#varcrashSystemCrashDumps">5.6. /var/crash : System crash dumps (optional)</a></dt><dd><dl><dt><a href="#purpose36">5.6.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#vargamesVariableGameData">5.7. /var/games : Variable game data (optional)</a></dt><dd><dl><dt><a href="#purpose37">5.7.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#varlibVariableStateInformation">5.8. /var/lib : Variable state information</a></dt><dd><dl><dt><a href="#purpose38">5.8.1. Purpose</a></dt><dd></dd><dt><a href="#requirements13">5.8.2. Requirements</a></dt><dd></dd><dt><a href="#specificOptions23">5.8.3. Specific Options</a></dt><dd></dd><dt><a href="#varliblteditorgtEditorBackupFilesAn">5.8.4. /var/lib/&lt;editor&gt; : Editor backup files and state (optional)</a></dt><dd></dd><dt><a href="#varlibcolor">5.8.5. /var/lib/color : Color management information (optional)</a></dt><dd></dd><dt><a href="#varlibhwclockStateDirectoryForHwclo">5.8.6. /var/lib/hwclock : State directory for hwclock (optional)</a></dt><dd></dd><dt><a href="#varlibmiscMiscellaneousVariableData">5.8.7. /var/lib/misc : Miscellaneous variable data</a></dt><dd></dd></dl></dd><dt><a href="#varlockLockFiles">5.9. /var/lock : Lock files</a></dt><dd><dl><dt><a href="#purpose42">5.9.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#varlogLogFilesAndDirectories">5.10. /var/log : Log files and directories</a></dt><dd><dl><dt><a href="#purpose43">5.10.1. Purpose</a></dt><dd></dd><dt><a href="#specificOptions24">5.10.2. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#varmailUserMailboxFiles">5.11. /var/mail : User mailbox files (optional)</a></dt><dd><dl><dt><a href="#purpose44">5.11.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#varoptVariableDataForOpt">5.12. /var/opt : Variable data for /opt</a></dt><dd><dl><dt><a href="#purpose45">5.12.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#varrunRuntimeVariableData">5.13. /var/run : Run-time variable data</a></dt><dd><dl><dt><a href="#purpose46">5.13.1. Purpose</a></dt><dd></dd><dt><a href="#requirements14">5.13.2. Requirements</a></dt><dd></dd></dl></dd><dt><a href="#varspoolApplicationSpoolData">5.14. /var/spool : Application spool data</a></dt><dd><dl><dt><a href="#purpose47">5.14.1. Purpose</a></dt><dd></dd><dt><a href="#specificOptions25">5.14.2. Specific Options</a></dt><dd></dd><dt><a href="#varspoollpdLineprinterDaemonPrintQu">5.14.3. /var/spool/lpd : Line-printer daemon print queues (optional)</a></dt><dd></dd><dt><a href="#varspoolrwhoRwhodFiles">5.14.4. /var/spool/rwho : Rwhod files (optional)</a></dt><dd></dd></dl></dd><dt><a href="#vartmpTemporaryFilesPreservedBetwee">5.15. /var/tmp : Temporary files preserved between system reboots</a></dt><dd><dl><dt><a href="#purpose50">5.15.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#varypNetworkInformationService">5.16. /var/yp : Network Information Service (NIS) database files (optional)</a></dt><dd><dl><dt><a href="#purpose51">5.16.1. Purpose</a></dt><dd></dd></dl></dd></dl>
+<dl><dt><a href="#5-1--Purpose">5.1. Purpose</a></dt><dd></dd><dt><a href="#5-2--Requirements">5.2. Requirements</a></dt><dd></dd><dt><a href="#5-3--Specific-Options">5.3. Specific Options</a></dt><dd></dd><dt><a href="#5-4---var-account---Process-accounting-logs--optional">5.4. /var/account : Process accounting logs (optional)</a></dt><dd><dl><dt><a href="#5-4-1--Purpose">5.4.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#5-5---var-cache---Application-cache-data">5.5. /var/cache : Application cache data</a></dt><dd><dl><dt><a href="#5-5-1--Purpose">5.5.1. Purpose</a></dt><dd></dd><dt><a href="#5-5-2--Specific-Options">5.5.2. Specific Options</a></dt><dd></dd><dt><a href="#5-5-3---var-cache-fonts---Locally-generated-fonts--optional">5.5.3. /var/cache/fonts : Locally-generated fonts (optional)</a></dt><dd></dd><dt><a href="#5-5-4---var-cache-man---Locally-formatted-manual-pages--optional">5.5.4. /var/cache/man : Locally-formatted manual pages (optional)</a></dt><dd></dd></dl></dd><dt><a href="#5-6---var-crash---System-crash-dumps--optional">5.6. /var/crash : System crash dumps (optional)</a></dt><dd><dl><dt><a href="#5-6-1--Purpose">5.6.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#5-7---var-games---Variable-game-data--optional">5.7. /var/games : Variable game data (optional)</a></dt><dd><dl><dt><a href="#5-7-1--Purpose">5.7.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#5-8---var-lib---Variable-state-information">5.8. /var/lib : Variable state information</a></dt><dd><dl><dt><a href="#5-8-1--Purpose">5.8.1. Purpose</a></dt><dd></dd><dt><a href="#5-8-2--Requirements">5.8.2. Requirements</a></dt><dd></dd><dt><a href="#5-8-3--Specific-Options">5.8.3. Specific Options</a></dt><dd></dd><dt><a href="#5-8-4---var-lib--editor----Editor-backup-files-and-state--optional">5.8.4. /var/lib/&lt;editor&gt; : Editor backup files and state (optional)</a></dt><dd></dd><dt><a href="#5-8-5---var-lib-color---Color-management-information--optional">5.8.5. /var/lib/color : Color management information (optional)</a></dt><dd></dd><dt><a href="#5-8-6---var-lib-hwclock---State-directory-for-hwclock--optional">5.8.6. /var/lib/hwclock : State directory for hwclock (optional)</a></dt><dd></dd><dt><a href="#5-8-7---var-lib-misc---Miscellaneous-variable-data">5.8.7. /var/lib/misc : Miscellaneous variable data</a></dt><dd></dd></dl></dd><dt><a href="#5-9---var-lock---Lock-files">5.9. /var/lock : Lock files</a></dt><dd><dl><dt><a href="#5-9-1--Purpose">5.9.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#5-10---var-log---Log-files-and-directories">5.10. /var/log : Log files and directories</a></dt><dd><dl><dt><a href="#5-10-1--Purpose">5.10.1. Purpose</a></dt><dd></dd><dt><a href="#5-10-2--Specific-Options">5.10.2. Specific Options</a></dt><dd></dd></dl></dd><dt><a href="#5-11---var-mail---User-mailbox-files--optional">5.11. /var/mail : User mailbox files (optional)</a></dt><dd><dl><dt><a href="#5-11-1--Purpose">5.11.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#5-12---var-opt---Variable-data-for--opt">5.12. /var/opt : Variable data for /opt</a></dt><dd><dl><dt><a href="#5-12-1--Purpose">5.12.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#5-13---var-run---Run-time-variable-data">5.13. /var/run : Run-time variable data</a></dt><dd><dl><dt><a href="#5-13-1--Purpose">5.13.1. Purpose</a></dt><dd></dd><dt><a href="#5-13-2--Requirements">5.13.2. Requirements</a></dt><dd></dd></dl></dd><dt><a href="#5-14---var-spool---Application-spool-data">5.14. /var/spool : Application spool data</a></dt><dd><dl><dt><a href="#5-14-1--Purpose">5.14.1. Purpose</a></dt><dd></dd><dt><a href="#5-14-2--Specific-Options">5.14.2. Specific Options</a></dt><dd></dd><dt><a href="#5-14-3---var-spool-lpd---Line-printer-daemon-print-queues--optional">5.14.3. /var/spool/lpd : Line-printer daemon print queues (optional)</a></dt><dd></dd><dt><a href="#5-14-4---var-spool-rwho---Rwhod-files--optional">5.14.4. /var/spool/rwho : Rwhod files (optional)</a></dt><dd></dd></dl></dd><dt><a href="#5-15---var-tmp---Temporary-files-preserved-between-system-reboots">5.15. /var/tmp : Temporary files preserved between system reboots</a></dt><dd><dl><dt><a href="#5-15-1--Purpose">5.15.1. Purpose</a></dt><dd></dd></dl></dd><dt><a href="#5-16---var-yp---Network-Information-Service--NIS--database-files--optional">5.16. /var/yp : Network Information Service (NIS) database files (optional)</a></dt><dd><dl><dt><a href="#5-16-1--Purpose">5.16.1. Purpose</a></dt><dd></dd></dl></dd></dl>
 
 ### 5\.1\. 目的 {#5-1--Purpose}
 
@@ -1064,7 +1064,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 ##### 5\.5\.3\.1\. 目的 {#5-5-3-1--Purpose}
 
 
-<p>動的に作成したフォントは、<code>/var/cache/fonts</code> ディレクトリに格納すべきです。特に、<strong>mktexpk</strong> が自動生成するすべてのフォントは、<code>/var/cache/fonts</code> の適切に命名したサブディレクトリ内に置かなければなりません。<a href="#ftn.idm236086662944">[38]</a></p>
+<p id="idm236086662944">動的に作成したフォントは、<code>/var/cache/fonts</code> ディレクトリに格納すべきです。特に、<strong>mktexpk</strong> が自動生成するすべてのフォントは、<code>/var/cache/fonts</code> の適切に命名したサブディレクトリ内に置かなければなりません。<a href="#ftn.idm236086662944">[38]</a></p>
 
 ##### 5\.5\.3\.2\. 個別の選択事項 {#5-5-3-2--Specific-Options}
 
@@ -1083,7 +1083,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 
 <p><code>/var/cache/man</code> の構造は、マニュアルページ階層が複数あることと、多言語対応の可能性の両方を反映する必要があります。</p>
 
-<p>通常 <code>&lt;path&gt;/man/&lt;locale&gt;/man&lt;section&gt;</code> にある未整形ページに対し、整形済みページの格納先は <code>/var/cache/man/&lt;catpath&gt;/&lt;locale&gt;/cat&lt;section&gt;</code> です。<code>&lt;catpath&gt;</code> は、<code>&lt;path&gt;</code> の先頭の <code>usr</code>、末尾の <code>share</code>、またはその両方のパス構成要素を取り除いて得られます。<code>&lt;locale&gt;</code> は存在しない場合もあります。<a href="#ftn.idm236086641360">[39]</a></p>
+<p id="idm236086641360">通常 <code>&lt;path&gt;/man/&lt;locale&gt;/man&lt;section&gt;</code> にある未整形ページに対し、整形済みページの格納先は <code>/var/cache/man/&lt;catpath&gt;/&lt;locale&gt;/cat&lt;section&gt;</code> です。<code>&lt;catpath&gt;</code> は、<code>&lt;path&gt;</code> の先頭の <code>usr</code>、末尾の <code>share</code>、またはその両方のパス構成要素を取り除いて得られます。<code>&lt;locale&gt;</code> は存在しない場合もあります。<a href="#ftn.idm236086641360">[39]</a></p>
 
 <p><code>/var/cache/man</code> に書き込んだページは、後で元の <code>man</code> 階層内の適切な事前整形ディレクトリへ移すか、失効させてもかまいません。同様に、元の <code>man</code> 階層内の整形済みページも、一定期間アクセスされなければ失効させてもかまいません。</p>
 
@@ -1121,11 +1121,11 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 #### 5\.8\.1\. 目的 {#5-8-1--Purpose}
 
 
-<p>この階層には、アプリケーションまたはシステムの状態情報を格納します。状態情報とは、実行中にプログラムが変更し、特定の1つのホストに関係するデータです。ユーザーがパッケージの動作を設定するために <code>/var/lib</code> 内のファイルを変更する必要が生じてはならず、データの格納に使う具体的なファイル階層を一般ユーザーに公開してはなりません。<a href="#ftn.idm236086612224">[40]</a></p>
+<p id="idm236086612224">この階層には、アプリケーションまたはシステムの状態情報を格納します。状態情報とは、実行中にプログラムが変更し、特定の1つのホストに関係するデータです。ユーザーがパッケージの動作を設定するために <code>/var/lib</code> 内のファイルを変更する必要が生じてはならず、データの格納に使う具体的なファイル階層を一般ユーザーに公開してはなりません。<a href="#ftn.idm236086612224">[40]</a></p>
 
 <p>状態情報は通常、アプリケーション（または相互に関連するアプリケーション群）の状態を、呼び出し間や同じアプリケーションの異なるインスタンス間で保持するために使います。一般に、再起動後も有効であるべきで、ログ出力やスプールデータであるべきではありません。</p>
 
-<p>アプリケーション（または相互に関連するアプリケーション群）は、そのデータに <code>/var/lib</code> のサブディレクトリを使わなければなりません。必須のサブディレクトリは <code>/var/lib/misc</code> の1つで、独立したサブディレクトリを必要としない状態ファイル用です。他のサブディレクトリは、そのアプリケーションがディストリビューションに含まれている場合だけ存在すべきです。<a href="#ftn.idm236086608112">[41]</a></p>
+<p id="idm236086608112">アプリケーション（または相互に関連するアプリケーション群）は、そのデータに <code>/var/lib</code> のサブディレクトリを使わなければなりません。必須のサブディレクトリは <code>/var/lib/misc</code> の1つで、独立したサブディレクトリを必要としない状態ファイル用です。他のサブディレクトリは、そのアプリケーションがディストリビューションに含まれている場合だけ存在すべきです。<a href="#ftn.idm236086608112">[41]</a></p>
 
 <p>すべてのディストリビューションのパッケージ管理支援には、<code>/var/lib/&lt;name&gt;</code> を使わなければなりません。もちろん、ディストリビューションごとに異なる名前を使ってもかまいません。</p>
 
@@ -1189,7 +1189,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 ##### 5\.8\.7\.1\. 目的 {#5-8-7-1--Purpose}
 
 
-<p>このディレクトリには、<code>/var/lib</code> のサブディレクトリに置かない可変データを格納します。名前空間の競合を避けるため、比較的固有性の高い名前を使うよう努めるべきです。<a href="#ftn.idm236086558032">[42]</a></p>
+<p id="idm236086558032">このディレクトリには、<code>/var/lib</code> のサブディレクトリに置かない可変データを格納します。名前空間の競合を避けるため、比較的固有性の高い名前を使うよう努めるべきです。<a href="#ftn.idm236086558032">[42]</a></p>
 
 ### 5\.9\. /var/lock : ロックファイル {#5-9---var-lock---Lock-files}
 
@@ -1199,7 +1199,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 
 <p>ロックファイルは、<code>/var/lock</code> のディレクトリ構造内に格納すべきです。</p>
 
-<p>以前は <code>/usr/spool/locks</code> または <code>/usr/spool/uucp</code> にあったシリアルデバイスのロックファイルなど、複数のアプリケーションが共有するデバイスや資源のロックファイルは、現在は <code>/var/lock</code> に格納しなければなりません。命名規則は、デバイスのベース名の前に &quot;LCK..&quot; を付ける形でなければなりません。たとえば /dev/ttyS0 をロックするには &quot;LCK..ttyS0&quot; を作成します。<a href="#ftn.idm236086548848">[43]</a></p>
+<p id="idm236086548848">以前は <code>/usr/spool/locks</code> または <code>/usr/spool/uucp</code> にあったシリアルデバイスのロックファイルなど、複数のアプリケーションが共有するデバイスや資源のロックファイルは、現在は <code>/var/lock</code> に格納しなければなりません。命名規則は、デバイスのベース名の前に &quot;LCK..&quot; を付ける形でなければなりません。たとえば /dev/ttyS0 をロックするには &quot;LCK..ttyS0&quot; を作成します。<a href="#ftn.idm236086548848">[43]</a></p>
 
 <p>この種のロックファイルの内容は、HDB UUCP ロックファイル形式でなければなりません。HDB 形式は、プロセス識別子（PID）を10バイトの ASCII 10進数で格納し、末尾に改行を付けます。たとえばプロセス1230が保持するロックファイルは、空白6文字、「1」「2」「3」「0」、改行の計11文字を含みます。</p>
 
@@ -1224,7 +1224,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 #### 5\.11\.1\. 目的 {#5-11-1--Purpose}
 
 
-<p>メールスプールは <code>/var/mail</code> 経由でアクセスできなければならず、スプールファイルは <code>&lt;username&gt;</code> という形式でなければなりません。<a href="#ftn.idm236086527232">[44]</a></p>
+<p id="idm236086527232">メールスプールは <code>/var/mail</code> 経由でアクセスできなければならず、スプールファイルは <code>&lt;username&gt;</code> という形式でなければなりません。<a href="#ftn.idm236086527232">[44]</a></p>
 
 <p>この場所のユーザーメールボックスファイルは、標準の UNIX メールボックス形式で格納しなければなりません。</p>
 
@@ -1263,7 +1263,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 
 <p>現在システムを使っている人の情報を格納する <code>utmp</code> ファイルは、このディレクトリにあります。</p>
 
-<p>プログラムは、<code>/var/run/utmp</code> へのアクセスを除き、<code>/var/run</code> と <code>/run</code> の両方に直接アクセスすべきではありません。<a href="#ftn.idm236086500304">[45]</a></p>
+<p id="idm236086500304">プログラムは、<code>/var/run/utmp</code> へのアクセスを除き、<code>/var/run</code> と <code>/run</code> の両方に直接アクセスすべきではありません。<a href="#ftn.idm236086500304">[45]</a></p>
 
 ### 5\.14\. /var/spool : アプリケーションのスプールデータ {#5-14---var-spool---Application-spool-data}
 
@@ -1271,7 +1271,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 #### 5\.14\.1\. 目的 {#5-14-1--Purpose}
 
 
-<p><code>/var/spool</code> には、後で何らかの処理をするのを待つデータを格納します。<code>/var/spool</code> のデータは、プログラム、ユーザー、管理者が今後行う作業を表します。処理後には削除されることがよくあります。<a href="#ftn.idm236086493728">[46]</a></p>
+<p id="idm236086493728"><code>/var/spool</code> には、後で何らかの処理をするのを待つデータを格納します。<code>/var/spool</code> のデータは、プログラム、ユーザー、管理者が今後行う作業を表します。処理後には削除されることがよくあります。<a href="#ftn.idm236086493728">[46]</a></p>
 
 #### 5\.14\.2\. 個別の選択事項 {#5-14-2--Specific-Options}
 
@@ -1327,34 +1327,34 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 #### 根拠 {#Rationale-24}
 
 
-<p><code>/var/yp</code> は NIS（YP）データの標準ディレクトリであり、NIS の文書やシステムではほぼ例外なく使われています。<a href="#ftn.idm236086446848">[47]</a></p>
+<p id="idm236086446848"><code>/var/yp</code> は NIS（YP）データの標準ディレクトリであり、NIS の文書やシステムではほぼ例外なく使われています。<a href="#ftn.idm236086446848">[47]</a></p>
 
-<p><a href="#idm236086662944">[38]</a> この標準は現在、TeX ファイルとディレクトリの配置を記述する TeX Directory Structure を取り込んでいませんが、読むと役立つ場合があります。ftp://ctan.tug.org/tex/ にあります。</p>
+<p id="ftn.idm236086662944"><a href="#idm236086662944">[38]</a> この標準は現在、TeX ファイルとディレクトリの配置を記述する TeX Directory Structure を取り込んでいませんが、読むと役立つ場合があります。ftp://ctan.tug.org/tex/ にあります。</p>
 
-<p><a href="#idm236086641360">[39]</a> たとえば、<code>/usr/share/man/man1/ls.1</code> は <code>/var/cache/man/cat1/ls.1</code> へ、<code>/usr/X11R6/man/&lt;locale&gt;/man3/XtClass.3x</code> は <code>/var/cache/man/X11R6/&lt;locale&gt;/cat3/XtClass.3x</code> へ整形されます。</p>
+<p id="ftn.idm236086641360"><a href="#idm236086641360">[39]</a> たとえば、<code>/usr/share/man/man1/ls.1</code> は <code>/var/cache/man/cat1/ls.1</code> へ、<code>/usr/X11R6/man/&lt;locale&gt;/man3/XtClass.3x</code> は <code>/var/cache/man/X11R6/&lt;locale&gt;/cat3/XtClass.3x</code> へ整形されます。</p>
 
-<p><a href="#idm236086612224">[40]</a> ファイルシステム構造を公開するデータは <code>/srv</code> に格納すべきです。</p>
+<p id="ftn.idm236086612224"><a href="#idm236086612224">[40]</a> ファイルシステム構造を公開するデータは <code>/srv</code> に格納すべきです。</p>
 
-<p><a href="#idm236086608112">[41]</a> 本版と旧版の重要な違いは、アプリケーションが <code>/var/lib</code> のサブディレクトリを使うことが、現在は必須になった点です。</p>
+<p id="ftn.idm236086608112"><a href="#idm236086608112">[41]</a> 本版と旧版の重要な違いは、アプリケーションが <code>/var/lib</code> のサブディレクトリを使うことが、現在は必須になった点です。</p>
 
-<p><a href="#idm236086558032">[42]</a>この階層には、現在の BSD リリースで <code>/var/db</code> に格納されるファイルを含めるべきです。<code>locate.database</code>、<code>mountdtab</code>、カーネルのシンボルデータベースなどです。</p>
+<p id="ftn.idm236086558032"><a href="#idm236086558032">[42]</a>この階層には、現在の BSD リリースで <code>/var/db</code> に格納されるファイルを含めるべきです。<code>locate.database</code>、<code>mountdtab</code>、カーネルのシンボルデータベースなどです。</p>
 
-<p><a href="#idm236086548848">[43]</a>そうすれば、<code>/dev/ttyS0</code> を使いたいものはロックファイルを読み、適切に動作できます。<code>/var/lock</code> のすべてのロックは、誰でも読み取れるようにすべきです。</p>
+<p id="ftn.idm236086548848"><a href="#idm236086548848">[43]</a>そうすれば、<code>/dev/ttyS0</code> を使いたいものはロックファイルを読み、適切に動作できます。<code>/var/lock</code> のすべてのロックは、誰でも読み取れるようにすべきです。</p>
 
-<p><a href="#idm236086527232">[44]</a><code>/var/mail</code> は他のディレクトリへのシンボリックリンクでもかまいません。</p>
+<p id="ftn.idm236086527232"><a href="#idm236086527232">[44]</a><code>/var/mail</code> は他のディレクトリへのシンボリックリンクでもかまいません。</p>
 
-<p><a href="#idm236086500304">[45]</a>一時的なファイルの場所について混乱を防ぐためです。一般に、プログラムはこれらのファイルへのアクセスに <code>/var/run</code> または <code>/run</code> の一方を使い、両方を使うべきではありません。</p>
+<p id="ftn.idm236086500304"><a href="#idm236086500304">[45]</a>一時的なファイルの場所について混乱を防ぐためです。一般に、プログラムはこれらのファイルへのアクセスに <code>/var/run</code> または <code>/run</code> の一方を使い、両方を使うべきではありません。</p>
 
-<p><a href="#idm236086493728">[46]</a> UUCP のロックファイルは <code>/var/lock</code> に置かなければなりません。前述の <code>/var/lock</code> の節を参照してください。</p>
+<p id="ftn.idm236086493728"><a href="#idm236086493728">[46]</a> UUCP のロックファイルは <code>/var/lock</code> に置かなければなりません。前述の <code>/var/lock</code> の節を参照してください。</p>
 
-<p><a href="#idm236086446848">[47]</a> NIS と Sun NIS+ を混同すべきではありません。後者は別のディレクトリ <code>/var/nis</code> を使います。</p>
+<p id="ftn.idm236086446848"><a href="#idm236086446848">[47]</a> NIS と Sun NIS+ を混同すべきではありません。後者は別のディレクトリ <code>/var/nis</code> を使います。</p>
 
 ## 第6章 OS 固有の付属書 {#Chapter-6--Operating-System-Specific-Annex}
 
 
 <p><strong>目次</strong></p>
 
-<dl><dt><a href="#linux">6.1. Linux</a></dt><dd><dl><dt><a href="#rootDirectory">6.1.1. / : Root directory</a></dt><dd></dd><dt><a href="#binEssentialUserCommandBinaries2">6.1.2. /bin : Essential user command binaries (for use by all users)</a></dt><dd></dd><dt><a href="#devDevicesAndSpecialFiles">6.1.3. /dev : Devices and special files</a></dt><dd></dd><dt><a href="#etcHostspecificSystemConfiguration2">6.1.4. /etc : Host-specific system configuration</a></dt><dd></dd><dt><a href="#procKernelAndProcessInformationVir">6.1.5. /proc : Kernel and process information virtual filesystem</a></dt><dd></dd><dt><a href="#sbinEssentialSystemBinaries">6.1.6. /sbin : Essential system binaries</a></dt><dd></dd><dt><a href="#sysKernelAndSystemInformation">6.1.7. /sys : Kernel and system information virtual filesystem</a></dt><dd></dd><dt><a href="#usrincludeHeaderFilesIncludedByCP">6.1.8. /usr/include : Header files included by C programs</a></dt><dd></dd><dt><a href="#usrsrcSourceCode2">6.1.9. /usr/src : Source code</a></dt><dd></dd><dt><a href="#varspoolcronCronAndAtJobs">6.1.10. /var/spool/cron : cron and at jobs</a></dt><dd></dd></dl></dd></dl>
+<dl><dt><a href="#6-1--Linux">6.1. Linux</a></dt><dd><dl><dt><a href="#6-1-1------Root-directory">6.1.1. / : Root directory</a></dt><dd></dd><dt><a href="#6-1-2---bin---Essential-user-command-binaries--for-use-by-all-users">6.1.2. /bin : Essential user command binaries (for use by all users)</a></dt><dd></dd><dt><a href="#6-1-3---dev---Devices-and-special-files">6.1.3. /dev : Devices and special files</a></dt><dd></dd><dt><a href="#6-1-4---etc---Host-specific-system-configuration">6.1.4. /etc : Host-specific system configuration</a></dt><dd></dd><dt><a href="#6-1-5---proc---Kernel-and-process-information-virtual-filesystem">6.1.5. /proc : Kernel and process information virtual filesystem</a></dt><dd></dd><dt><a href="#6-1-6---sbin---Essential-system-binaries">6.1.6. /sbin : Essential system binaries</a></dt><dd></dd><dt><a href="#6-1-7---sys---Kernel-and-system-information-virtual-filesystem">6.1.7. /sys : Kernel and system information virtual filesystem</a></dt><dd></dd><dt><a href="#6-1-8---usr-include---Header-files-included-by-C-programs">6.1.8. /usr/include : Header files included by C programs</a></dt><dd></dd><dt><a href="#6-1-9---usr-src---Source-code">6.1.9. /usr/src : Source code</a></dt><dd></dd><dt><a href="#6-1-10---var-spool-cron---cron-and-at-jobs">6.1.10. /var/spool/cron : cron and at jobs</a></dt><dd></dd></dl></dd></dl>
 
 <p>この節は、特定の OS だけに適用する追加の要件と推奨事項を扱います。この節の内容は、基本標準と決して矛盾すべきではありません。</p>
 
@@ -1462,7 +1462,7 @@ manual: {"id":"linuxfoundation/fhs/3.0/upstream/standard/fhs/05268acaf6ff","href
 
 <p><strong>目次</strong></p>
 
-<dl><dt><a href="#theFhsMailingList">7.1. The FHS mailing list</a></dt><dd></dd><dt><a href="#backgroundOfTheFhs">7.2. Background of the FHS</a></dt><dd></dd><dt><a href="#generalGuidelines">7.3. General Guidelines</a></dt><dd></dd><dt><a href="#scope">7.4. Scope</a></dt><dd></dd><dt><a href="#acknowledgments">7.5. Acknowledgments</a></dt><dd></dd><dt><a href="#contributors">7.6. Contributors</a></dt><dd></dd></dl>
+<dl><dt><a href="#7-1--The-FHS-mailing-list">7.1. The FHS mailing list</a></dt><dd></dd><dt><a href="#7-2--Background-of-the-FHS">7.2. Background of the FHS</a></dt><dd></dd><dt><a href="#7-3--General-Guidelines">7.3. General Guidelines</a></dt><dd></dd><dt><a href="#7-4--Scope">7.4. Scope</a></dt><dd></dd><dt><a href="#7-5--Acknowledgments">7.5. Acknowledgments</a></dt><dd></dd><dt><a href="#7-6--Contributors">7.6. Contributors</a></dt><dd></dd></dl>
 
 ### 7\.1\. FHS メーリングリスト {#7-1--The-FHS-mailing-list}
 

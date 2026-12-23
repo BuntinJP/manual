@@ -617,7 +617,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### auto services \(G\) {#auto-services--G}
 
 
-<dl><dt></dt><dd><p>ブラウズリストへ自動的に追加するサービスのリストです。そうしなければ表示されない homes や printers サービスに特に有用です。</p>
+<dl id="AUTOSERVICES"><dt></dt><dd><p>ブラウズリストへ自動的に追加するサービスのリストです。そうしなければ表示されない homes や printers サービスに特に有用です。</p>
 <p>printcap ファイル内のすべてのプリンターを読み込みたいだけなら、<a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#LOADPRINTERS">load printers</a> オプションの方が簡単です。</p>
 <p>既定値: <em><em><code>auto services</code></em> = </em></p>
 <p>例: <em><em><code>auto services</code></em> = <code>fred lp colorlp</code> </em></p></dd></dl>
@@ -636,7 +636,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### binddns dir \(G\) {#binddns-dir--G}
 
 
-<dl><dt></dt><dd><p>named.conf などの bind 設定ファイルの保存に samba が使うディレクトリーを定義します。注: bind dns ディレクトリーは private ディレクトリーと同じマウントポイント上にある必要があります。</p>
+<dl id="BINDDNSDIR"><dt></dt><dd><p>named.conf などの bind 設定ファイルの保存に samba が使うディレクトリーを定義します。注: bind dns ディレクトリーは private ディレクトリーと同じマウントポイント上にある必要があります。</p>
 <p>既定値: <em><em><code>binddns dir</code></em> = <code>${prefix}/bind-dns</code> </em></p></dd></dl>
 
 #### bind interfaces only \(G\) {#bind-interfaces-only--G}
@@ -674,7 +674,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### browseable \(S\) {#browseable--S}
 
 
-<dl><dt></dt><dd><p>net view の利用可能な共有一覧とブラウズリストに、この共有を表示するかを制御します。</p>
+<dl id="BROWSEABLE"><dt></dt><dd><p>net view の利用可能な共有一覧とブラウズリストに、この共有を表示するかを制御します。</p>
 <p>既定値: <em><em><code>browseable</code></em> = <code>yes</code> </em></p></dd></dl>
 
 #### browse list \(G\) {#browse-list--G}
@@ -699,7 +699,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### case sensitive \(S\) {#case-sensitive--S}
 
 
-<dl><dt></dt><dd><p><a href="#NAMEMANGLINGSECT">name mangling</a> の節の説明を参照してください。</p>
+<dl id="CASESENSITIVE"><dt></dt><dd><p><a href="#NAME-MANGLING">name mangling</a> の節の説明を参照してください。</p>
 <p>既定値: <em><em><code>case sensitive</code></em> = <code>auto</code> </em></p></dd></dl>
 
 #### change notify \(G\) {#change-notify--G}
@@ -1041,7 +1041,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### create mask \(S\) {#create-mask--S}
 
 
-<dl><dt></dt><dd><p>ファイル作成時には、DOS モードから UNIX アクセス許可への対応付けに従って必要なアクセス許可を計算し、結果の UNIX モードとこのパラメーターのビット単位 AND を取ります。これはファイルの UNIX モードのビットマスクと考えられます。ここで設定されて<em>いない</em>ビットは、作成時にファイルへ設定するモードから除去します。</p>
+<dl id="CREATEMASK"><dt></dt><dd><p>ファイル作成時には、DOS モードから UNIX アクセス許可への対応付けに従って必要なアクセス許可を計算し、結果の UNIX モードとこのパラメーターのビット単位 AND を取ります。これはファイルの UNIX モードのビットマスクと考えられます。ここで設定されて<em>いない</em>ビットは、作成時にファイルへ設定するモードから除去します。</p>
 <p>既定値では UNIX モードから <code>group</code> と <code>other</code> の書き込みビットと実行ビットを除去します。</p>
 <p>その後、このパラメーターで生成した UNIX モードと、既定値が 000 の <a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#FORCECREATEMODE">force create mode</a> パラメーターの値のビット単位 OR を取ります。</p>
 <p>ディレクトリーのマスクには影響しません。詳細は <a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#DIRECTORYMASK">directory mask</a> を参照してください。</p>
@@ -1200,7 +1200,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### default case \(S\) {#default-case--S}
 
 
-<dl><dt></dt><dd><p><a href="#NAMEMANGLINGSECT">name mangling</a> の節を参照してください。<a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#SHORTPRESERVECASE">short preserve case</a> パラメーターにも注意してください。</p>
+<dl><dt></dt><dd><p><a href="#NAME-MANGLING">name mangling</a> の節を参照してください。<a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#SHORTPRESERVECASE">short preserve case</a> パラメーターにも注意してください。</p>
 <p>既定値: <em><em><code>default case</code></em> = <code>lower</code> </em></p></dd></dl>
 
 #### default devmode \(S\) {#default-devmode--S}
@@ -1220,7 +1220,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### default service \(G\) {#default-service--G}
 
 
-<dl><dt></dt><dd><p>実際に要求されたサービスが見つからない場合に接続するサービス名を指定します。値に角括弧は<em>付けません</em>（以下の例を参照）。</p>
+<dl id="DEFAULTSERVICE"><dt></dt><dd><p>実際に要求されたサービスが見つからない場合に接続するサービス名を指定します。値に角括弧は<em>付けません</em>（以下の例を参照）。</p>
 <p>既定値はありません。未指定の場合、存在しないサービスへ接続しようとするとエラーになります。</p>
 <p>通常、既定サービスは <a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#GUESTOK">guest ok</a>、<a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#READONLY">read only</a> のサービスです。</p>
 <p>見かけ上のサービス名は要求されたサービス名に変更されます。これにより <em><code>%S</code></em> などのマクロでワイルドカードサービスを作成でき、大変便利です。</p>
@@ -1334,7 +1334,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### directory mask \(S\) {#directory-mask--S}
 
 
-<dl><dt></dt><dd><p>UNIX ディレクトリーを作成する際、DOS モードを UNIX モードへ変換するために使う8進数のモードです。</p>
+<dl id="DIRECTORYMASK"><dt></dt><dd><p>UNIX ディレクトリーを作成する際、DOS モードを UNIX モードへ変換するために使う8進数のモードです。</p>
 <p>ディレクトリー作成時、DOS モードから UNIX アクセス許可への対応付けに従って必要なアクセス許可を計算し、その UNIX モードとこのパラメーターのビット単位 AND を取ります。ディレクトリーの UNIX モードのビットマスクと考えられます。ここで設定されて<em>いない</em>ビットは、作成時に設定するモードから除去します。</p>
 <p>既定値では UNIX モードから group と other の書き込みビットを除去し、所有ユーザーだけがディレクトリーを変更できるようにします。</p>
 <p>その後、このパラメーターで生成した UNIX モードと <a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#FORCEDIRECTORYMODE">force directory mode</a> パラメーターの値のビット単位 OR を取ります。後者の既定値は 000 で、追加のモードビットを付けません。</p>
@@ -1723,7 +1723,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### force group \(S\) {#force-group--S}
 
 
-<dl><dt></dt><dd><p>このサービスへの全接続ユーザーに、既定のプライマリーグループとして割り当てる UNIX グループ名です。サービス内のファイルへの全アクセスで、指定グループの権限を検査させるため、共有に有用です。ファイルやディレクトリーにこのグループのアクセス許可を設定すれば、管理者は共有を制限または許可できます。</p>
+<dl id="FORCEGROUP"><dt></dt><dd><p>このサービスへの全接続ユーザーに、既定のプライマリーグループとして割り当てる UNIX グループ名です。サービス内のファイルへの全アクセスで、指定グループの権限を検査させるため、共有に有用です。ファイルやディレクトリーにこのグループのアクセス許可を設定すれば、管理者は共有を制限または許可できます。</p>
 <p>Samba 2.0.5 以降では、グループ名の先頭に &#39;+&#39; を付けると、そのグループのメンバーであるユーザーだけに、それを既定プライマリーグループとして割り当てます。特定グループにすでに属するユーザーだけが、その所有グループでファイルを作るようにでき、所有権を細かく割り当てられます。たとえば <code>force group = +sys</code> なら、sys のメンバーだけが共有へのアクセス時に sys を既定プライマリーグループとし、その他のユーザーは通常のグループを保ちます。</p>
 <p><a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#FORCEUSER">force user</a> も設定されていれば、<em><code>force group</code></em> のグループが <em><code>force user</code></em> のプライマリーグループを上書きします。</p>
 <p>既定値: <em><em><code>force group</code></em> = </em></p>
@@ -1829,7 +1829,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### guest ok \(S\) {#guest-ok--S}
 
 
-<dl><dt></dt><dd><p>サービスで <code>yes</code> にすると、接続にパスワードは不要になります。特権は <a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#GUESTACCOUNT">guest account</a> のものになります。</p>
+<dl id="GUESTOK"><dt></dt><dd><p>サービスで <code>yes</code> にすると、接続にパスワードは不要になります。特権は <a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#GUESTACCOUNT">guest account</a> のものになります。</p>
 <p>このパラメーターは <a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#RESTRICTANONYMOUS">restrict anonymous = 2</a> を設定する利点を無効にします。</p>
 <p>詳細は後述の <a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#SECURITY">security</a> の節を参照してください。</p>
 <p>既定値: <em><em><code>guest ok</code></em> = <code>no</code> </em></p></dd></dl>
@@ -1842,7 +1842,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### guest only \(S\) {#guest-only--S}
 
 
-<dl><dt></dt><dd><p>サービスで <code>yes</code> にすると、ゲスト接続だけを許可します。そのサービスで <a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#GUESTOK">guest ok</a> が設定されていなければ効果はありません。</p>
+<dl id="GUESTONLY"><dt></dt><dd><p>サービスで <code>yes</code> にすると、ゲスト接続だけを許可します。そのサービスで <a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#GUESTOK">guest ok</a> が設定されていなければ効果はありません。</p>
 <p>詳細は後述の <a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#SECURITY">security</a> の節を参照してください。</p>
 <p>既定値: <em><em><code>guest only</code></em> = <code>no</code> </em></p></dd></dl>
 
@@ -1924,7 +1924,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### hosts allow \(S\) {#hosts-allow--S}
 
 
-<dl><dt></dt><dd><p><a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#ALLOWHOSTS">allow hosts</a> はこのパラメーターの同義語です。</p>
+<dl id="HOSTSALLOW"><dt></dt><dd><p><a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#ALLOWHOSTS">allow hosts</a> はこのパラメーターの同義語です。</p>
 <p>サービスへのアクセスを許可するホストを、コンマ、空白、タブで区切って指定します。</p>
 <p>[global] で指定すると、個々のサービスに異なる設定があっても、全サービスへ適用します。</p>
 <p>ホスト名または IP 番号で指定できます。たとえば <code>allow hosts = 150.203.5.</code> のようにしてクラス C サブネット内のホストだけへ制限できます。完全な構文は <code>hosts_access(5)</code> のマニュアルにありますが、システムにない場合もあるため、ここでも簡単に説明します。</p>
@@ -1953,7 +1953,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### hosts deny \(S\) {#hosts-deny--S}
 
 
-<dl><dt></dt><dd><p><em><code>hosts allow</code></em> の逆で、列挙したホストにはサービスへのアクセスを<em>許可しません</em>。ただし個々のサービスに、このリストを上書きする独自リストがあれば別です。リストが競合する場合は <em><code>allow</code></em> が優先します。</p>
+<dl id="HOSTSDENY"><dt></dt><dd><p><em><code>hosts allow</code></em> の逆で、列挙したホストにはサービスへのアクセスを<em>許可しません</em>。ただし個々のサービスに、このリストを上書きする独自リストがあれば別です。リストが競合する場合は <em><code>allow</code></em> が優先します。</p>
 <p>既定ですべて拒否したい場合、ALL（またはネットマスク <code>0.0.0.0/0</code>）を使い、<a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#HOSTSALLOW">hosts allow = hosts allow</a> に許可ホストを明示します。</p>
 <p>既定値: <em><em><code>hosts deny</code></em> = <code># none (i.e., no hosts specifically excluded)</code> </em></p>
 <p>例: <em><em><code>hosts deny</code></em> = <code>150.203.4. badhost.mynet.edu.au</code> </em></p></dd></dl>
@@ -1993,7 +1993,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### idmap gid \(G\) {#idmap-gid--G}
 
 
-<dl><dt></dt><dd><p>idmap gid は既定 idmap 設定のグループ ID 範囲を指定します。現在は非推奨で、<a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#IDMAPCONFIG*:RANGE">idmap config * : range</a> を使ってください。</p>
+<dl id="IDMAPGID"><dt></dt><dd><p>idmap gid は既定 idmap 設定のグループ ID 範囲を指定します。現在は非推奨で、<a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#IDMAPCONFIG*:RANGE">idmap config * : range</a> を使ってください。</p>
 <p><a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#IDMAPCONFIG">idmap config</a> オプションを参照してください。</p>
 <p>既定値: <em><em><code>idmap gid</code></em> = </em></p>
 <p>例: <em><em><code>idmap gid</code></em> = <code>10000-20000</code> </em></p></dd></dl>
@@ -2012,7 +2012,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### idmap uid \(G\) {#idmap-uid--G}
 
 
-<dl><dt></dt><dd><p>idmap uid は既定 idmap 設定のユーザー ID 範囲を指定します。現在は非推奨で、<a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#IDMAPCONFIG*:RANGE">idmap config * : range</a> を使ってください。</p>
+<dl id="IDMAPUID"><dt></dt><dd><p>idmap uid は既定 idmap 設定のユーザー ID 範囲を指定します。現在は非推奨で、<a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#IDMAPCONFIG*:RANGE">idmap config * : range</a> を使ってください。</p>
 <p><a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#IDMAPCONFIG">idmap config</a> オプションを参照してください。</p>
 <p>既定値: <em><em><code>idmap uid</code></em> = </em></p>
 <p>例: <em><em><code>idmap uid</code></em> = <code>10000-20000</code> </em></p></dd></dl>
@@ -2425,7 +2425,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### ldap passwd sync \(G\) {#ldap-passwd-sync--G}
 
 
-<dl><dt></dt><dd><p>Samba 経由のパスワード変更時に、通常アカウントの LDAP パスワードを NT/LM ハッシュと同期するかを定義します。ワークステーション、サーバー、ドメイン信頼には適用しません。</p>
+<dl id="LDAPPASSWDSYNC"><dt></dt><dd><p>Samba 経由のパスワード変更時に、通常アカウントの LDAP パスワードを NT/LM ハッシュと同期するかを定義します。ワークステーション、サーバー、ドメイン信頼には適用しません。</p>
 <p><a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#LDAPPASSWDSYNC">ldap passwd sync</a> には3つの値を指定できます。</p>
 <ul><li><p><em><code>Yes</code></em> = LDAP、NT、LM パスワードの更新を試み、pwdLastSet 時刻を更新します。</p></li><li><p><em><code>No</code></em> = NT、LM パスワードと pwdLastSet 時刻を更新します。</p></li><li><p><em><code>Only</code></em> = LDAP パスワードだけを更新し、残りは LDAP サーバーへ任せます。</p></li></ul>
 <p>既定値: <em><em><code>ldap passwd sync</code></em> = <code>no</code> </em></p></dd></dl>
@@ -2526,7 +2526,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### load printers \(G\) {#load-printers--G}
 
 
-<dl><dt></dt><dd><p>printcap の全プリンターを既定でブラウズ用に読み込むかを制御します。詳細は <a href="#PRINTERSSECT">printers</a> の節を参照してください。</p>
+<dl><dt></dt><dd><p>printcap の全プリンターを既定でブラウズ用に読み込むかを制御します。詳細は <a href="#The--printers--section">printers</a> の節を参照してください。</p>
 <p>既定値: <em><em><code>load printers</code></em> = <code>yes</code> </em></p></dd></dl>
 
 #### local master \(G\) {#local-master--G}
@@ -2544,7 +2544,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### lock directory \(G\) {#lock-directory--G}
 
 
-<dl><dt></dt><dd><p>ロックファイルの保存先です。ファイルは <a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#MAXCONNECTIONS">max connections</a> の実装に使います。</p>
+<dl id="LOCKDIRECTORY"><dt></dt><dd><p>ロックファイルの保存先です。ファイルは <a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#MAXCONNECTIONS">max connections</a> の実装に使います。</p>
 <p>注: レジストリ設定内には指定できません。</p>
 <p>このディレクトリーのファイルは再起動をまたいで必要ないため、Linux の tmpfs など揮発性ストレージへ安全に置けます。</p>
 <p>既定値: <em><em><code>lock directory</code></em> = <code>${prefix}/var/lock</code> </em></p>
@@ -2595,7 +2595,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### log level \(G\) {#log-level--G}
 
 
-<dl><dt></dt><dd><p>この文字列値により、<code>smb.conf</code> ファイルでデバッグレベル（ログレベル）を指定できます。</p>
+<dl id="LOGLEVEL"><dt></dt><dd><p>この文字列値により、<code>smb.conf</code> ファイルでデバッグレベル（ログレベル）を指定できます。</p>
 <p>2.2.x 系以降に拡張され、複数のデバッグクラスに個別のレベルとログファイルを指定できるようになりました。設定の柔軟性を高めるためです。現在実装されているクラス:</p>
 <ul><li><p><em><code>all</code></em></p></li><li><p><em><code>tdb</code></em></p></li><li><p><em><code>printdrivers</code></em></p></li><li><p><em><code>lanman</code></em></p></li><li><p><em><code>smb</code></em></p></li><li><p><em><code>rpc_parse</code></em></p></li><li><p><em><code>rpc_srv</code></em></p></li><li><p><em><code>rpc_cli</code></em></p></li><li><p><em><code>passdb</code></em></p></li><li><p><em><code>sam</code></em></p></li><li><p><em><code>auth</code></em></p></li><li><p><em><code>winbind</code></em></p></li><li><p><em><code>vfs</code></em></p></li><li><p><em><code>idmap</code></em></p></li><li><p><em><code>quota</code></em></p></li><li><p><em><code>acls</code></em></p></li><li><p><em><code>locking</code></em></p></li><li><p><em><code>msdfs</code></em></p></li><li><p><em><code>dmapi</code></em></p></li><li><p><em><code>registry</code></em></p></li><li><p><em><code>scavenger</code></em></p></li><li><p><em><code>dns</code></em></p></li><li><p><em><code>ldb</code></em></p></li><li><p><em><code>tevent</code></em></p></li><li><p><em><code>auth_audit</code></em></p></li><li><p><em><code>auth_json_audit</code></em></p></li><li><p><em><code>kerberos</code></em></p></li><li><p><em><code>drs_repl</code></em></p></li><li><p><em><code>smb2</code></em></p></li><li><p><em><code>smb2_credits</code></em></p></li><li><p><em><code>dsdb_audit</code></em></p></li><li><p><em><code>dsdb_json_audit</code></em></p></li><li><p><em><code>dsdb_password_audit</code></em></p></li><li><p><em><code>dsdb_password_json_audit</code></em></p></li><li><p><em><code>dsdb_transaction_audit</code></em></p></li><li><p><em><code>dsdb_transaction_json_audit</code></em></p></li><li><p><em><code>dsdb_group_audit</code></em></p></li><li><p><em><code>dsdb_group_json_audit</code></em></p></li><li><p><em><code>ldapsrv</code></em></p></li></ul>
 <p>各種モジュールは初回使用時に動的デバッグクラスを登録します。</p>
@@ -2793,7 +2793,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 
 
 <dl><dt></dt><dd><p>UNIX の非 DOS 名を DOS 互換名へ変換（mangle）して表示するか、単に無視するかを制御します。</p>
-<p>変換の制御方法は <a href="#NAMEMANGLINGSECT">name mangling</a> の節を参照してください。</p>
+<p>変換の制御方法は <a href="#NAME-MANGLING">name mangling</a> の節を参照してください。</p>
 <p>指定可能な設定:</p>
 <ul><li><p><em>yes</em> - DOS 8.3 に適合しない全名称を変換します。</p></li><li><p><em>no</em> - 名前変換をすべて無効にします。</p></li><li><p><em>illegal (default)</em> - NTFS で不正な文字を含む名前を変換します。短縮名を使わない現代のクライアントには最も適切です。</p></li></ul>
 <p>変換を行う場合の方法:</p>
@@ -2816,7 +2816,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### mangling char \(S\) {#mangling-char--S}
 
 
-<dl><dt></dt><dd><p><a href="#NAMEMANGLINGSECT">name mangling</a> の<em>特殊</em>文字を制御します。既定は &#39;~&#39; ですが一部ソフトウェアと干渉し得るため、任意の文字に変えられます。mangling method が hash の場合にのみ有効です。</p>
+<dl><dt></dt><dd><p><a href="#NAME-MANGLING">name mangling</a> の<em>特殊</em>文字を制御します。既定は &#39;~&#39; ですが一部ソフトウェアと干渉し得るため、任意の文字に変えられます。mangling method が hash の場合にのみ有効です。</p>
 <p>既定値: <em><em><code>mangling char</code></em> = <code>~</code> </em></p>
 <p>例: <em><em><code>mangling char</code></em> = <code>^</code> </em></p></dd></dl>
 
@@ -3084,7 +3084,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### nbt client socket address \(G\) {#nbt-client-socket-address--G}
 
 
-<dl><dt></dt><dd><p>nmbd を含め、NBT クライアントパケットの送信と応答処理に使うアドレスを制御できます。</p>
+<dl id="NBTCLIENTSOCKETADDRESS"><dt></dt><dd><p>nmbd を含め、NBT クライアントパケットの送信と応答処理に使うアドレスを制御できます。</p>
 <p>nmbd が1つだけ動く通常のサーバーでは、設定は不要なはずです。</p>
 <p>既定では宛先に応じた OS の既定アドレスから UDP を送り、0.0.0.0 で応答を受けます。</p>
 <p>非推奨です。以前の通常待受ソケットの制御については <a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#BINDINTERFACESONLY">bind interfaces only = Yes</a> と <a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#INTERFACES">interfaces</a> を参照してください。</p>
@@ -3399,7 +3399,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### path \(S\) {#path--S}
 
 
-<dl><dt></dt><dd><p>サービス利用者にアクセスを与えるディレクトリーです。印刷サービスでは、ホストへ印刷を送る前のスプール先です。</p>
+<dl id="PATH"><dt></dt><dd><p>サービス利用者にアクセスを与えるディレクトリーです。印刷サービスでは、ホストへ印刷を送る前のスプール先です。</p>
 <p>ゲスト印刷サービスは読み取り専用とし、パスは全ユーザー書き込み可能で sticky bit を設定してください。必須ではありませんが、違う設定だと期待する結果にならないでしょう。</p>
 <p><em><code>%u</code></em> は接続で使う UNIX ユーザー名、<em><code>%m</code></em> は接続元の NetBIOS 名に置換します。擬似ホームディレクトリーの設定に便利です。</p>
 <p><a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#ROOTDIR">root dir</a> が指定されていれば、そのパスを基準にします。</p>
@@ -3476,7 +3476,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### preexec \(S\) {#preexec--S}
 
 
-<dl><dt></dt><dd><p>サービスへの接続時に実行するコマンドです。通常の置換が使えます。</p>
+<dl id="PREEXEC"><dt></dt><dd><p>サービスへの接続時に実行するコマンドです。通常の置換が使えます。</p>
 <p>毎回のログインに歓迎メッセージや今日のお知らせを送る例:</p>
 <p><code>preexec = csh -c &#39;echo \&quot;Welcome to %S!\&quot; | /usr/local/samba/bin/smbclient -M %m -I %I&#39; &amp;</code></p>
 <p>もちろん、しばらくすると煩わしくなるかもしれません :-)</p>
@@ -3492,7 +3492,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### preferred master \(G\) {#preferred-master--G}
 
 
-<dl><dt></dt><dd><p>この真偽値パラメーターは、<a href="https://www.samba.org/samba/docs/current/man-html/nmbd.8.html">nmbd(8)</a> をそのワークグループの優先マスターブラウザーにするかどうかを制御します。</p>
+<dl id="PREFERREDMASTER"><dt></dt><dd><p>この真偽値パラメーターは、<a href="https://www.samba.org/samba/docs/current/man-html/nmbd.8.html">nmbd(8)</a> をそのワークグループの優先マスターブラウザーにするかどうかを制御します。</p>
 <p>これを <code>yes</code> に設定すると、<code>nmbd</code> は起動時に選出を強制し、選出に勝つうえでわずかに有利になります。<code>nmbd</code> が確実にドメインマスターになれるよう、このパラメーターを <a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#DOMAINMASTER">domain master = yes</a> と併用することを推奨します。</p>
 <p>このオプションは慎重に使用してください。同じサブネット上に優先マスターブラウザーであるホスト（Samba サーバー、Windows 95、NT のいずれでも）が複数あると、それぞれが定期的かつ継続的にローカルマスターブラウザーになろうとします。その結果、不要なブロードキャストトラフィックが発生し、ブラウズ機能が低下します。</p>
 <p>既定値: <em><em><code>preferred master</code></em> = <code>auto</code> </em></p></dd></dl>
@@ -3530,7 +3530,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 
 
 <dl><dt></dt><dd><p>新しいファイル名をクライアントが渡した大文字・小文字のまま作成するか、<a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#DEFAULTCASE">default case</a> に強制するかを制御します。</p>
-<p>詳しくは <a href="#NAMEMANGLINGSECT">NAME MANGLING</a> の節を参照してください。</p>
+<p>詳しくは <a href="#NAME-MANGLING">NAME MANGLING</a> の節を参照してください。</p>
 <p>既定値: <em><em><code>preserve case</code></em> = <code>yes</code> </em></p></dd></dl>
 
 #### print ok {#print-ok}
@@ -3541,7 +3541,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### printable \(S\) {#printable--S}
 
 
-<dl><dt></dt><dd><p>このパラメーターが <code>yes</code> の場合、クライアントはサービスに指定されたディレクトリ内でスプールファイルを開き、書き込み、送信できます。</p>
+<dl id="PRINTABLE"><dt></dt><dd><p>このパラメーターが <code>yes</code> の場合、クライアントはサービスに指定されたディレクトリ内でスプールファイルを開き、書き込み、送信できます。</p>
 <p>印刷可能なサービスでは、ユーザー権限が許す限り、印刷データのスプールを通じたサービスパスへの書き込みが常に許可されることに注意してください。<a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#READONLY">read only</a> パラメーターが制御するのは、リソースに対する印刷以外のアクセスだけです。</p>
 <p>既定値: <em><em><code>printable</code></em> = <code>no</code> </em></p></dd></dl>
 
@@ -3561,7 +3561,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### printcap name \(G\) {#printcap-name--G}
 
 
-<dl><dt></dt><dd><p>このパラメーターを使用すると、サーバーが使用するコンパイル時の既定の printcap 名（通常は <code>/etc/printcap</code>）を上書きできます。これを行う理由については、前述の <a href="#PRINTERSSECT">[printers]</a> 節の説明を参照してください。</p>
+<dl id="PRINTCAPNAME"><dt></dt><dd><p>このパラメーターを使用すると、サーバーが使用するコンパイル時の既定の printcap 名（通常は <code>/etc/printcap</code>）を上書きできます。これを行う理由については、前述の <a href="#The--printers--section">[printers]</a> 節の説明を参照してください。</p>
 <p>CUPS 印刷インターフェースを使用するには <code>printcap name = cups</code> を設定します。併せて [global] 節に <a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#PRINTING">printing = cups</a> を追加設定してください。<code>printcap name = cups</code> は CUPS 設定ファイルの指定に従い、CUPS が作成した「ダミー」の printcap を使用します。</p>
 <p>利用可能なプリンターの一覧表示に <code>lpstat</code> を使う System V システムでは、<code>printcap name = lpstat</code> により利用可能なプリンターの一覧を自動取得できます。これは Samba の configure 時に SYSV を定義するシステム（ほとんどの System V 系システムを含む）の既定値です。これらのシステムで <em><code>printcap name</code></em> を <code>lpstat</code> に設定すると、Samba は <code>lpstat -v</code> を起動し、その出力を解析してプリンター一覧を取得しようとします。</p>
 <p>最小限の printcap ファイルは次のようになります。</p>
@@ -3607,7 +3607,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### printer name \(S\) {#printer-name--S}
 
 
-<dl><dt></dt><dd><p>このパラメーターは、印刷可能なサービスを通じてスプールされた印刷ジョブの送信先プリンター名を指定します。</p>
+<dl id="PRINTERNAME"><dt></dt><dd><p>このパラメーターは、印刷可能なサービスを通じてスプールされた印刷ジョブの送信先プリンター名を指定します。</p>
 <p>[global] 節に指定すると、独自のプリンター名を指定していないすべての印刷可能なサービスで、このプリンター名を使用します。</p>
 <p>多くのシステムでは、<a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#PRINTERNAME">printer name</a> の既定値が <code>lp</code> になる場合があります。</p>
 <p>既定値: <em><em><code>printer name</code></em> = </em></p>
@@ -3621,7 +3621,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 <p>CUPS と IPRINT は、Samba のコンパイル時またはパッケージ化時に CUPS 開発ライブラリーが利用可能だった場合にのみ使用できます。</p>
 <p>各オプションを使用した場合の他の印刷コマンドの既定値を確認するには、<a href="https://www.samba.org/samba/docs/current/man-html/testparm.1.html">testparm(1)</a> プログラムを使用してください。</p>
 <p>このオプションはプリンターごとに設定できます。ただし、各種印刷コマンド（print command、lpq command など）は、<em><code>printing</code></em> オプションの値を定義した後に記述する必要があります。このオプションが印刷コマンドを既定値にリセットするためです。</p>
-<p><a href="#PRINTERSSECT">[printers]</a> 節の説明も参照してください。</p>
+<p><a href="#The--printers--section">[printers]</a> 節の説明も参照してください。</p>
 <p>システムの既定値は <code>testparm -v.</code> で確認してください。</p>
 <p>既定値: <em><em><code>printing</code></em> = <code># Depends on the operating system</code> </em></p></dd></dl>
 
@@ -3646,7 +3646,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### private dir \(G\) {#private-dir--G}
 
 
-<dl><dt></dt><dd><p>このパラメーターは、smbd が <code>smbpasswd</code> や <code>secrets.tdb</code> などのファイルの保存に使用するディレクトリを定義します。</p>
+<dl id="PRIVATEDIR"><dt></dt><dd><p>このパラメーターは、smbd が <code>smbpasswd</code> や <code>secrets.tdb</code> などのファイルの保存に使用するディレクトリを定義します。</p>
 <p>既定値: <em><em><code>private dir</code></em> = <code>${prefix}/private</code> </em></p></dd></dl>
 
 #### queuepause command \(S\) {#queuepause-command--S}
@@ -3845,7 +3845,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### root directory \(G\) {#root-directory--G}
 
 
-<dl><dt></dt><dd><p>サーバーは起動時にこのディレクトリへ <code>chroot()</code>（ルートディレクトリの変更）を行います。安全な動作のために必須というわけではありません。これがなくても、サーバーはサービスエントリに含まれないファイルへのアクセスを拒否します。また、<a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#WIDELINKS">wide links</a> パラメーターの設定に応じて、ファイルシステムの他の領域へのシンボリックリンクや、ファイル名に「..」を使って他のディレクトリにアクセスしようとする試みを検査して拒否する場合もあります。</p>
+<dl id="ROOTDIRECTORY"><dt></dt><dd><p>サーバーは起動時にこのディレクトリへ <code>chroot()</code>（ルートディレクトリの変更）を行います。安全な動作のために必須というわけではありません。これがなくても、サーバーはサービスエントリに含まれないファイルへのアクセスを拒否します。また、<a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#WIDELINKS">wide links</a> パラメーターの設定に応じて、ファイルシステムの他の領域へのシンボリックリンクや、ファイル名に「..」を使って他のディレクトリにアクセスしようとする試みを検査して拒否する場合もあります。</p>
 <p>「/」以外の <em><code>root directory</code></em> エントリを追加すると、セキュリティーが一段強化されますが、代償も伴います。<em><code>root directory</code></em> オプションで指定したサブツリー外のファイルへのアクセスは確実に禁止され、サーバーの完全な動作に必要な一部のファイルも<em>その対象に含まれます</em>。サーバーを完全に動作させるには、一部のシステムファイルを <em><code>root directory</code></em> ツリー内に複製する必要があります。特に <code>/etc/passwd</code>（またはその一部）と、印刷に必要なバイナリーや設定ファイル（印刷する場合）を複製しなければなりません。複製が必要なファイル一式は OS に依存します。</p>
 <p>既定値: <em><em><code>root directory</code></em> = </em></p>
 <p>例: <em><em><code>root directory</code></em> = <code>/homes/smb</code> </em></p></dd></dl>
@@ -3963,7 +3963,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### server max protocol \(G\) {#server-max-protocol--G}
 
 
-<dl><dt></dt><dd><p>このパラメーターの値（文字列）は、サーバーがサポートするプロトコルの最高レベルです。</p>
+<dl id="SERVERMAXPROTOCOL"><dt></dt><dd><p>このパラメーターの値（文字列）は、サーバーがサポートするプロトコルの最高レベルです。</p>
 <p>指定可能な値は次のとおりです。</p>
 <ul><li><p><code>LANMAN1</code>: このプロトコルの最初の<em>現代的な</em>バージョンです。長いファイル名をサポートします。</p></li><li><p><code>LANMAN2</code>: Lanman1 プロトコルの更新版です。</p></li><li><p><code>NT1</code>: プロトコルの現行の最新バージョンです。Windows NT で使用されます。CIFS として知られています。</p></li><li><p><code>SMB2</code>: SMB プロトコルの再実装です。Windows Vista 以降の Windows で使用されます。SMB2 にはサブプロトコルがあります。</p>
 <ul><li><p><code>SMB2_02</code>: 最初の SMB2 バージョンです。</p></li><li><p><code>SMB2_10</code>: Windows 7 の SMB2 バージョンです。</p></li></ul>
@@ -3982,7 +3982,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### server min protocol \(G\) {#server-min-protocol--G}
 
 
-<dl><dt></dt><dd><p>この設定は、サーバーがクライアントに使用を許可する最小のプロトコルバージョンを制御します。</p>
+<dl id="SERVERMINPROTOCOL"><dt></dt><dd><p>この設定は、サーバーがクライアントに使用を許可する最小のプロトコルバージョンを制御します。</p>
 <p>SMB1 しか利用できない旧式のクライアントがある場合を除き、通常このオプションは設定しないでください。SMB プロトコルの自動ネゴシエーション段階で適切なプロトコルが選択されるためです。</p>
 <p>参照先:</p>
 <p>関連コマンド: <a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#SERVERMAXPROTOCOL">server max protocol</a></p>
@@ -4245,7 +4245,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 
 
 <dl><dt></dt><dd><p>このブール型パラメーターは、8.3構文に従う、すなわちすべて大文字で適切な長さの新規ファイルを、大文字で作成するか、<a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#DEFAULTCASE">default case</a> に強制するかを制御します。<a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#PRESERVECASE">preserve case = yes</a> とともに使用し、長いファイル名では大文字小文字を維持しつつ、短い名前を小文字にできます。</p>
-<p><a href="#NAMEMANGLINGSECT">NAME MANGLING</a> の節を参照してください。</p>
+<p><a href="#NAME-MANGLING">NAME MANGLING</a> の節を参照してください。</p>
 <p>既定値: <em><em><code>short preserve case</code></em> = <code>yes</code> </em></p></dd></dl>
 
 #### show add printer wizard \(G\) {#show-add-printer-wizard--G}
@@ -4279,7 +4279,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### smb1 unix extensions \(G\) {#smb1-unix-extensions--G}
 
 
-<dl><dt></dt><dd><p>このブール型パラメーターは、HP が定義した SMB1/CIFS UNIX 拡張を Samba が実装するかどうかを制御します。これらの拡張は、シンボリックリンクやハードリンクなどをサポートし、Samba が UNIX SMB1/CIFS クライアントに、よりよいサービスを提供できるようにします。同様に有効化されたクライアントが必要であり、現在 Windows クライアントには役立ちません。</p>
+<dl id="SMB1UNIXEXTENSIONS"><dt></dt><dd><p>このブール型パラメーターは、HP が定義した SMB1/CIFS UNIX 拡張を Samba が実装するかどうかを制御します。これらの拡張は、シンボリックリンクやハードリンクなどをサポートし、Samba が UNIX SMB1/CIFS クライアントに、よりよいサービスを提供できるようにします。同様に有効化されたクライアントが必要であり、現在 Windows クライアントには役立ちません。</p>
 <p>このパラメーターを有効にすると、<a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#WIDELINKS">wide links</a> パラメーターは自動的に無効になることに注意してください。</p>
 <p>この2つのパラメーターの連動を変更したい場合、<a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#ALLOWINSECUREWIDELINKS">allow insecure wide links</a> パラメーターを参照してください。</p>
 <p>既定値: <em><em><code>smb1 unix extensions</code></em> = <code>yes</code> </em></p></dd></dl>
@@ -4718,7 +4718,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### timestamp logs \(G\) {#timestamp-logs--G}
 
 
-<dl><dt></dt><dd><p>Samba のデバッグログメッセージには既定でタイムスタンプが付きます。<a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#DEBUGLEVEL">debug level</a> を高く設定している場合、タイムスタンプが邪魔になることがあります。この真偽値パラメーターでタイムスタンプを無効にできます。</p>
+<dl id="TIMESTAMPLOGS"><dt></dt><dd><p>Samba のデバッグログメッセージには既定でタイムスタンプが付きます。<a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#DEBUGLEVEL">debug level</a> を高く設定している場合、タイムスタンプが邪魔になることがあります。この真偽値パラメーターでタイムスタンプを無効にできます。</p>
 <p>既定値: <em><em><code>timestamp logs</code></em> = <code>yes</code> </em></p></dd></dl>
 
 #### tls ca directories \(G\) {#tls-ca-directories--G}
@@ -5016,7 +5016,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### vfs objects \(S\) {#vfs-objects--S}
 
 
-<dl><dt></dt><dd><p>このパラメーターは、Samba VFS の入出力操作に使用するバックエンド名を指定します。既定では通常のディスク入出力操作を使用しますが、1 つ以上の VFS オブジェクトで置き換えることができます。このパラメーターを定義すると、それ以前に vfs objects パラメーターが定義されていても上書きされることに注意してください。</p>
+<dl id="VFSOBJECTS"><dt></dt><dd><p>このパラメーターは、Samba VFS の入出力操作に使用するバックエンド名を指定します。既定では通常のディスク入出力操作を使用しますが、1 つ以上の VFS オブジェクトで置き換えることができます。このパラメーターを定義すると、それ以前に vfs objects パラメーターが定義されていても上書きされることに注意してください。</p>
 <p>既定値: <em><em><code>vfs objects</code></em> = </em></p>
 <p>例: <em><em><code>vfs objects</code></em> = <code>extd_audit recycle</code> </em></p></dd></dl>
 
@@ -5321,7 +5321,7 @@ chmod 1770 /usr/local/samba/lib/usershares</code></pre>
 #### writeable \(S\) {#writeable--S}
 
 
-<dl><dt></dt><dd><p><a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#READONLY">read only</a> の真偽を反転した別名です。</p>
+<dl id="WRITEABLE"><dt></dt><dd><p><a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html#READONLY">read only</a> の真偽を反転した別名です。</p>
 <p>既定値: <em><em><code>writeable</code></em> = <code>no</code> </em></p></dd></dl>
 
 #### write list \(S\) {#write-list--S}

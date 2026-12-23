@@ -13,6 +13,13 @@ type NodeLike = {
   innerHTML?: string;
   querySelectorAll?: (selector: string) => ArrayLike<NodeLike>;
 };
+// Optional and side-effect free: callers can relate source nodes to rendered slots.
+// Omitting it leaves the returned IR unchanged.
+export type ParseAnchorObserver = {
+  direct(node: NodeLike, slot: string): void;
+  range(node: NodeLike, slot: string): void;
+  root(node: NodeLike): void;
+};
 const discarded = new Set([
   'SCRIPT',
   'STYLE',
@@ -150,6 +157,7 @@ export function parseManualHtml(
   sourceSha256: string,
   origin: string,
   selector?: string,
+  observer?: ParseAnchorObserver,
 ): ManualIR {
   const { document } = parseHTML(
     html.includes('<html') ? html : `<html><body>${html}</body></html>`,
@@ -258,6 +266,19 @@ export function parseManualHtml(
     return id;
   };
   let recoveredListGroups = 0;
+  type DefinitionEntry = { term: string; body: Block[] };
+  const blockNodes = new WeakMap<Block, NodeLike>();
+  const itemNodes = new WeakMap<Block[], NodeLike>();
+  const termNodes = new WeakMap<DefinitionEntry, NodeLike>();
+  const ddNodes = new WeakMap<DefinitionEntry, NodeLike[]>();
+  const rangeOwners = new Map<Block, NodeLike[]>();
+  const ownRange = (node: NodeLike, produced: Block[]) => {
+    const first = produced[0];
+    if (!observer || !first) return;
+    const owners = rangeOwners.get(first) ?? [];
+    owners.push(node);
+    rangeOwners.set(first, owners);
+  };
   const children = (node: NodeLike): Block[] => {
     const result: Block[] = [];
     let pending: NodeLike[] = [];
@@ -270,26 +291,37 @@ export function parseManualHtml(
       if (discarded.has(child.tagName ?? '')) continue;
       if (blockTags.has(child.tagName ?? '')) {
         flush();
-        result.push(...convert(child));
+        const produced = convert(child);
+        ownRange(child, produced);
+        result.push(...produced);
       } else pending.push(child);
     }
     flush();
+    if (observer && node.tagName === 'P' && result.length === 1 && result[0]?.type === 'paragraph')
+      blockNodes.set(result[0], node);
     return result;
   };
   const convert = (node: NodeLike): Block[] => {
     const tag = node.tagName ?? '';
     if (discarded.has(tag)) return [];
-    if (/^H[1-6]$/.test(tag))
-      return [
-        {
-          type: 'heading',
-          level: Math.min(6, Number(tag.slice(1)) + 1),
-          anchor: makeAnchor(node.getAttribute?.('id') ?? normalize(node.textContent ?? '')),
-          segment: addSegment(Array.from(node.childNodes), 'heading', true),
-        },
-      ];
-    if (tag === 'PRE')
-      return [{ type: 'literal', text: (node.textContent ?? '').replace(/^\n|\n$/g, '') }];
+    if (/^H[1-6]$/.test(tag)) {
+      const block: Block = {
+        type: 'heading',
+        level: Math.min(6, Number(tag.slice(1)) + 1),
+        anchor: makeAnchor(node.getAttribute?.('id') ?? normalize(node.textContent ?? '')),
+        segment: addSegment(Array.from(node.childNodes), 'heading', true),
+      };
+      if (observer) blockNodes.set(block, node);
+      return [block];
+    }
+    if (tag === 'PRE') {
+      const block: Block = {
+        type: 'literal',
+        text: (node.textContent ?? '').replace(/^\n|\n$/g, ''),
+      };
+      if (observer) blockNodes.set(block, node);
+      return [block];
+    }
     if (tag === 'UL' || tag === 'OL') {
       const items: Block[][] = [];
       let loose: NodeLike[] = [];
@@ -306,39 +338,61 @@ export function parseManualHtml(
       for (const item of Array.from(node.childNodes)) {
         if (item.tagName === 'LI') {
           flushLoose();
-          items.push(children(item));
+          const itemBlocks = children(item);
+          items.push(itemBlocks);
+          if (observer) itemNodes.set(itemBlocks, item);
         } else loose.push(item);
       }
       flushLoose();
-      return [{ type: 'list', ordered: tag === 'OL', items }];
+      const block: Block = { type: 'list', ordered: tag === 'OL', items };
+      if (observer) blockNodes.set(block, node);
+      return [block];
     }
     if (tag === 'DL') {
-      const entries: { term: string; body: Block[] }[] = [];
+      const entries: DefinitionEntry[] = [];
       for (const item of Array.from(node.childNodes)) {
-        if (item.tagName === 'DT')
-          entries.push({ term: addSegment(Array.from(item.childNodes), 'term'), body: [] });
+        if (item.tagName === 'DT') {
+          const entry: DefinitionEntry = {
+            term: addSegment(Array.from(item.childNodes), 'term'),
+            body: [],
+          };
+          entries.push(entry);
+          if (observer) termNodes.set(entry, item);
+        }
         if (item.tagName === 'DD') {
           if (!entries.length) entries.push({ term: addSegment([], 'term'), body: [] });
-          entries[entries.length - 1].body.push(...children(item));
+          const entry = entries[entries.length - 1];
+          if (observer) {
+            const nodes = ddNodes.get(entry) ?? [];
+            nodes.push(item);
+            ddNodes.set(entry, nodes);
+          }
+          entry.body.push(...children(item));
         }
       }
-      return [{ type: 'definition', entries }];
+      const block: Block = { type: 'definition', entries };
+      if (observer) blockNodes.set(block, node);
+      return [block];
     }
     if (tag === 'TABLE') {
       const rows = Array.from(node.querySelectorAll?.('tr') ?? []).map((row) =>
         Array.from(row.childNodes).filter((cell) => ['TD', 'TH'].includes(cell.tagName ?? '')),
       );
       const caption = Array.from(node.childNodes).find((child) => child.tagName === 'CAPTION');
-      return [
-        {
-          type: 'table',
-          rows: rows.map((row) => row.map(children)),
-          headers: rows.map((row) => row.map((cell) => cell.tagName === 'TH')),
-          ...(caption ? { caption: addSegment(Array.from(caption.childNodes), 'caption') } : {}),
-        },
-      ];
+      const block: Block = {
+        type: 'table',
+        rows: rows.map((row) => row.map(children)),
+        headers: rows.map((row) => row.map((cell) => cell.tagName === 'TH')),
+        ...(caption ? { caption: addSegment(Array.from(caption.childNodes), 'caption') } : {}),
+      };
+      if (observer) blockNodes.set(block, node);
+      return [block];
     }
-    if (tag === 'BLOCKQUOTE') return [{ type: 'quote', blocks: children(node) }];
+    if (tag === 'BLOCKQUOTE') {
+      const block: Block = { type: 'quote', blocks: children(node) };
+      if (observer) blockNodes.set(block, node);
+      return [block];
+    }
     return children(node);
   };
   const warnings: string[] = [];
@@ -477,6 +531,40 @@ export function parseManualHtml(
     throw new Error(
       'The selected document contains no translatable manual text. Specify --selector.',
     );
+  if (observer) {
+    observer.root(selected);
+    const visit = (list: Block[], listKey: string) => {
+      list.forEach((block, index) => {
+        const slot = `${listKey}:${index}`;
+        for (const owner of rangeOwners.get(block) ?? []) observer.range(owner, slot);
+        const origin = blockNodes.get(block);
+        if (origin) observer.direct(origin, slot);
+        if (block.type === 'list') {
+          block.items.forEach((item, itemIndex) => {
+            const itemSlot = `${slot}:i${itemIndex}`;
+            const itemNode = itemNodes.get(item);
+            if (itemNode) observer.direct(itemNode, itemSlot);
+            visit(item, itemSlot);
+          });
+        } else if (block.type === 'definition') {
+          block.entries.forEach((entry, entryIndex) => {
+            const term = termNodes.get(entry);
+            if (term) observer.direct(term, `${slot}:t${entryIndex}`);
+            for (const dd of ddNodes.get(entry) ?? [])
+              observer.direct(dd, `${slot}:d${entryIndex}`);
+            visit(entry.body, `${slot}:b${entryIndex}`);
+          });
+        } else if (block.type === 'table') {
+          block.rows.forEach((row, rowIndex) => {
+            row.forEach((cell, columnIndex) => {
+              visit(cell, `${slot}:c${rowIndex}:${columnIndex}`);
+            });
+          });
+        } else if (block.type === 'quote') visit(block.blocks, `${slot}:q`);
+      });
+    };
+    visit(blocks, 'r');
+  }
   return {
     schemaVersion: 1,
     parserVersion: 1,

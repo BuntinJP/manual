@@ -196,7 +196,7 @@ manual: {"id":"aws/cli/2.39.3/ssm/cli/aws-ssm-update-maintenance-window-task/207
 <blockquote><p>コマンド出力を Amazon CloudWatch Logs に送信するための設定オプション。</p>
 <p>CloudWatchLogGroupName -&gt; (string)</p>
 <blockquote><p>コマンド出力の送信先となる CloudWatch Logs ロググループの名前。グループ名を指定しない場合、Amazon Web Services Systems Manager がロググループを自動作成します。ロググループは次の命名形式を使用します。</p>
-<blockquote><p><a href="#id1">``</a>aws/ssm/<em>SystemsManagerDocumentName</em> ``</p></blockquote>
+<blockquote><p>``aws/ssm/<em>SystemsManagerDocumentName</em> ``</p></blockquote>
 <p>制約:</p>
 <ul><li><p>最小: <code>1</code></p></li><li><p>最大: <code>512</code></p></li></ul></blockquote>
 <p>CloudWatchOutputEnabled -&gt; (boolean)</p>
@@ -683,7 +683,7 @@ manual: {"id":"aws/cli/2.39.3/ssm/cli/aws-ssm-update-maintenance-window-task/207
 <blockquote><p>コマンド出力を Amazon CloudWatch Logs に送信するための設定オプション。</p>
 <p>CloudWatchLogGroupName -&gt; (string)</p>
 <blockquote><p>コマンド出力の送信先となる CloudWatch Logs ロググループの名前。グループ名を指定しない場合、Amazon Web Services Systems Manager がロググループを自動作成します。ロググループは次の命名形式を使用します。</p>
-<blockquote><p><a href="#id3">``</a>aws/ssm/<em>SystemsManagerDocumentName</em> ``</p></blockquote>
+<blockquote><p>``aws/ssm/<em>SystemsManagerDocumentName</em> ``</p></blockquote>
 <p>制約:</p>
 <ul><li><p>最小: <code>1</code></p></li><li><p>最大: <code>512</code></p></li></ul></blockquote>
 <p>CloudWatchOutputEnabled -&gt; (boolean)</p>

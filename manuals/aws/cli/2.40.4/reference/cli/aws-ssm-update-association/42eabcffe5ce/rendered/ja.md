@@ -152,7 +152,7 @@ manual: {"id":"aws/cli/2.40.4/reference/cli/aws-ssm-update-association/42eabcffe
 <blockquote><p>マネージドノードの設定情報を含む SSM Command ドキュメントまたは Automation ランブックの名前。</p>
 <p>Amazon Web Services が事前定義したドキュメント、自分で作成したドキュメント、または別のアカウントから共有されたドキュメントを指定できます。</p>
 <p>他の Amazon Web Services アカウントから共有された Systems Manager ドキュメント (SSM ドキュメント) では、次の形式で完全な SSM ドキュメント ARN を指定する必要があります。</p>
-<blockquote><p><a href="#id1">``</a>arn:aws:ssm:<em>region</em> :<em>account-id</em> :document/<em>document-name</em> ``</p></blockquote>
+<blockquote><p>``arn:aws:ssm:<em>region</em> :<em>account-id</em> :document/<em>document-name</em> ``</p></blockquote>
 <p>例:</p>
 <blockquote><p><code>arn:aws:ssm:us-east-2:12345678912:document/My-Shared-Document</code></p></blockquote>
 <p>Amazon Web Services が事前定義したドキュメント、および自分のアカウントで作成した SSM ドキュメントでは、ドキュメント名のみを指定すれば十分です。例えば <code>AWS-ApplyPatchBaseline</code> や <code>My-Document</code> です。</p>
