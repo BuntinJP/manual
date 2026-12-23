@@ -78,12 +78,15 @@ const visibleText = (segment: Segment | undefined) => {
 };
 const allocate = (base: string, used: Set<string>) => {
   const stem = isSafeId(base) ? base : 'ref';
-  for (let index = 2; index < 10000; index++) {
-    const candidate = index === 2 && isSafeId(stem) && !used.has(stem) ? stem : `${stem}-${index}`;
-    if (candidate === stem && index !== 2) continue;
-    if (!used.has(candidate) && isSafeId(candidate)) return candidate;
+  for (let index = 1; ; index++) {
+    const suffix = index === 1 ? '' : `-${index}`;
+    const room = 200 - suffix.length;
+    // A used stem loses only the suffix's characters, so the id stays within the limit.
+    const candidate = room > 0 ? `${stem.slice(0, room)}${suffix}` : `r${index.toString(36)}`;
+    if (candidate.length > 200)
+      throw new Error('Unable to allocate a non-colliding manual fragment id.');
+    if (isSafeId(candidate) && !used.has(candidate)) return candidate;
   }
-  throw new Error('Unable to allocate a non-colliding manual fragment id.');
 };
 
 function indexDocument(ir: ManualIR) {

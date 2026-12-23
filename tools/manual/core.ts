@@ -12,7 +12,6 @@ import {
 } from 'node:fs/promises';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { parseManualHtml, roffToHtml, safeHref } from './parse';
-// Kept below ./parse. organizeImports is off for this file so this stays off the node:path import.
 import { decodeFragment, manualHasFragmentLinks, resolveFragmentLinks } from './fragment-links';
 import {
   type Block,

@@ -179,6 +179,15 @@ describe('fragment link rendering', () => {
     expect(collision).toContain('<p id="Notes-2">Paragraph</p>');
     expect(collision).toContain('href="#Notes-2"');
     expect(collision).not.toContain('href="#Notes"');
+    const longId = 'x'.repeat(200);
+    const long = render(
+      `<main><h2>${longId}</h2><p id="${longId}">Paragraph</p><p><a href="#${longId}">jump</a></p></main>`,
+    );
+    const shortened = `${longId.slice(0, 198)}-2`;
+    expect(long).toContain(`{#${longId}}`);
+    expect(long).toContain(`<p id="${shortened}">Paragraph</p>`);
+    expect(long).toContain(`href="#${shortened}"`);
+    expect(long).not.toContain(`href="#${longId}"`);
     const reserved = render('<main><p id="_top">Start</p><p><a href="#_top">top</a></p></main>');
     expect(reserved).toContain('Start');
     expect(reserved).not.toContain('id="_top"');

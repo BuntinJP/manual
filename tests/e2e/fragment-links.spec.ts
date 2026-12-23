@@ -21,32 +21,36 @@ test('versioned manual HTML resolves in-body and TOC fragment links without dupl
   const external = process.env.MANUAL_TEST_BASE_URL;
   const problems: string[] = [];
   for (const entry of entries) {
-    const html = external
-      ? await (async () => {
-          const response = await request.get(entry.href);
-          if (!response.ok()) {
-            problems.push(`${entry.id} HTTP ${response.status()}`);
-            return '';
-          }
-          return response.text();
-        })()
-      : await readFile(join(process.cwd(), 'dist', entry.href.slice(1), 'index.html'), 'utf8');
-    if (!html) continue;
+    let html = '';
+    if (external) {
+      const response = await request.get(entry.href);
+      html = await response.text();
+      if (!response.ok() || !html.trim()) {
+        problems.push(`${entry.id} HTTP ${response.status()}`);
+        continue;
+      }
+    } else {
+      html = await readFile(join(process.cwd(), 'dist', entry.href.slice(1), 'index.html'), 'utf8');
+      if (!html.trim()) {
+        problems.push(`${entry.id} empty`);
+        continue;
+      }
+    }
     const { document } = parseHTML(html);
     const content = document.querySelector('.sl-markdown-content');
     if (!content) {
       problems.push(`${entry.id} missing content`);
       continue;
     }
-    const seen = new Set<string>();
+    const ids = new Set<string>();
     for (const node of Array.from(document.querySelectorAll('[id]'))) {
       const id = node.getAttribute('id');
       if (!id) continue;
-      if (seen.has(id)) problems.push(`${entry.id} duplicate ${id}`);
-      seen.add(id);
+      if (ids.has(id)) problems.push(`${entry.id} duplicate ${id}`);
+      ids.add(id);
     }
     const names = new Set(
-      Array.from(document.querySelectorAll('a[name], span[name]'))
+      Array.from(document.querySelectorAll('a[name]'))
         .map((node) => node.getAttribute('name'))
         .filter((name): name is string => Boolean(name)),
     );
@@ -57,7 +61,7 @@ test('versioned manual HTML resolves in-body and TOC fragment links without dupl
     for (const link of links) {
       const fragment = decodeFragment(link.getAttribute('href') ?? '');
       if (!fragment) continue;
-      if (!document.getElementById(fragment) && !names.has(fragment))
+      if (!ids.has(fragment) && !names.has(fragment))
         problems.push(`${entry.id} unresolved ${link.getAttribute('href')}`);
     }
   }
