@@ -13,6 +13,7 @@ import {
   saveQueueBatch,
   verifyQueue,
 } from './queue';
+import { queueHandoff } from './queue-handoff';
 import type { Identity } from './schema';
 
 const sourceFlags = [
@@ -38,6 +39,7 @@ const allowed: Record<string, string[]> = {
   recover: ['id', 'note'],
   complete: ['id', 'claim'],
   verify: [],
+  handoff: [],
 };
 const help = `Persistent translation queue (no model/API invocation)
   add --manual manuals/.../HASH
@@ -52,6 +54,7 @@ const help = `Persistent translation queue (no model/API invocation)
   recover --id JOB_ID --note TEXT
   complete --id JOB_ID --claim TOKEN
   verify
+  handoff   Check local Git HEAD, queue files and remaining claims (read-only).
 
 next claims one bounded batch and prints its source, request and handoff commands.
 save checkpoints validated segments and releases the claim. All segments saved is
@@ -137,7 +140,11 @@ async function main() {
     result = queueSummary(await recoverQueueTask(root, required('id'), required('note')));
   else if (command === 'complete')
     result = queueSummary(await completeQueueTask(root, required('id'), required('claim')));
-  else result = await verifyQueue(root);
+  else if (command === 'handoff') {
+    const report = await queueHandoff(root);
+    if (!report.ok) process.exitCode = 1;
+    result = report;
+  } else result = await verifyQueue(root);
   console.log(json(result));
 }
 main().catch((error) => {

@@ -50,12 +50,14 @@ HTML の URL を指定すれば、roff の場所を探して指定する必要�
 
 翻訳を後回しにする場合は `bun run content:queue add` で原文と翻訳依頼を保存できます。エージェントは `bun run content:queue next --worker CHAT_ID --max-segments 20` で未処理部分を取り出し、利用枠が少なくなる前に `save` して次回へ渡せます。登録・実行の依頼文は上記の翻訳キュー手順にあります。
 
+別の環境へ移すときは [Git での引き継ぎ手順](docs/translation-queue.md#git-で引き継ぐ)に沿って `bun run content:queue handoff` で確認します。
+
 ## 収録内容と公開
 
 参照された FreeBSD find(1) の HTML から、原文 13 節を日本語化しています。実 roff の処理例として FreeBSD true(1) も収録しています。機械検証と独立した意味レビューの記録は、当該マニュアルの `translation/` にあります。既存の isync / MEGAcmd / Wrangler のページは従来の URL で引き続き閲覧できます。
 
 フォントやマニュアルに公開上の懸念を確認した場合は、その根拠を参考情報として報告・記録します。翻訳・解析・サイト生成は続行し、生成物を問い合わせ資料としても利用できます。ライセンス判定によって作業を止める仕組みはありません。一般公開するか、差し止めるかは運営者が判断します。
 
-`bun run build` の出力は `dist/` です。既存の静的配信設定は残しています。ビルドや CI から自動デプロイや課金操作は行いません。
+ローカルの `bun run build` は `dist/` を生成し、GitHub Actions は検証を行います。**`main` が更新されると、既存の Cloudflare Workers Builds 連携が本番に自動公開します。** 翻訳キューの引き継ぎだけを目的に `main` へ push・マージせず、共有を許可された専用ブランチと完全なコミット SHA を使ってください。
 
-運営者が公開を指示した場合は `bun run deploy` でビルド後に Wrangler から公開します。公開先は Buntin-Catalina アカウントの Worker `manual`、独自ドメインは <https://manual.buntin.dev/> です。`--keep-vars` によりダッシュボード側の変数を保持します。公開状態と確認結果は [デプロイ記録](docs/deployment.md) を参照してください。
+運営者が手動公開を指示した場合は `bun run deploy` でビルド後に Wrangler から公開します。公開先は Worker `manual`、独自ドメインは <https://manual.buntin.dev/> です。`--keep-vars` によりダッシュボード側の変数を保持します。公開状態と確認結果は [デプロイ記録](docs/deployment.md) を参照してください。
