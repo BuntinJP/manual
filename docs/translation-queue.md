@@ -160,9 +160,9 @@ bun run content:queue verify
 | 理由 | 確認すること |
 | --- | --- |
 | `missing`、`invalid-or-missing-manifest` | キューや必要なファイルの欠落、manifest の破損。保存元を確認し、生成物は元の資料から再生成します。 |
-| `empty-queue` | ジョブが0件です。取り込み資料や候補メモだけでは引き継げません。 |
+| `invalid-queue` | キューが破損しているか、有効なジョブがありません。取り込み資料や候補メモだけでは引き継げません。 |
 | `untracked`、`ignored` | 未追跡または Git の無視対象。共有してよい資料か、無視設定が適切か確認します。 |
 | `unstaged`、`staged` | 未ステージの変更、またはステージ済みで未コミットの変更です。 |
 | `in_progress`、`lock`、`temporary` | 予約、`.lock`、書き込み途中の `.tmp` が残っています。実行中の処理と保存状態を先に確認します。 |
-| `invalid-queue`、`invalid-manual`、`unchecked-index-entry` | キューの整合性、対象版のパス、Git の変更検知を省く設定やシンボリックリンクを確認します。 |
+| `invalid-manual`、`unchecked-index-entry` | 対象版のパス、Git の変更検知を省く設定やシンボリックリンクを確認します。 |
 | `not-git-root`、`no-head`、`git-check-failed`、`head-changed` | Git の利用可否、作業ツリーのルート、コミットの有無、検査中の HEAD の変更を確認します。 |

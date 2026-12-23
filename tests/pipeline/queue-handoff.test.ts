@@ -161,7 +161,7 @@ gitTest('handoff rejects a missing queue and a committed intake without jobs', a
   commit(root);
   expect(handoff(root, false).issues).toContainEqual({
     path: 'translation-queue/',
-    reason: 'empty-queue',
+    reason: 'invalid-queue',
   });
 });
 

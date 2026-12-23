@@ -139,7 +139,7 @@ export async function queueHandoff(root: string) {
     jobs = await listQueue(root).catch(() => null);
   }
   if (!existsSync(join(root, queue))) issues.push({ path: queue, reason: 'missing' });
-  else if (jobs?.length === 0) issues.push({ path: queue, reason: 'empty-queue' });
+  else if (jobs?.length === 0) issues.push({ path: queue, reason: 'invalid-queue' });
   const counts = { pending: 0, in_progress: 0, blocked: 0, done: 0 };
   const required = new Set<string>();
   const manuals = new Set<string>();
