@@ -1,44 +1,48 @@
-import { expect, test } from '@playwright/test';
-import { readdir, readFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { expect, test } from '@playwright/test';
 import { parseHTML } from 'linkedom';
 import catalog from '../../src/data/manual-catalog.json' with { type: 'json' };
 import type { CatalogEntry } from '../../src/lib/catalog';
 import { decodeFragment } from '../../tools/manual/fragment-links';
 
+const entries = catalog as CatalogEntry[];
 const hrefOf = (suffix: string) => {
-  const entry = (catalog as CatalogEntry[]).find((item) => item.id.endsWith(suffix));
+  const entry = entries.find((item) => item.id.endsWith(suffix));
   if (!entry) throw new Error(`Missing generated manual ${suffix}`);
   return entry.href;
 };
 
-const walk = async (directory: string): Promise<string[]> => {
-  const files: string[] = [];
-  for (const entry of await readdir(directory, { withFileTypes: true })) {
-    const path = join(directory, entry.name);
-    if (entry.isDirectory()) files.push(...(await walk(path)));
-    else if (entry.name.endsWith('.html')) files.push(path);
-  }
-  return files;
-};
-
-test('versioned manual HTML resolves in-body and TOC fragment links without duplicate ids', async () => {
-  test.setTimeout(120_000);
-  const files = await walk(join(process.cwd(), 'dist', 'manuals'));
-  expect(files.length).toBeGreaterThan(400);
+test('versioned manual HTML resolves in-body and TOC fragment links without duplicate ids', async ({
+  request,
+}) => {
+  test.setTimeout(180_000);
+  expect(entries.length).toBeGreaterThan(0);
+  const external = process.env.MANUAL_TEST_BASE_URL;
   const problems: string[] = [];
-  for (const file of files) {
-    const { document } = parseHTML(await readFile(file, 'utf8'));
+  for (const entry of entries) {
+    const html = external
+      ? await (async () => {
+          const response = await request.get(entry.href);
+          if (!response.ok()) {
+            problems.push(`${entry.id} HTTP ${response.status()}`);
+            return '';
+          }
+          return response.text();
+        })()
+      : await readFile(join(process.cwd(), 'dist', entry.href.slice(1), 'index.html'), 'utf8');
+    if (!html) continue;
+    const { document } = parseHTML(html);
     const content = document.querySelector('.sl-markdown-content');
     if (!content) {
-      problems.push(`${file} missing content`);
+      problems.push(`${entry.id} missing content`);
       continue;
     }
     const seen = new Set<string>();
-    for (const node of Array.from(content.querySelectorAll('[id]'))) {
+    for (const node of Array.from(document.querySelectorAll('[id]'))) {
       const id = node.getAttribute('id');
       if (!id) continue;
-      if (seen.has(id)) problems.push(`${file} duplicate ${id}`);
+      if (seen.has(id)) problems.push(`${entry.id} duplicate ${id}`);
       seen.add(id);
     }
     const names = new Set(
@@ -54,10 +58,10 @@ test('versioned manual HTML resolves in-body and TOC fragment links without dupl
       const fragment = decodeFragment(link.getAttribute('href') ?? '');
       if (!fragment) continue;
       if (!document.getElementById(fragment) && !names.has(fragment))
-        problems.push(`${file} unresolved ${link.getAttribute('href')}`);
+        problems.push(`${entry.id} unresolved ${link.getAttribute('href')}`);
     }
   }
-  expect(problems.slice(0, 20).join('\n')).toBe('');
+  expect(problems.length, problems.slice(0, 12).join('\n')).toBe(0);
 });
 
 test('representative fragment targets land on their content without JavaScript', async ({

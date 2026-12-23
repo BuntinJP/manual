@@ -12,7 +12,7 @@ import {
 } from 'node:fs/promises';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { parseManualHtml, roffToHtml, safeHref } from './parse';
-// Kept below ./parse so this line stays away from the node:path import.
+// Kept below ./parse. organizeImports is off for this file so this stays off the node:path import.
 import { decodeFragment, manualHasFragmentLinks, resolveFragmentLinks } from './fragment-links';
 import {
   type Block,
@@ -376,11 +376,9 @@ const escapeHeading = (value: string) =>
   escapeHtml(value)
     .replace(/[\\`*_{}[\]()#+.!|]/g, '\\$&')
     .replace(/[\r\n]+/g, ' ');
-const readFragmentSource = async (leaf: string, manifest: Manifest) => {
-  const path =
-    manifest.source.format === 'roff'
-      ? join(leaf, 'parser', 'mandoc.html')
-      : join(leaf, `source.${manifest.source.format}`);
+const readFragmentSource = async (leaf: string, manifest: Manifest, source: string) => {
+  if (manifest.source.format !== 'roff') return source;
+  const path = join(leaf, 'parser', 'mandoc.html');
   if (!(await exists(path))) return undefined;
   return readFile(path, 'utf8');
 };
@@ -391,7 +389,12 @@ export function renderMarkdown(
   sourceHtml?: string,
 ): string {
   const segments = new Map(ir.segments.map((segment) => [segment.id, segment]));
-  const plan = resolveFragmentLinks(ir, manifest.source.origin, sourceHtml);
+  const plan = resolveFragmentLinks(
+    ir,
+    manifest.source.origin,
+    sourceHtml,
+    manifest.extraction.selector,
+  );
   const idAttr = (slot: string) => {
     const id = plan.ids.get(slot);
     return id ? ` id="${escapeHtml(id)}"` : '';
@@ -560,14 +563,14 @@ export async function renderAll(root: string) {
   for (const input of await discoverManuals(root)) {
     const state = await verifyManual(root, input);
     if (state.stage !== 'translated') continue;
-    const { leaf, manifest, ir, irSha256 } = await loadIR(root, input);
+    const { leaf, manifest, ir, irSha256, source } = await loadIR(root, input);
     const translation = validateTranslation(
       ir,
       irSha256,
       await readJson(join(leaf, 'translation', 'ja.json')),
     );
     const sourceHtml = manualHasFragmentLinks(ir)
-      ? await readFragmentSource(leaf, manifest)
+      ? await readFragmentSource(leaf, manifest, source)
       : undefined;
     prepared.push({
       leaf,

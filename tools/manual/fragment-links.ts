@@ -1,22 +1,29 @@
-import { parseManualHtml, type ParseAnchorObserver } from './parse';
+import { isDeepStrictEqual } from 'node:util';
+import { type ParseAnchorObserver, parseManualHtml } from './parse';
 import type { Block, ManualIR, Segment } from './schema';
 
-export type FragmentReason = 'positional' | 'fold' | 'unlink';
 export type FragmentPlan = {
   href: ReadonlyMap<string, string | null>;
   ids: ReadonlyMap<string, string>;
-  reasons: ReadonlyMap<string, FragmentReason>;
-  unmapped: readonly string[];
 };
 
 const emptyPlan: FragmentPlan = {
   href: new Map(),
   ids: new Map(),
-  reasons: new Map(),
-  unmapped: [],
 };
 const SAFE_ID = /^[A-Za-z0-9][A-Za-z0-9_.:~-]{0,199}$/;
-const reservedIds = new Set(['_top']);
+// Ids used by the page title, header search, full-text search, and Starlight navigation.
+const reservedIds = new Set([
+  '_top',
+  'command-query',
+  'manual-fulltext-query',
+  'manual-fulltext-provider',
+  'manual-fulltext-results',
+  'starlight__sidebar',
+  'starlight__mobile-toc',
+  'starlight__on-this-page',
+  'starlight__on-this-page--mobile',
+]);
 
 export function decodeFragment(href: string): string | undefined {
   if (!href.startsWith('#') || href.length < 2) return undefined;
@@ -45,7 +52,7 @@ type DomNode = {
   querySelectorAll: (selector: string) => ArrayLike<DomNode>;
 };
 type Found = { kind: 'one'; node: DomNode } | { kind: 'none' } | { kind: 'ambiguous' };
-type Binding = { fragment: string; slot: string; own: boolean; reason: FragmentReason };
+type Binding = { fragment: string; slot: string; own: boolean };
 
 const isSafeId = (id: string) => SAFE_ID.test(id) && !reservedIds.has(id);
 const headingKey = (value: string) => {
@@ -59,15 +66,6 @@ const termKey = (value: string) =>
     .replace(/[\s_]+/g, '-')
     .replace(/-+/g, '-')
     .toLowerCase();
-const stable = (value: unknown): string =>
-  JSON.stringify(value, (_key, item) => {
-    if (!item || typeof item !== 'object' || Array.isArray(item)) return item;
-    return Object.fromEntries(
-      Object.keys(item)
-        .sort()
-        .map((key) => [key, item[key]]),
-    );
-  });
 const visibleText = (segment: Segment | undefined) => {
   if (!segment) return '';
   let text = segment.text;
@@ -121,13 +119,6 @@ function indexDocument(ir: ManualIR) {
   return { headings, terms };
 }
 
-function sameStructure(parsed: ManualIR, saved: ManualIR) {
-  return (
-    stable(parsed.segments) === stable(saved.segments) &&
-    stable(parsed.blocks) === stable(saved.blocks)
-  );
-}
-
 function locateFragments(root: DomNode) {
   const found = new Map<string, Found>();
   const consider = (key: string | null, node: DomNode) => {
@@ -154,6 +145,7 @@ export function resolveFragmentLinks(
   ir: ManualIR,
   origin: string,
   sourceHtml?: string,
+  selector?: string,
 ): FragmentPlan {
   const fragments = new Set<string>();
   for (const segment of ir.segments)
@@ -168,7 +160,7 @@ export function resolveFragmentLinks(
   const ranged = new Map<object, string>();
   let root: DomNode | undefined;
   let structureMatches = false;
-  if (sourceHtml) {
+  if (sourceHtml !== undefined) {
     const observer: ParseAnchorObserver = {
       direct(node, slot) {
         if (!direct.has(node)) direct.set(node, slot);
@@ -181,14 +173,16 @@ export function resolveFragmentLinks(
         root = node as unknown as DomNode;
       },
     };
-    const parsed = parseManualHtml(
-      sourceHtml,
-      ir.sourceSha256,
-      origin,
-      ir.extraction.selector,
-      observer,
-    );
-    structureMatches = sameStructure(parsed, ir);
+    try {
+      // ir.extraction.selector names an automatic choice and is not always a matching query.
+      const parsed = parseManualHtml(sourceHtml, ir.sourceSha256, origin, selector, observer);
+      structureMatches =
+        isDeepStrictEqual(parsed.segments, ir.segments) &&
+        isDeepStrictEqual(parsed.blocks, ir.blocks);
+    } catch {
+      root = undefined;
+      structureMatches = false;
+    }
   }
   const locations = root ? locateFragments(root) : new Map<string, Found>();
   const resolveNode = (node: DomNode, seen = new Set<DomNode>()): string | undefined => {
@@ -206,7 +200,6 @@ export function resolveFragmentLinks(
   };
   const bindings: Binding[] = [];
   const missing: string[] = [];
-  const unmapped: string[] = [];
   if (structureMatches) {
     for (const fragment of fragments) {
       const located = locations.get(fragment) ?? { kind: 'none' as const };
@@ -214,20 +207,13 @@ export function resolveFragmentLinks(
         missing.push(fragment);
         continue;
       }
-      if (located.kind === 'ambiguous') {
-        unmapped.push(fragment);
-        continue;
-      }
+      if (located.kind === 'ambiguous') continue;
       const slot = resolveNode(located.node);
-      if (!slot) {
-        unmapped.push(fragment);
-        continue;
-      }
+      if (!slot) continue;
       bindings.push({
         fragment,
         slot,
         own: direct.get(located.node) === slot,
-        reason: 'positional',
       });
     }
   } else missing.push(...fragments);
@@ -243,11 +229,11 @@ export function resolveFragmentLinks(
       (term) => term.label.trim() && termKey(term.label) === termKey(fragment),
     );
     if (headings.length === 1 && terms.length === 0) {
-      bindings.push({ fragment, slot: headings[0][0], own: false, reason: 'fold' });
+      bindings.push({ fragment, slot: headings[0][0], own: false });
       continue;
     }
     if (terms.length === 1 && headings.length === 0) {
-      bindings.push({ fragment, slot: terms[0].slot, own: true, reason: 'fold' });
+      bindings.push({ fragment, slot: terms[0].slot, own: true });
       continue;
     }
     if (
@@ -267,7 +253,6 @@ export function resolveFragmentLinks(
   const used = new Set<string>([...indexed.headings.values(), ...reservedIds]);
   const href = new Map<string, string | null>();
   const ids = new Map<string, string>();
-  const reasons = new Map<string, FragmentReason>();
   for (const [slot, group] of groups) {
     const headingAnchor = indexed.headings.get(slot);
     let canonical = headingAnchor;
@@ -280,16 +265,10 @@ export function resolveFragmentLinks(
       used.add(canonical);
     }
     for (const item of group) {
-      if (item.fragment === canonical && headingAnchor) continue;
-      reasons.set(item.fragment, item.reason);
       if (item.fragment !== canonical) href.set(item.fragment, canonical);
     }
   }
-  for (const fragment of stillMissing) {
-    if (reasons.has(fragment) || href.has(fragment)) continue;
-    reasons.set(fragment, 'unlink');
-    href.set(fragment, null);
-  }
-  if (!href.size && !ids.size && !reasons.size && !unmapped.length) return emptyPlan;
-  return { href, ids, reasons, unmapped };
+  for (const fragment of stillMissing) href.set(fragment, null);
+  if (!href.size && !ids.size) return emptyPlan;
+  return { href, ids };
 }

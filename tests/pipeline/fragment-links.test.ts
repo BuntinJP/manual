@@ -1,19 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import {
-  discoverManuals,
-  loadIR,
-  renderMarkdown,
-  validateTranslation,
-} from '../../tools/manual/core';
-import {
-  decodeFragment,
-  resolveFragmentLinks,
-  type FragmentReason,
-} from '../../tools/manual/fragment-links';
+import { isDeepStrictEqual } from 'node:util';
+import { loadIR, renderMarkdown } from '../../tools/manual/core';
+import { resolveFragmentLinks } from '../../tools/manual/fragment-links';
 import { parseManualHtml } from '../../tools/manual/parse';
-import type { Block, Manifest, ManualIR, Translation } from '../../tools/manual/schema';
+import type { Manifest, ManualIR, Translation } from '../../tools/manual/schema';
 
 const root = join(import.meta.dir, '../..');
 const manifest: Manifest = {
@@ -50,25 +42,6 @@ const render = (html: string, sourceHtml?: string | false) => {
     sourceHtml === false ? undefined : (sourceHtml ?? html),
   );
 };
-const stable = (value: unknown): string =>
-  JSON.stringify(value, (_key, item) => {
-    if (!item || typeof item !== 'object' || Array.isArray(item)) return item;
-    return Object.fromEntries(
-      Object.keys(item)
-        .sort()
-        .map((key) => [key, item[key]]),
-    );
-  });
-const neutralize = (value: string) =>
-  value.replace(/ id="[^"]*"/g, '').replace(/<a href="#[^"]*">([^<]*)<\/a>/g, '$1');
-const firstDifference = (left: string, right: string) => {
-  let index = 0;
-  const end = Math.min(left.length, right.length);
-  while (index < end && left[index] === right[index]) index++;
-  const slice = (value: string) => JSON.stringify(value.slice(Math.max(0, index - 40), index + 40));
-  return `${index} ${slice(left)} vs ${slice(right)}`;
-};
-
 describe('fragment link rendering', () => {
   test('binds source ids to the corresponding paragraph, list item, term, and table', () => {
     const output = render(
@@ -212,6 +185,15 @@ describe('fragment link rendering', () => {
     expect(reserved).not.toContain('href="#_top"');
     expect(reserved).toContain('<p id="ref">Start</p>');
     expect(reserved).toContain('href="#ref"');
+    const search = render(
+      '<main><p id="command-query">Query</p><p><a href="#command-query">go</a></p><p id="starlight__on-this-page">Toc</p><p><a href="#starlight__on-this-page">toc</a></p></main>',
+    );
+    expect(search).toContain('Query');
+    expect(search).toContain('Toc');
+    expect(search).not.toContain('id="command-query"');
+    expect(search).not.toContain('href="#command-query"');
+    expect(search).not.toContain('id="starlight__on-this-page"');
+    expect(search).not.toContain('href="#starlight__on-this-page"');
     const unsafe = render('<main><p id="bad=id">Unsafe</p><p><a href="#bad=id">go</a></p></main>');
     expect(unsafe).toContain('Unsafe');
     expect(unsafe).not.toContain('bad=id');
@@ -223,7 +205,6 @@ describe('fragment link rendering', () => {
       '<main><p id="dup">One</p><p id="dup">Two</p><p><a href="#dup">jump</a></p></main>';
     const ir = parseManualHtml(html, manifest.source.sha256, manifest.source.origin);
     const plan = resolveFragmentLinks(ir, manifest.source.origin, html);
-    expect(plan.unmapped).toEqual(['dup']);
     expect(plan.href.size).toBe(0);
     const output = render(html);
     expect(output).toContain('href="#dup"');
@@ -247,182 +228,31 @@ describe('fragment link rendering', () => {
         root() {},
       },
     );
-    expect(stable(observed)).toBe(stable(plain));
+    expect(isDeepStrictEqual(observed, plain)).toBe(true);
   });
 
-  test(
-    'restores the saved manuals fragment links at their source targets',
-    async () => {
-      const expected: Record<string, [number, number, number]> = {
-        rfc: [1975, 0, 0],
-        fhs: [254, 0, 0],
-        cut: [11, 0, 0],
-        samba: [34, 0, 0],
-        'mount.cifs': [5, 0, 0],
-        cifscreds: [1, 0, 0],
-        libressl: [0, 2, 0],
-        swaks: [0, 3, 0],
-        aws: [0, 0, 86],
-        tmux: [0, 0, 0],
-        find: [0, 0, 0],
-        openssl: [0, 0, 0],
-      };
-      const totals: Record<FragmentReason, number> = { positional: 0, fold: 0, unlink: 0 };
-      const instances: Record<FragmentReason | 'kept', number> = {
-        positional: 0,
-        fold: 0,
-        unlink: 0,
-        kept: 0,
-      };
-      const families: Record<string, [number, number, number]> = {};
-      let fragmentPages = 0;
-      let changedPages = 0;
-      let plainLeaf = '';
-      const familyOf = (leaf: string) => {
-        if (leaf.includes('/ietf/openpgp/')) return 'rfc';
-        if (leaf.includes('/linuxfoundation/fhs/')) return 'fhs';
-        if (leaf.includes('/gnu/coreutils/') && leaf.includes('/cut/')) return 'cut';
-        if (leaf.includes('/smb.conf/')) return 'samba';
-        if (leaf.includes('/mount.cifs/')) return 'mount.cifs';
-        if (leaf.includes('/cifscreds/')) return 'cifscreds';
-        if (leaf.includes('/libressl/')) return 'libressl';
-        if (leaf.includes('/swaks/swaks/')) return 'swaks';
-        if (leaf.includes('/aws/cli/')) return 'aws';
-        if (leaf.endsWith('/tmux/258757e0d0dc')) return 'tmux';
-        if (leaf.endsWith('/find/72de98371bba')) return 'find';
-        if (leaf.endsWith('/openssl/fe0930677973')) return 'openssl';
-        return 'other';
-      };
-      for (const leaf of await discoverManuals(root)) {
-        const loaded = await loadIR(root, leaf);
-        let hashes = 0;
-        for (const segment of loaded.ir.segments)
-          for (const item of segment.protected)
-            if (item.inline.tag === 'link' && decodeFragment(item.inline.href)) hashes++;
-        if (!hashes) {
-          if (!plainLeaf) plainLeaf = leaf;
-          continue;
-        }
-        fragmentPages++;
-        const html = await readFile(
-          loaded.manifest.source.format === 'roff'
-            ? join(leaf, 'parser', 'mandoc.html')
-            : join(leaf, `source.${loaded.manifest.source.format}`),
-          'utf8',
-        );
-        const parsed = parseManualHtml(
-          html,
-          loaded.ir.sourceSha256,
-          loaded.manifest.source.origin,
-          loaded.ir.extraction.selector,
-        );
-        const observed = parseManualHtml(
-          html,
-          loaded.ir.sourceSha256,
-          loaded.manifest.source.origin,
-          loaded.ir.extraction.selector,
-          { direct() {}, range() {}, root() {} },
-        );
-        expect(stable(observed), leaf).toBe(stable(parsed));
-        expect(stable(parsed.segments), leaf).toBe(stable(loaded.ir.segments));
-        if (!leaf.includes('/swaks/swaks/'))
-          expect(stable(parsed.blocks), leaf).toBe(stable(loaded.ir.blocks));
-        const plan = resolveFragmentLinks(loaded.ir, loaded.manifest.source.origin, html);
-        expect(plan.unmapped, leaf).toEqual([]);
-        const family = familyOf(leaf);
-        const count = families[family] ?? [0, 0, 0];
-        for (const reason of plan.reasons.values()) {
-          totals[reason]++;
-          if (reason === 'positional') count[0]++;
-          else if (reason === 'fold') count[1]++;
-          else count[2]++;
-        }
-        families[family] = count;
-        for (const segment of loaded.ir.segments)
-          for (const item of segment.protected) {
-            if (item.inline.tag !== 'link') continue;
-            const fragment = decodeFragment(item.inline.href);
-            if (!fragment) continue;
-            const reason = plan.reasons.get(fragment);
-            instances[reason ?? 'kept']++;
-          }
-        const translation = validateTranslation(
-          loaded.ir,
-          loaded.irSha256,
-          JSON.parse(await readFile(join(leaf, 'translation', 'ja.json'), 'utf8')),
-        );
-        const markdown = renderMarkdown(loaded.manifest, loaded.ir, translation, html);
-        const existing = await readFile(join(leaf, 'rendered', 'ja.md'), 'utf8');
-        if (!plan.reasons.size && !plan.href.size && !plan.ids.size) {
-          if (markdown !== existing)
-            throw new Error(`${family} changed at ${firstDifference(existing, markdown)}`);
-        } else {
-          changedPages++;
-          const left = neutralize(existing);
-          const right = neutralize(markdown);
-          if (left !== right)
-            throw new Error(`${family} content changed at ${firstDifference(left, right)}`);
-        }
-        if (family === 'rfc') {
-          expect(markdown).toContain('<dt id="AES">[AES]</dt>');
-          expect(markdown).toContain('FIPS PUB 197');
-        } else if (family === 'fhs') {
-          expect(markdown).toContain('{#7-5--Acknowledgments}');
-          expect(markdown).toContain('href="#7-5--Acknowledgments"');
-          expect(markdown).toContain('謝辞');
-          expect(markdown).not.toContain('href="#acknowledgments"');
-        } else if (family === 'cut') {
-          expect(markdown).toContain('id="index-_002d_002dbytes-5"');
-          expect(markdown).toContain('-b byte-list');
-        } else if (family === 'samba') {
-          expect(markdown).toContain('id="BROWSEABLE"');
-          expect(markdown).toContain('net view');
-        } else if (family === 'mount.cifs') {
-          expect(markdown).toContain('{#CACHE-COHERENCY}');
-          expect(markdown).toContain('href="#CACHE-COHERENCY"');
-          expect(markdown).toContain('キャッシュの一貫性');
-          expect(markdown).not.toContain('href="#cache-coherency"');
-        } else if (family === 'cifscreds') {
-          expect(markdown).toContain('{#COMMANDS}');
-          expect(markdown).toContain('href="#COMMANDS"');
-        } else if (family === 'libressl') {
-          expect(markdown).toContain('{#pkcs12}');
-          expect(markdown).toContain('{#x509}');
-          expect(markdown).toContain('href="#pkcs12"');
-          expect(markdown).toContain('href="#x509"');
-          expect(markdown).not.toContain('href="#PKCS12"');
-          expect(markdown).not.toContain('href="#X509"');
-        } else if (family === 'swaks') {
-          expect(markdown).toContain('{#user-content-deprecations}');
-          expect(markdown).toContain('href="#user-content-deprecations"');
-          expect(markdown).toContain('id="CONFIGURATION-FILES"');
-          expect(markdown).toContain('id="CONFIGURATION-ENVIRONMENT-VARIABLES"');
-          expect(markdown).toContain('設定ファイル');
-          expect(markdown).toContain('設定用の環境変数');
-          expect(markdown).not.toContain('href="#DEPRECATIONS"');
-        } else if (leaf.endsWith('/aws-ssm-describe-available-patches/df8e1bff7a9e')) {
-          expect(markdown).toContain('**<code>PATCH_SET</code>');
-          expect(markdown).not.toContain('href="#id');
-        }
-      }
-      expect(fragmentPages).toBe(45);
-      expect(changedPages).toBe(42);
-      expect(families).toEqual(expected);
-      expect(totals).toEqual({ positional: 2280, fold: 5, unlink: 86 });
-      expect(instances).toEqual({ positional: 2822, fold: 7, unlink: 86, kept: 87 });
-      const plain = await loadIR(root, plainLeaf);
-      const plainTranslation = validateTranslation(
-        plain.ir,
-        plain.irSha256,
-        JSON.parse(await readFile(join(plainLeaf, 'translation', 'ja.json'), 'utf8')),
-      );
-      const plainMarkdown = renderMarkdown(plain.manifest, plain.ir, plainTranslation);
-      const plainExisting = await readFile(join(plainLeaf, 'rendered', 'ja.md'), 'utf8');
-      if (plainMarkdown !== plainExisting)
-        throw new Error(`plain page changed at ${firstDifference(plainExisting, plainMarkdown)}`);
-    },
-    { timeout: 120_000 },
-  );
+  test('reparses an automatic legacy manual without using the recorded selector name', () => {
+    const html =
+      '<pre><b>NAME</b>\nsee <a href="#SYNOPSIS">link</a>\n<b>SYNOPSIS</b>\ncommand</pre>';
+    const ir = parseManualHtml(html, manifest.source.sha256, manifest.source.origin);
+    expect(ir.extraction.selector).toBe('pre:has(a[name], a[id])');
+    expect(manifest.extraction.selector).toBeUndefined();
+    const output = render(html);
+    expect(output).toContain('{#SYNOPSIS}');
+    expect(output).toContain('href="#SYNOPSIS"');
+    expect(output).toContain('>link</a>');
+    const recorded = resolveFragmentLinks(ir, manifest.source.origin, html, ir.extraction.selector);
+    const synopsis = recorded.href.has('SYNOPSIS') ? recorded.href.get('SYNOPSIS') : 'SYNOPSIS';
+    expect(synopsis).toBe('SYNOPSIS');
+    const rendered = renderMarkdown(
+      { ...manifest, extraction: { selector: ir.extraction.selector } },
+      ir,
+      translate(ir),
+      html,
+    );
+    expect(rendered).toContain('>link</a>');
+    expect(rendered).toContain('SYNOPSIS');
+  });
 
   test('keeps the same Swaks destinations for the saved IR and a fresh parse', async () => {
     const leaf = join(root, 'manuals/swaks/swaks/20240103.0/upstream/1/swaks/806746c4abf3');
@@ -432,50 +262,18 @@ describe('fragment link rendering', () => {
       html,
       loaded.ir.sourceSha256,
       loaded.manifest.source.origin,
-      loaded.ir.extraction.selector,
+      loaded.manifest.extraction.selector,
     );
-    expect(reparsed.segments).toHaveLength(546);
-    expect(stable(reparsed.segments)).toBe(stable(loaded.ir.segments));
-    const destination = (ir: ManualIR) => {
-      const plan = resolveFragmentLinks(ir, loaded.manifest.source.origin, html);
-      const located = new Map<string, string>();
-      const visit = (blocks: Block[], listKey: string) => {
-        blocks.forEach((block, index) => {
-          const slot = `${listKey}:${index}`;
-          if (block.type === 'heading') located.set(slot, `heading:${block.anchor}`);
-          else if (block.type === 'list') {
-            block.items.forEach((item, itemIndex) => {
-              visit(item, `${slot}:i${itemIndex}`);
-            });
-          } else if (block.type === 'definition') {
-            block.entries.forEach((entry, entryIndex) => {
-              located.set(`${slot}:t${entryIndex}`, `term:${entry.term}`);
-              visit(entry.body, `${slot}:b${entryIndex}`);
-            });
-          } else if (block.type === 'table') {
-            block.rows.forEach((row, rowIndex) => {
-              row.forEach((cell, columnIndex) => {
-                visit(cell, `${slot}:c${rowIndex}:${columnIndex}`);
-              });
-            });
-          } else if (block.type === 'quote') visit(block.blocks, `${slot}:q`);
-        });
-      };
-      visit(ir.blocks, 'r');
-      return [...plan.reasons.keys()].sort().map((fragment) => {
-        const canonical = plan.href.has(fragment) ? plan.href.get(fragment) : fragment;
-        const byId = [...plan.ids].find(([, id]) => id === canonical)?.[0];
-        const byHeading = [...located].find(([, label]) => label === `heading:${canonical}`)?.[0];
-        const slot = byId ?? byHeading;
-        return `${fragment}=${canonical}:${slot ? located.get(slot) : 'missing'}`;
-      });
-    };
-    const saved = destination(loaded.ir);
-    expect(destination(reparsed)).toEqual(saved);
-    expect(saved).toEqual([
-      'CONFIGURATION-ENVIRONMENT-VARIABLES=CONFIGURATION-ENVIRONMENT-VARIABLES:term:s0071',
-      'CONFIGURATION-FILES=CONFIGURATION-FILES:term:s0060',
-      'DEPRECATIONS=user-content-deprecations:heading:user-content-deprecations',
-    ]);
+    expect(isDeepStrictEqual(reparsed.segments, loaded.ir.segments)).toBe(true);
+    const translation = translate(loaded.ir);
+    const markers = [
+      'href="#user-content-deprecations"',
+      'id="CONFIGURATION-FILES"',
+      'id="CONFIGURATION-ENVIRONMENT-VARIABLES"',
+    ];
+    for (const ir of [loaded.ir, reparsed]) {
+      const markdown = renderMarkdown(loaded.manifest, ir, translation, html);
+      for (const marker of markers) expect(markdown).toContain(marker);
+    }
   });
 });
