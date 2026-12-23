@@ -11,6 +11,7 @@ import {
   recoverQueueTask,
   releaseQueueTask,
   saveQueueBatch,
+  supersedeQueueTask,
   verifyQueue,
 } from './queue';
 import type { Identity } from './schema';
@@ -35,6 +36,7 @@ const allowed: Record<string, string[]> = {
   save: ['id', 'claim', 'file', 'note'],
   release: ['id', 'claim', 'note'],
   block: ['id', 'claim', 'note'],
+  supersede: ['id', 'note'],
   recover: ['id', 'note'],
   complete: ['id', 'claim'],
   verify: [],
@@ -49,6 +51,7 @@ const help = `Persistent translation queue (no model/API invocation)
   save --id JOB_ID --claim TOKEN --file batch.json [--note TEXT]
   release --id JOB_ID --claim TOKEN --note TEXT
   block --id JOB_ID --note TEXT [--claim TOKEN]
+  supersede --id DONE_JOB_ID --note TEXT
   recover --id JOB_ID --note TEXT
   complete --id JOB_ID --claim TOKEN
   verify
@@ -133,6 +136,8 @@ async function main() {
         command === 'block',
       ),
     );
+  else if (command === 'supersede')
+    result = queueSummary(await supersedeQueueTask(root, required('id'), required('note')));
   else if (command === 'recover')
     result = queueSummary(await recoverQueueTask(root, required('id'), required('note')));
   else if (command === 'complete')
