@@ -28,7 +28,7 @@ manual: {"id":"samba/cifs-utils/7.9/linux/1/cifscreds/c9d5839c9624","href":"/man
 
 <p>cifs ファイルシステムを &quot;multiuser&quot; オプションでマウントし、krb5 認証を使用しない場合、各ユーザーの資格情報をどこかから取得できる必要があります。cifscreds プログラムは、これらの資格情報をカーネルに提供するためのツールです。</p>
 
-<p>cifscreds の最初の非オプション引数はコマンドです（以下の <a href="#commands">COMMANDS</a> 節を参照）。2 番目の非オプション引数はホスト名またはアドレス、あるいは NT ドメイン名です。</p>
+<p>cifscreds の最初の非オプション引数はコマンドです（以下の <a href="#COMMANDS">COMMANDS</a> 節を参照）。2 番目の非オプション引数はホスト名またはアドレス、あるいは NT ドメイン名です。</p>
 
 #### コマンド {#COMMANDS}
 

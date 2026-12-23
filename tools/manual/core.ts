@@ -12,6 +12,7 @@ import {
 } from 'node:fs/promises';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { parseManualHtml, roffToHtml, safeHref } from './parse';
+import { decodeFragment, manualHasFragmentLinks, resolveFragmentLinks } from './fragment-links';
 import {
   type Block,
   glossarySchema,
@@ -374,15 +375,43 @@ const escapeHeading = (value: string) =>
   escapeHtml(value)
     .replace(/[\\`*_{}[\]()#+.!|]/g, '\\$&')
     .replace(/[\r\n]+/g, ' ');
-export function renderMarkdown(manifest: Manifest, ir: ManualIR, translation: Translation): string {
+const readFragmentSource = async (leaf: string, manifest: Manifest, source: string) => {
+  if (manifest.source.format !== 'roff') return source;
+  const path = join(leaf, 'parser', 'mandoc.html');
+  if (!(await exists(path))) return undefined;
+  return readFile(path, 'utf8');
+};
+export function renderMarkdown(
+  manifest: Manifest,
+  ir: ManualIR,
+  translation: Translation,
+  sourceHtml?: string,
+): string {
   const segments = new Map(ir.segments.map((segment) => [segment.id, segment]));
+  const plan = resolveFragmentLinks(
+    ir,
+    manifest.source.origin,
+    sourceHtml,
+    manifest.extraction.selector,
+  );
+  const idAttr = (slot: string) => {
+    const id = plan.ids.get(slot);
+    return id ? ` id="${escapeHtml(id)}"` : '';
+  };
   const inline = (item: Inline) => {
     if (item.tag === 'br') return '<br>';
     if (item.tag === 'style-open') return `<${item.style}>`;
     if (item.tag === 'style-close') return `</${item.style}>`;
     if (item.tag === 'text') return escapeHtml(item.text);
     if (item.tag === 'link') {
-      const href = safeHref(item.href, manifest.source.origin);
+      const fragment = decodeFragment(item.href);
+      const resolved = fragment ? plan.href.get(fragment) : undefined;
+      const href =
+        fragment && plan.href.has(fragment)
+          ? resolved
+            ? safeHref(`#${resolved}`, manifest.source.origin)
+            : undefined
+          : safeHref(item.href, manifest.source.origin);
       return href
         ? `<a href="${escapeHtml(href)}">${escapeHtml(item.text)}</a>`
         : escapeHtml(item.text);
@@ -412,41 +441,53 @@ export function renderMarkdown(manifest: Manifest, ir: ManualIR, translation: Tr
       })
       .join('');
   };
-  const render = (blocks: Block[], nested = false): string =>
+  const render = (blocks: Block[], nested = false, listKey = 'r'): string =>
     blocks
-      .map((block) => {
+      .map((block, index) => {
+        const slot = `${listKey}:${index}`;
         switch (block.type) {
           case 'heading':
             return nested
               ? `<h${block.level} id="${escapeHtml(block.anchor)}">${segment(block.segment)}</h${block.level}>`
               : `${'#'.repeat(block.level)} ${segment(block.segment, true)} {#${block.anchor}}\n`;
           case 'paragraph':
-            return `<p>${segment(block.segment)}</p>`;
+            return `<p${idAttr(slot)}>${segment(block.segment)}</p>`;
           case 'literal':
             // A blank line ends a Markdown HTML block opened by a surrounding
             // list/definition/table. Encode nested literal newlines so command
             // comments such as "# foo" cannot become Markdown headings.
-            return `<pre><code>${nested ? escapeHtml(block.text).replace(/\r\n|\r|\n/g, '&#10;') : escapeHtml(block.text)}</code></pre>`;
+            return `<pre${idAttr(slot)}><code>${nested ? escapeHtml(block.text).replace(/\r\n|\r|\n/g, '&#10;') : escapeHtml(block.text)}</code></pre>`;
           case 'list': {
             const tag = block.ordered ? 'ol' : 'ul';
-            return `<${tag}>${block.items.map((item) => `<li>${render(item, true)}</li>`).join('')}</${tag}>`;
+            const items = block.items
+              .map((item, itemIndex) => {
+                const itemSlot = `${slot}:i${itemIndex}`;
+                return `<li${idAttr(itemSlot)}>${render(item, true, itemSlot)}</li>`;
+              })
+              .join('');
+            return `<${tag}${idAttr(slot)}>${items}</${tag}>`;
           }
           case 'definition':
-            return `<dl>${block.entries.map((entry) => `<dt>${segment(entry.term)}</dt><dd>${render(entry.body, true)}</dd>`).join('')}</dl>`;
+            return `<dl${idAttr(slot)}>${block.entries
+              .map((entry, entryIndex) => {
+                const body = render(entry.body, true, `${slot}:b${entryIndex}`);
+                return `<dt${idAttr(`${slot}:t${entryIndex}`)}>${segment(entry.term)}</dt><dd${idAttr(`${slot}:d${entryIndex}`)}>${body}</dd>`;
+              })
+              .join('')}</dl>`;
           case 'table':
-            return `<div class="manual-table"><table>${block.caption ? `<caption>${segment(block.caption)}</caption>` : ''}<tbody>${block.rows
+            return `<div class="manual-table"><table${idAttr(slot)}>${block.caption ? `<caption>${segment(block.caption)}</caption>` : ''}<tbody>${block.rows
               .map(
                 (row, rowIndex) =>
                   `<tr>${row
                     .map((cell, columnIndex) => {
                       const tag = block.headers?.[rowIndex]?.[columnIndex] ? 'th' : 'td';
-                      return `<${tag}>${render(cell, true)}</${tag}>`;
+                      return `<${tag}>${render(cell, true, `${slot}:c${rowIndex}:${columnIndex}`)}</${tag}>`;
                     })
                     .join('')}</tr>`,
               )
               .join('')}</tbody></table></div>`;
           case 'quote':
-            return `<blockquote>${render(block.blocks, true)}</blockquote>`;
+            return `<blockquote${idAttr(slot)}>${render(block.blocks, true, `${slot}:q`)}</blockquote>`;
         }
         throw new Error('Unsupported semantic block.');
       })
@@ -521,15 +562,18 @@ export async function renderAll(root: string) {
   for (const input of await discoverManuals(root)) {
     const state = await verifyManual(root, input);
     if (state.stage !== 'translated') continue;
-    const { leaf, manifest, ir, irSha256 } = await loadIR(root, input);
+    const { leaf, manifest, ir, irSha256, source } = await loadIR(root, input);
     const translation = validateTranslation(
       ir,
       irSha256,
       await readJson(join(leaf, 'translation', 'ja.json')),
     );
+    const sourceHtml = manualHasFragmentLinks(ir)
+      ? await readFragmentSource(leaf, manifest, source)
+      : undefined;
     prepared.push({
       leaf,
-      markdown: renderMarkdown(manifest, ir, translation),
+      markdown: renderMarkdown(manifest, ir, translation, sourceHtml),
       entry: catalogEntry(manifest),
     });
   }

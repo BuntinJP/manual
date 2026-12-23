@@ -385,7 +385,7 @@ manual: {"id":"aws/cli/2.39.3/ssm/cli/aws-ssm-describe-parameters/7d8cad76b7c4",
 <ul><li><p>最小: <code>0</code></p></li><li><p>最大: <code>1024</code></p></li></ul></blockquote>
 <p>AllowedPattern -&gt; (string)</p>
 <blockquote><p>パラメーター名に使用できるのは次の文字と記号のみです。</p>
-<p><a href="#id1">a-zA-Z0-9_</a>.-</p>
+<p>a-zA-Z0-9_.-</p>
 <p>制約:</p>
 <ul><li><p>最小: <code>0</code></p></li><li><p>最大: <code>1024</code></p></li></ul></blockquote>
 <p>Version -&gt; (long)</p>

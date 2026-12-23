@@ -62,8 +62,8 @@ manual: {"id":"aws/cli/2.40.4/reference/cli/aws-ssm-describe-ops-items/cba2ea9ea
 
 <blockquote><p>レスポンスを絞り込むための 1 つ以上のフィルター。</p>
 <ul><li><p>キー: CreatedTime 演算: GreaterThan, LessThan</p></li><li><p>キー: LastModifiedBy 演算: Contains, Equals</p></li><li><p>キー: LastModifiedTime 演算: GreaterThan, LessThan</p></li><li><p>キー: Priority 演算: Equals</p></li><li><p>キー: Source 演算: Contains, Equals</p></li><li><p>キー: Status 演算: Equals</p></li><li><p>キー: Title* 演算: Equals,Contains</p></li><li><p>キー: OperationalData** 演算: Equals</p></li><li><p>キー: OperationalDataKey 演算: Equals</p></li><li><p>キー: OperationalDataValue 演算: Equals, Contains</p></li><li><p>キー: OpsItemId 演算: Equals</p></li><li><p>キー: ResourceId 演算: Contains</p></li><li><p>キー: AutomationId 演算: Equals</p></li><li><p>キー: AccountId 演算: Equals</p></li></ul>
-<p><a href="#id1">*</a>Title の Equals 演算子は、先頭の 100 文字を照合します。100 文字を超えて指定すると、フィルター値が長さの制限を超えているというエラーがシステムから返されます。</p>
-<p><a href="#id3">**</a>OperationalData 演算子を使用してレスポンスをフィルタリングする場合は、次の JSON 形式でキーと値のペアを指定します: {“key”:”key_name”,”value”:”a_value”}</p>
+<p>*Title の Equals 演算子は、先頭の 100 文字を照合します。100 文字を超えて指定すると、フィルター値が長さの制限を超えているというエラーがシステムから返されます。</p>
+<p>**OperationalData 演算子を使用してレスポンスをフィルタリングする場合は、次の JSON 形式でキーと値のペアを指定します: {“key”:”key_name”,”value”:”a_value”}</p>
 <p>(structure)</p>
 <blockquote><p>OpsItem フィルターを記述します。</p>
 <p>Key -&gt; (string) [必須]</p>

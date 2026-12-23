@@ -60,7 +60,7 @@ manual: {"id":"aws/cli/2.40.4/reference/cli/aws-ssm-describe-patch-groups/5fc7fe
 
 <blockquote><p>配列の各要素は、キーと値のペアを含む構造です。</p>
 <p><code>DescribePatchGroups</code> でサポートされるキーは次のとおりです。</p>
-<ul><li><p><a href="#id1">**</a><code>NAME_PREFIX</code> ** 値の例: <code>AWS-</code> | <code>My-</code>。</p></li><li><p><a href="#id3">**</a><code>OPERATING_SYSTEM</code> ** 値の例: <code>AMAZON_LINUX</code> | <code>SUSE</code> | <code>WINDOWS</code></p></li></ul>
+<ul><li><p>**<code>NAME_PREFIX</code> ** 値の例: <code>AWS-</code> | <code>My-</code>。</p></li><li><p>**<code>OPERATING_SYSTEM</code> ** 値の例: <code>AMAZON_LINUX</code> | <code>SUSE</code> | <code>WINDOWS</code></p></li></ul>
 <p>制約:</p>
 <ul><li><p>最小: <code>0</code></p></li><li><p>最大: <code>5</code></p></li></ul>
 <p>(structure)</p>
