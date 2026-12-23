@@ -134,17 +134,65 @@ function requireClaim(job: QueueJob, token: string | undefined) {
   return job.claim;
 }
 
-export async function listQueue(root: string) {
-  const directory = await queueDirectory(root);
-  let names: string[];
+// The ID already binds the manual and both hashes. Keep the segment count too,
+// since a blocked job's original IR may no longer be on disk.
+const registrySchema = z.record(idSchema, z.number().int().nonnegative());
+type Registry = z.infer<typeof registrySchema>;
+const orderedRegistry = (registry: Registry) =>
+  Object.fromEntries(
+    Object.keys(registry)
+      .sort()
+      .map((id) => [id, registry[id]]),
+  );
+const recovery = 'Restore the missing data before retrying. See translation-queue/README.md.';
+
+async function readMetadata(path: string) {
+  if (!(await lstat(path)).isFile()) throw new Error(`Expected a regular file at ${path}.`);
+  const text = await readFile(path, 'utf8');
   try {
-    names = await readdir(directory);
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return [];
-    throw error;
+    return { text, data: JSON.parse(text) as unknown };
+  } catch {
+    throw new Error(`Invalid JSON in ${path}.`);
   }
+}
+
+async function readRegistry(directory: string, initializing = false): Promise<Registry> {
+  const names = await readdir(directory);
+  if (initializing && names.every((name) => name === '.lock')) return {};
+  const path = join(directory, 'registry.json');
+  if (!names.includes('registry.json')) throw new Error(`Missing ${path}. ${recovery}`);
+  const { text, data } = await readMetadata(path);
+  const result = registrySchema.safeParse(data);
+  if (!result.success) throw new Error(`Invalid ${path}: ${result.error.message}`);
+  const registry = result.data;
+  // JSON.parse silently collapses repeated keys. Only hex IDs and integer
+  // counts are valid here, so whitespace carries no information.
+  if (text.replace(/\s/g, '') !== JSON.stringify(orderedRegistry(registry)))
+    throw new Error(`${path} must contain unique, sorted job IDs and integer counts.`);
+  const files = new Set(names.filter((name) => name !== 'registry.json' && name.endsWith('.json')));
+  for (const id of Object.keys(registry)) {
+    if (!files.delete(`${id}.json`))
+      throw new Error(`Missing registered job translation-queue/${id}.json. ${recovery}`);
+  }
+  for (const name of files)
+    throw new Error(`Unregistered translation-queue/${name} in ${path}. ${recovery}`);
+  if (!Object.keys(registry).length) throw new Error(`Empty ${path}. ${recovery}`);
+  return registry;
+}
+
+async function readRegisteredJob(root: string, id: string, registry: Registry) {
+  const job = await readJob(root, id).catch((error) => {
+    throw new Error(`translation-queue/${id}.json: ${error.message}`, { cause: error });
+  });
+  if (registry[id] !== job.segmentCount)
+    throw new Error(`Queue job ${id} disagrees with registry.json on segment count.`);
+  return job;
+}
+
+export async function listQueue(root: string) {
+  const registry = await readRegistry(await queueDirectory(root));
   const jobs = await Promise.all(
-    names.filter((name) => name.endsWith('.json')).map((name) => readJob(root, name.slice(0, -5))),
+    Object.keys(registry).map((id) => readRegisteredJob(root, id, registry)),
   );
   return jobs.sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
 }
@@ -161,6 +209,8 @@ export const queueSummary = (job: QueueJob) => ({
 
 export async function enqueueManual(root: string, input: string) {
   return locked(root, async () => {
+    const directory = await queueDirectory(root);
+    const registry = await readRegistry(directory, true);
     const { leaf } = await loadSource(root, input);
     if (!(await readOptional(join(leaf, 'ir.json')))) await parseManual(root, leaf);
     const loaded = await loadIR(root, leaf);
@@ -173,14 +223,17 @@ export async function enqueueManual(root: string, input: string) {
       segments: {},
     };
     const id = jobId(manual, draft);
-    if (await readOptional(join(await queueDirectory(root), `${id}.json`)))
-      return readJob(root, id);
+    if (Object.hasOwn(registry, id)) return readRegisteredJob(root, id, registry);
+    for (const { path, records } of await readIntakes(root)) {
+      if (records.some((record) => record.jobId === id))
+        throw new Error(`${path} already records missing job ${id}. ${recovery}`);
+    }
     if (await readOptional(join(leaf, 'translation', 'ja.json')))
       throw new Error(
         'This revision already has an accepted translation; it does not need a queue job.',
       );
     await prepareTranslation(root, leaf);
-    return writeJob(
+    const job = await writeJob(
       root,
       {
         schemaVersion: 1,
@@ -195,6 +248,17 @@ export async function enqueueManual(root: string, input: string) {
       'enqueued',
       'Preserved source, IR, glossary and translation request.',
     );
+    // Preserve the job even if the second atomic replacement fails. The next
+    // command must report this unregistered file instead of overwriting it.
+    registry[id] = job.segmentCount;
+    try {
+      await atomicWrite(join(directory, 'registry.json'), json(orderedRegistry(registry)));
+    } catch (error) {
+      throw new Error(`Saved job ${id}, but could not update registry.json. ${recovery}`, {
+        cause: error,
+      });
+    }
+    return job;
   });
 }
 
@@ -373,8 +437,63 @@ const sameSegments = (a: Translation, b: Translation) =>
   Object.keys(a.segments).length === Object.keys(b.segments).length &&
   Object.entries(a.segments).every(([id, text]) => b.segments[id] === text);
 
+const intakeSchema = z.object({
+  records: z.array(
+    z.object({
+      jobId: idSchema,
+      manual: z.string().optional(),
+      newLeaf: z.string().optional(),
+      sourceSha256: z.string(),
+      irSha256: z.string(),
+      segments: z.number().int().nonnegative(),
+    }),
+  ),
+});
+
+async function readIntakes(root: string) {
+  const directory = join(root, 'translation-queue', 'intakes');
+  let names: string[];
+  try {
+    if (!(await lstat(directory)).isDirectory())
+      throw new Error(`Expected a real directory at ${directory}.`);
+    names = await readdir(directory);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return [];
+    throw error;
+  }
+  const batches = [];
+  for (const name of names.filter((name) => name.endsWith('.json'))) {
+    const path = join(directory, name);
+    const { data } = await readMetadata(path);
+    const result = intakeSchema.safeParse(data);
+    if (!result.success) throw new Error(`Invalid ${path}: ${result.error.message}`);
+    batches.push({ path, records: result.data.records });
+  }
+  return batches;
+}
+
 export async function verifyQueue(root: string) {
   const jobs = await listQueue(root);
+  const byId = new Map(jobs.map((job) => [job.id, job]));
+  for (const { path, records } of await readIntakes(root)) {
+    const seen = new Set<string>();
+    for (const record of records) {
+      const job = byId.get(record.jobId);
+      if (!job) throw new Error(`${path} refers to missing job ${record.jobId}.`);
+      if (seen.has(job.id)) throw new Error(`Duplicate job ${job.id} in ${path}.`);
+      seen.add(job.id);
+      // The intake status is historical. Even for a superseded IR, compare
+      // the record with its own job, never the latest job for the manual.
+      if (
+        (record.manual ?? record.newLeaf) !== job.manual ||
+        (record.newLeaf !== undefined && record.newLeaf !== job.manual) ||
+        record.sourceSha256 !== job.draft.sourceSha256 ||
+        record.irSha256 !== job.draft.irSha256 ||
+        record.segments !== job.segmentCount
+      )
+        throw new Error(`Intake ${path} disagrees with queue job ${job.id}.`);
+    }
+  }
   for (const job of jobs) {
     // A blocked job may deliberately retain a draft for a superseded IR. Its
     // source must still be intact; it cannot be claimed or accepted in this state.
