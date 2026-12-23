@@ -23,27 +23,27 @@ manual: {"id":"swaks/swaks/20240103.0/upstream/1/swaks/806746c4abf3","href":"/ma
 
 <p>test-server.example.netのポート25へ接続し、user@example.comに標準テストメールを配信します。</p>
 
-<ul></ul>
+<ul><li><pre><code>swaks --to user@example.com --server test-server.example.net</code></pre></li></ul>
 
 <p>ユーザーme@example.comとしてCRAM-MD5認証を必須にし、標準テストメールを配信します。メール本体に「X-Test」ヘッダーを追加します。認証パスワードを<a href="https://metacpan.org/pod/Net::Netrc">.netrc</a>ファイルから取得できなければ、入力を求めます。</p>
 
-<ul></ul>
+<ul><li><pre><code>swaks --to user@example.com --from me@example.com --auth CRAM-MD5 --auth-user me@example.com --header-X-Test &quot;test email&quot;</code></pre></li></ul>
 
 <p>添付ファイル内のEICARを使用してウイルススキャナーをテストします。メッセージのDATA部分は表示しません。</p>
 
-<ul></ul>
+<ul><li><pre><code>swaks -t user@example.com --attach - --server test-server.example.com --suppress-data &lt;/path/to/eicar.txt</code></pre></li></ul>
 
 <p>example.comのMXレコードで経路を決定し、メール本文内のGTUBEを使用してスパムスキャナーをテストします。</p>
 
-<ul></ul>
+<ul><li><pre><code>swaks --to user@example.com --body @/path/to/gtube/file</code></pre></li></ul>
 
 <p>UNIXドメインソケットファイルを経由してLMTPプロトコルを使用し、user@example.comへ標準テストメールを配信します。</p>
 
-<ul></ul>
+<ul><li><pre><code>swaks --to user@example.com --socket /var/lda.sock --protocol LMTP</code></pre></li></ul>
 
 <p>テキストファイルに含まれる受信者のうち、テストサーバーで検証できないものをすべて報告します。</p>
 
-<ul></ul>
+<ul><li><pre><code>for E in `cat /path/to/email/file`&#10;do&#10;    swaks --to $E --server test-server.example.com --quit-after RCPT --hide-all&#10;    [ $? -ne 0 ] &amp;&amp; echo $E&#10;done</code></pre></li></ul>
 
 ## 用語と表記規則 {#user-content-terms-and-conventions}
 

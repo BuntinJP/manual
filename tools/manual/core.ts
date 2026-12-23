@@ -297,7 +297,18 @@ export async function prepareTranslation(root: string, input: string) {
       }),
     );
   const glossary = glossarySchema.parse(await readJson(glossaryPath));
-  const request = {
+  const request = translationRequest(manifest, ir, irSha256, glossary);
+  await atomicWrite(join(leaf, 'translation', 'request.ja.json'), json(request));
+  return request;
+}
+
+export function translationRequest(
+  manifest: Manifest,
+  ir: ManualIR,
+  irSha256: string,
+  glossary: ReturnType<typeof glossarySchema.parse>,
+) {
+  return {
     schemaVersion: 1,
     sourceSha256: manifest.source.sha256,
     irSha256,
@@ -325,8 +336,6 @@ export async function prepareTranslation(root: string, input: string) {
       })),
     })),
   };
-  await atomicWrite(join(leaf, 'translation', 'request.ja.json'), json(request));
-  return request;
 }
 
 export function validateTranslation(ir: ManualIR, irSha256: string, value: unknown): Translation {

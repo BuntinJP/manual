@@ -24,6 +24,15 @@ commands in that checkout; it does not coordinate independent Git worktrees or
 machines. Do not edit job JSON by hand or delete it to recover a claim. Stop the
 previous worker and use `recover`, preserving drafts and invalidating old tokens.
 
+## Superseding a completed IR
+
+Move the original `ir.json`, `translation/request.ja.json`, `translation/ja.json`
+and `translation/review.md` unchanged to `translation/revisions/<oldIrSha256>.<filename>`.
+Reparse the same source, then run `bun run content:queue supersede --id OLD_ID --note 'reason'`.
+This checks the four records and blocks only a replaced, completed job. Keep its
+registry and intake entries. Use `add` for the new IR. Reuse text via `save` only
+after comparing all segments including protected content, then review and `complete`.
+
 ## Interrupted registration
 
 `add` writes the job first, then replaces the registry under the same lock.

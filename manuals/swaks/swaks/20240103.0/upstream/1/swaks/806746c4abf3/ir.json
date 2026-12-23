@@ -5,7 +5,9 @@
   "extraction": {
     "selector": "article.markdown-body",
     "kind": "semantic-html",
-    "warnings": []
+    "warnings": [
+      "Recovered 6 non-LI list-content groups in document order from malformed source HTML."
+    ]
   },
   "segments": [
     {
@@ -7782,7 +7784,14 @@
     {
       "type": "list",
       "ordered": false,
-      "items": []
+      "items": [
+        [
+          {
+            "type": "literal",
+            "text": "swaks --to user@example.com --server test-server.example.net"
+          }
+        ]
+      ]
     },
     {
       "type": "paragraph",
@@ -7791,7 +7800,14 @@
     {
       "type": "list",
       "ordered": false,
-      "items": []
+      "items": [
+        [
+          {
+            "type": "literal",
+            "text": "swaks --to user@example.com --from me@example.com --auth CRAM-MD5 --auth-user me@example.com --header-X-Test \"test email\""
+          }
+        ]
+      ]
     },
     {
       "type": "paragraph",
@@ -7800,7 +7816,14 @@
     {
       "type": "list",
       "ordered": false,
-      "items": []
+      "items": [
+        [
+          {
+            "type": "literal",
+            "text": "swaks -t user@example.com --attach - --server test-server.example.com --suppress-data </path/to/eicar.txt"
+          }
+        ]
+      ]
     },
     {
       "type": "paragraph",
@@ -7809,7 +7832,14 @@
     {
       "type": "list",
       "ordered": false,
-      "items": []
+      "items": [
+        [
+          {
+            "type": "literal",
+            "text": "swaks --to user@example.com --body @/path/to/gtube/file"
+          }
+        ]
+      ]
     },
     {
       "type": "paragraph",
@@ -7818,7 +7848,14 @@
     {
       "type": "list",
       "ordered": false,
-      "items": []
+      "items": [
+        [
+          {
+            "type": "literal",
+            "text": "swaks --to user@example.com --socket /var/lda.sock --protocol LMTP"
+          }
+        ]
+      ]
     },
     {
       "type": "paragraph",
@@ -7827,7 +7864,14 @@
     {
       "type": "list",
       "ordered": false,
-      "items": []
+      "items": [
+        [
+          {
+            "type": "literal",
+            "text": "for E in `cat /path/to/email/file`\ndo\n    swaks --to $E --server test-server.example.com --quit-after RCPT --hide-all\n    [ $? -ne 0 ] && echo $E\ndone"
+          }
+        ]
+      ]
     },
     {
       "type": "heading",

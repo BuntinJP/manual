@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from 'bun:test';
 import { rejects } from 'node:assert/strict';
-import { mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rename, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +13,7 @@ import {
   recoverQueueTask,
   releaseQueueTask,
   saveQueueBatch,
+  supersedeQueueTask,
   verifyQueue,
 } from '../../tools/manual/queue';
 import type { Translation } from '../../tools/manual/schema';
@@ -241,6 +242,64 @@ test('changed IR requires a new job and blocking the old job preserves its draft
   expect((await task(root)).id).toBe(replacement.id);
   await writeFile(join(leaf, 'source.html'), 'tampered');
   await rejects(verifyQueue(root), /SHA-256/);
+});
+
+test('a completed job can only be superseded with a new IR and preserved acceptance', async () => {
+  const root = await project();
+  const item = await translated(root);
+  await review(root, item);
+  const done = await completeQueueTask(root, item.id, item.claimToken);
+  const { leaf, ir, irSha256 } = await loadIR(root, done.manual);
+  const supersede = () => supersedeQueueTask(root, done.id, 'Restored a literal.');
+  await rejects(releaseQueueTask(root, done.id, undefined, 'Cancel', true), /no longer current/);
+  await rejects(supersede(), /current IR/);
+
+  const dir = join(leaf, 'translation/revisions');
+  const prefix = join(dir, irSha256);
+  await mkdir(dir);
+  const path = join(leaf, 'ir.json');
+  await rename(path, `${prefix}.ir.json`);
+  for (const name of ['request.ja.json', 'ja.json', 'review.md'])
+    await rename(join(leaf, 'translation', name), `${prefix}.${name}`);
+  await writeFile(path, JSON.stringify(ir));
+  await rejects(supersede(), /current IR/);
+  await writeFile(path, json({ ...ir, blocks: [] }));
+  await rejects(supersede(), /no manual content/);
+  ir.blocks.push({ type: 'literal', text: 'Example' });
+  await writeFile(path, json({ ...ir, sourceSha256: '0'.repeat(64) }));
+  await rejects(supersede(), /different source/);
+  await writeFile(path, json(ir));
+
+  for (const [name, invalid, error] of [
+    ['ir.json', json(ir), /archived IR/],
+    ['request.ja.json', json({ ...item.request, segments: [] }), /archived request/],
+    [
+      'ja.json',
+      json({ ...done.draft, segments: { ...done.draft.segments, s0001: '別の訳' } }),
+      /archived translation/,
+    ],
+    ['review.md', 'Missing review hashes', /semantic review/],
+  ] as const) {
+    const file = `${prefix}.${name}`;
+    const original = await readFile(file);
+    await rm(file);
+    await rejects(supersede(), /ENOENT/);
+    await writeFile(file, invalid);
+    await rejects(supersede(), error);
+    await writeFile(file, original);
+  }
+  expect(await listQueue(root)).toEqual([done]);
+  await rejects(releaseQueueTask(root, done.id, undefined, 'Cancel', true), /no longer current/);
+  const archived = await supersede();
+  expect(archived.status).toBe('blocked');
+  expect(archived.draft).toEqual(done.draft);
+  expect(archived.history.slice(0, -1)).toEqual(done.history);
+  await rejects(recoverQueueTask(root, done.id, 'Reopen'), /superseded/);
+  const replacement = await enqueueManual(root, leaf);
+  expect(replacement.id).not.toBe(done.id);
+  expect(await verifyQueue(root)).toHaveLength(2);
+  await rm(`${prefix}.review.md`);
+  await rejects(verifyQueue(root), /ENOENT/);
 });
 
 test('a separately accepted translation is never overwritten by queue completion', async () => {

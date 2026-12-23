@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { type FileHandle, lstat, mkdir, open, readdir, readFile, rm } from 'node:fs/promises';
 import { join, relative } from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
 import {
   atomicWrite,
@@ -11,11 +12,18 @@ import {
   prepareTranslation,
   renderAll,
   sha256,
+  translationRequest,
   validateTranslation,
   verifyManual,
 } from './core';
 import { renderProviderHomes } from './provider-homes';
-import { type ManualIR, type Translation, translationSchema } from './schema';
+import {
+  glossarySchema,
+  irSchema,
+  type ManualIR,
+  type Translation,
+  translationSchema,
+} from './schema';
 
 const idSchema = z.string().regex(/^[a-f0-9]{16}$/);
 const message = z.string().trim().min(1).max(4000);
@@ -146,9 +154,13 @@ const orderedRegistry = (registry: Registry) =>
   );
 const recovery = 'Restore the missing data before retrying. See translation-queue/README.md.';
 
-async function readMetadata(path: string) {
+async function readRegularFile(path: string) {
   if (!(await lstat(path)).isFile()) throw new Error(`Expected a regular file at ${path}.`);
-  const text = await readFile(path, 'utf8');
+  return readFile(path, 'utf8');
+}
+
+async function readMetadata(path: string) {
+  const text = await readRegularFile(path);
   try {
     return { text, data: JSON.parse(text) as unknown };
   } catch {
@@ -377,10 +389,60 @@ export async function releaseQueueTask(
   });
 }
 
+// A completed job is historical only after a different IR has replaced it
+// for the same source. Keep checking its acceptance evidence after the move.
+async function checkSupersededJob(root: string, job: QueueJob) {
+  const { leaf, manifest, ir, irSha256 } = await loadIR(root, job.manual);
+  const hash = job.draft.irSha256;
+  if (relative(root, leaf) !== job.manual || ir.sourceSha256 !== job.draft.sourceSha256)
+    throw new Error(`Queue job ${job.id} has a mismatched preserved source.`);
+  if (irSha256 === hash) throw new Error('Cannot supersede the current IR.');
+  if (!ir.blocks.length || !ir.segments.some((segment) => segment.text))
+    throw new Error('The replacement IR has no manual content.');
+
+  const translation = join(leaf, 'translation');
+  const directory = join(translation, 'revisions');
+  if (!(await lstat(translation)).isDirectory() || !(await lstat(directory)).isDirectory())
+    throw new Error(`Expected a real ${directory}.`);
+  const prefix = join(directory, hash);
+  const archived = await readMetadata(`${prefix}.ir.json`);
+  const previous = irSchema.parse(archived.data);
+  if (sha256(archived.text) !== hash || previous.segments.length !== job.segmentCount)
+    throw new Error(`Queue job ${job.id} has a mismatched archived IR.`);
+  if (isDeepStrictEqual(previous, ir)) throw new Error('Cannot supersede the current IR.');
+  validateTranslation(previous, hash, job.draft);
+
+  // Instructions and glossary can evolve independently of the archived source.
+  const { data: request } = await readMetadata(`${prefix}.request.ja.json`);
+  const { glossary, instructions } = z
+    .object({ glossary: glossarySchema, instructions: z.array(z.string()).min(1) })
+    .parse(request);
+  const expected = translationRequest(manifest, previous, hash, glossary);
+  if (!isDeepStrictEqual(request, { ...expected, instructions }))
+    throw new Error(`Queue job ${job.id} has a mismatched archived request.`);
+  const accepted = await readMetadata(`${prefix}.ja.json`);
+  if (!sameSegments(validateTranslation(previous, hash, accepted.data), job.draft))
+    throw new Error(`Queue job ${job.id} differs from its archived translation.`);
+  await checkReview(leaf, job.draft, `${prefix}.review.md`);
+}
+
+export async function supersedeQueueTask(root: string, id: string, note: string) {
+  return locked(root, async () => {
+    const registry = await readRegistry(await queueDirectory(root));
+    const job = await readRegisteredJob(root, id, registry);
+    if (job.status !== 'done') throw new Error('Only completed jobs can be superseded.');
+    await checkSupersededJob(root, job);
+    job.status = 'blocked';
+    return writeJob(root, job, 'superseded', message.parse(note));
+  });
+}
+
 // No time-based stealing: the operator must stop the previous worker first.
 export async function recoverQueueTask(root: string, id: string, note: string) {
   return locked(root, async () => {
     const job = await readJob(root, id);
+    if (job.history.some((event) => event.action === 'superseded'))
+      throw new Error('A superseded translation must remain in the queue history.');
     if (job.status !== 'in_progress' && job.status !== 'blocked')
       throw new Error('Only an interrupted or blocked job can be recovered.');
     job.status = 'pending';
@@ -420,8 +482,10 @@ export async function completeQueueTask(root: string, id: string, token: string)
   });
 }
 
-async function checkReview(leaf: string, translation: Translation) {
-  const review = await readOptional(join(leaf, 'translation', 'review.md'));
+async function checkReview(leaf: string, translation: Translation, archive?: string) {
+  const review = archive
+    ? await readRegularFile(archive)
+    : await readOptional(join(leaf, 'translation', 'review.md'));
   if (
     !review?.trim() ||
     !review.includes(translation.sourceSha256) ||
@@ -429,7 +493,9 @@ async function checkReview(leaf: string, translation: Translation) {
     !review.includes(sha256(json(translation)))
   )
     throw new Error(
-      'Record the semantic review in translation/review.md, including sourceSha256, irSha256 and draftSha256 from the review task.',
+      archive
+        ? `Restore the archived semantic review matching the job hashes at ${archive}.`
+        : 'Record the semantic review in translation/review.md, including sourceSha256, irSha256 and draftSha256 from the review task.',
     );
 }
 
@@ -498,6 +564,10 @@ export async function verifyQueue(root: string) {
     // A blocked job may deliberately retain a draft for a superseded IR. Its
     // source must still be intact; it cannot be claimed or accepted in this state.
     if (job.status === 'blocked') {
+      if (job.history.some((event) => event.action === 'superseded')) {
+        await checkSupersededJob(root, job);
+        continue;
+      }
       const source = await loadSource(root, job.manual);
       if (
         relative(root, source.leaf) !== job.manual ||
