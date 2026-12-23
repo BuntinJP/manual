@@ -122,7 +122,7 @@ bun run content:queue next --worker reset-session-02 --max-segments 10
 
 ## 保存と検証
 
-キューの正本は **処理に使う1つの作業ツリー** の `translation-queue/*.json` です。原文・IR・用語集・翻訳依頼は従来どおり `manuals/` に置きます。会話リセットではファイルが残り、進捗を復元できます。別のMacや作業ツリーへ渡す場合は、前の担当を止めて `release`／`recover` し、原文とジョブをまとめてコミット・同期してから処理を移します。別々のGit作業ツリーを同時にキュー正本として使わないでください。
+キューの正本は **処理に使う1つの作業ツリー** の `translation-queue/*.json` です。原文・IR・用語集・翻訳依頼は従来どおり `manuals/` に置きます。会話リセットではファイルが残り、進捗を復元できます。別のMacや作業ツリーへ移す場合は、[Git で引き継ぐ](#git-で引き継ぐ)手順で正本を切り替えます。
 
 同じ作業ツリー内の更新は `.lock` と原子的なファイル置換で直列化します。`.lock` は Git に含めません。CLI 自体が強制終了してロックだけ残った場合、記録された PID のプロセスが停止済みで、他にキュー操作が走っていないことを確認してから `.lock` を除去します。これはジョブの予約復旧とは別で、ロックの自動期限切れは設けていません。
 
@@ -131,3 +131,38 @@ bun run content:queue verify
 ```
 
 `bun run verify` にも組み込んであります。通常のジョブは原文・IR・保存済み訳文・予約を検証し、完了済みは受理済み訳文とレビュー記録も照合します。保留中は旧IRの訳文を保持できるよう、原文の保存状態とジョブの形式だけを検証します。検証や通常ビルドがジョブを取得したりAIを呼び出したりすることはありません。
+
+## Git で引き継ぐ
+
+`add` と `save` の保存先は手元のファイルです。通常の `verify` はコミット前でも実行できます。別の環境に移すときは次の順で進めます。受け取りが済むまで双方で新しい予約を取らないでください。
+
+**引き継ぎのためだけに `main` へ push・マージしないでください。** ローカルビルドと GitHub Actions は生成・検証を行います。`main` が更新されると、既存の Cloudflare Workers Builds 連携が本番に自動公開します。共有には許可された専用ブランチと完全なコミット SHA を使います。
+
+1. **送信側で登録・保存する。** 確定した原文を `add` し、途中訳を `save` して予約を解放します。保存できる訳がなければ `release`、保留なら `block` を使います。担当が中断したままなら停止を確認してから `recover` します。確定できない候補は公開可能な名前と不明点だけを `translation-queue/intakes/` 下のメモに残します。ジョブには登録せず、確定件数に含めません。
+2. **対象をコミットする。** リポジトリ直下で `bun run content:queue handoff` を実行し、下記の指摘を確認します。必要なファイルだけを `git add -- パス…` で選び、`git diff --cached` で漏れや秘密情報の混入がないか確認してコミットします。ロックや一時ファイルは含めません。
+3. **送信側で再検査する。** 同じ `handoff` を実行し、終了コード 0、`ok: true`、空の `issues` を確認します。`head` の完全なコミット SHA、総数 `total`、状態別件数 `counts` を控えます。
+4. **共有先を確認する。** 許可された専用ブランチへ検査済みのコミットを push します。次はリモートが `origin`、ブランチが `translation-work` の例です。`git rev-parse` と `git ls-remote` が示す SHA をそれぞれ `head` と照合し、一致したらリポジトリ、ブランチ名、SHA、件数、検査結果を受け手に伝えます。
+
+   ```sh
+   git rev-parse HEAD
+   git push origin HEAD:refs/heads/translation-work
+   git ls-remote --exit-code origin refs/heads/translation-work
+   ```
+
+5. **受信側で照合して再開する。** 同じリポジトリの指定ブランチを取得します。新しい環境なら `git clone --branch translation-work --single-branch 共有先URL` で取得し、リポジトリ直下で `bun install --frozen-lockfile` を実行します。`git rev-parse HEAD` と `bun run content:queue handoff` で完全な SHA、総数、状態別件数、検査の成功が送信側と一致することを確認します。相違があれば再開せず、共有先と取得した版を照合し直します。一致したら受信側だけで `bun run content:queue next --worker 新しい担当名` を実行し、未保存部分から再開します。
+
+### 検査結果の読み方
+
+`handoff` はオフラインの読み取り専用検査です。キュー検証に加え、`translation-queue/` 全体（台帳・取り込み資料を含む）、対象版の `manuals/` 配下、完了済みの生成 Markdown、カタログ、生成対象の提供元 HOME を Git と照合します。予約の回収、ファイルの修復、ステージ、コミット、push は行いません。リモートへの到達は上記の手順で別途確認します。
+
+`counts` は `pending`、`in_progress`、`blocked`、`done` の各件数です。ジョブを読み取れなければ件数は `null` です。Git 管理外、HEAD 未作成、検証失敗、次のような指摘がある場合は非0で終了します。`issues` の `path` と `reason` を確認してください。
+
+| 理由 | 確認すること |
+| --- | --- |
+| `missing`、`invalid-or-missing-manifest` | キューや必要なファイルの欠落、manifest の破損。保存元を確認し、生成物は元の資料から再生成します。 |
+| `invalid-queue` | キューが破損しているか、有効なジョブがありません。取り込み資料や候補メモだけでは引き継げません。 |
+| `untracked`、`ignored` | 未追跡または Git の無視対象。共有してよい資料か、無視設定が適切か確認します。 |
+| `unstaged`、`staged` | 未ステージの変更、またはステージ済みで未コミットの変更です。 |
+| `in_progress`、`lock`、`temporary` | 予約、`.lock`、書き込み途中の `.tmp` が残っています。実行中の処理と保存状態を先に確認します。 |
+| `invalid-manual`、`unchecked-index-entry` | 対象版のパス、Git の変更検知を省く設定やシンボリックリンクを確認します。 |
+| `not-git-root`、`no-head`、`git-check-failed`、`head-changed` | Git の利用可否、作業ツリーのルート、コミットの有無、検査中の HEAD の変更を確認します。 |
