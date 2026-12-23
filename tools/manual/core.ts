@@ -10,7 +10,7 @@ import {
   rm,
   writeFile,
 } from 'node:fs/promises';
-import { dirname, join, relative, resolve, sep } from 'node:path';
+import nativePath, { dirname, join, relative, resolve, sep } from 'node:path';
 import { parseManualHtml, roffToHtml, safeHref } from './parse';
 import {
   type Block,
@@ -28,22 +28,45 @@ import {
 export const sha256 = (value: string | Uint8Array) =>
   createHash('sha256').update(value).digest('hex');
 export const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
+
+// Git paths are used for storage and display. On POSIX a backslash is a filename character.
+export function repositoryPath(root: string, file: string, paths = nativePath) {
+  const local = paths.relative(root, file);
+  const parts = local.split(paths.sep);
+  if (
+    !local ||
+    paths.isAbsolute(local) ||
+    parts[0] === '..' ||
+    parts.some((part) => part.includes('\\'))
+  )
+    throw new Error('Expected a path below the repository root without literal backslashes.');
+  return parts.join('/');
+}
+
+const identityKeys = ['provider', 'product', 'version', 'variant', 'section', 'name'] as const;
+const isIdentityPart = (value: string) =>
+  typeof value === 'string' && /^[a-z0-9][a-z0-9._+-]{0,99}$/.test(value);
 export const identityPath = (identity: Identity) =>
-  ['provider', 'product', 'version', 'variant', 'section', 'name']
+  identityKeys
     .map((key) => {
-      const value = identity[key as keyof Identity];
-      if (
-        !/^[a-z0-9][a-z0-9._+-]*$/.test(value) ||
-        value === '.' ||
-        value === '..' ||
-        value.length > 100
-      )
+      const value = identity[key];
+      if (!isIdentityPart(value))
         throw new Error(
           `Invalid identity ${key}: use lowercase ASCII letters, digits, dots, underscores, plus or hyphens (max 100).`,
         );
       return value;
     })
     .join('/');
+export function isManualPath(path: string) {
+  const [base, ...parts] = path.split('/');
+  const revision = parts.pop();
+  return (
+    base === 'manuals' &&
+    parts.length === identityKeys.length &&
+    parts.every(isIdentityPart) &&
+    /^[a-f0-9]{12}$/.test(revision ?? '')
+  );
+}
 const exists = async (path: string) => {
   try {
     await access(path);
@@ -484,7 +507,7 @@ export async function discoverManuals(root: string): Promise<string[]> {
     for (const entry of await readdir(path, { withFileTypes: true })) {
       const child = join(path, entry.name);
       if (entry.isSymbolicLink())
-        throw new Error(`Symlink inside manuals/: ${relative(root, child)}`);
+        throw new Error(`Symlink inside manuals/: ${repositoryPath(root, child)}`);
       if (entry.isDirectory()) await walk(child);
       else if (entry.name === 'manifest.json') found.push(path);
     }
@@ -494,12 +517,12 @@ export async function discoverManuals(root: string): Promise<string[]> {
 }
 export async function verifyManual(root: string, input: string) {
   const source = await loadSource(root, input);
-  if (!(await exists(join(source.leaf, 'ir.json'))))
-    return { manual: relative(root, source.leaf), stage: 'source' };
+  const manual = repositoryPath(root, source.leaf);
+  if (!(await exists(join(source.leaf, 'ir.json')))) return { manual, stage: 'source' };
   const loaded = await loadIR(root, input);
   if (!(await exists(join(source.leaf, 'translation', 'ja.json'))))
     return {
-      manual: relative(root, source.leaf),
+      manual,
       stage: 'parsed',
       segments: loaded.ir.segments.length,
     };
@@ -510,7 +533,7 @@ export async function verifyManual(root: string, input: string) {
   );
   renderMarkdown(loaded.manifest, loaded.ir, translation); // Validate every block reference and safe rendering too.
   return {
-    manual: relative(root, source.leaf),
+    manual,
     stage: 'translated',
     segments: loaded.ir.segments.length,
   };

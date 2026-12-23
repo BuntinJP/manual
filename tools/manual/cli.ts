@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-import { relative, resolve } from 'node:path';
+import { resolve } from 'node:path';
 import { acquireAppleMacosManuals, parseAppleManualNames } from './apple-macos';
 import {
   acceptTranslation,
@@ -8,6 +8,7 @@ import {
   parseManual,
   prepareTranslation,
   renderAll,
+  repositoryPath,
   verifyManual,
 } from './core';
 import { renderProviderHomes } from './provider-homes';
@@ -76,7 +77,7 @@ async function main() {
       parseAppleManualNames(required('commands')),
     );
     for (const result of results)
-      console.log(`${result.name}\t${relative(root, result.path)}\t${result.sourceKind}`);
+      console.log(`${result.name}\t${repositoryPath(root, result.path)}\t${result.sourceKind}`);
   } else if (command === 'ingest') {
     const identity = Object.fromEntries(
       ['provider', 'product', 'version', 'variant', 'section', 'name'].map((key) => [
@@ -94,7 +95,7 @@ async function main() {
       origin: flags.origin,
       selector: flags.selector,
     });
-    console.log(relative(root, path));
+    console.log(repositoryPath(root, path));
   } else if (command === 'parse') {
     const ir = await parseManual(root, required('manual'));
     console.log(
@@ -108,7 +109,7 @@ async function main() {
     } else {
       const result = await prepareTranslation(root, path);
       console.log(
-        `${relative(root, resolve(root, path))}/translation/request.ja.json (${result.segments.length} segments)`,
+        `${repositoryPath(root, resolve(root, path))}/translation/request.ja.json (${result.segments.length} segments)`,
       );
     }
   } else if (command === 'render') {
